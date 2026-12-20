@@ -1,10 +1,22 @@
-const accountTypes = ['cash', 'bank', 'mobile', 'other'];
+import '../../../l10n/generated/app_localizations.dart';
 
-String accountTypeLabel(String type) => switch (type) {
-  'cash' => 'Cash',
-  'bank' => 'Bank',
-  'mobile' => 'Mobile banking',
-  _ => 'Other',
+const accountTypes = [
+  'cash',
+  'bank',
+  'mobile',
+  'savings',
+  'credit_card',
+  'other',
+];
+
+/// Localized display label; the stored [type] value is unchanged.
+String accountTypeLabel(AppLocalizations l, String type) => switch (type) {
+  'cash' => l.accountsTypeCash,
+  'bank' => l.accountsTypeBank,
+  'mobile' => l.accountsTypeMobile,
+  'savings' => l.accountsTypeSavings,
+  'credit_card' => l.accountsTypeCreditCard,
+  _ => l.accountsTypeOther,
 };
 
 class Account {

@@ -8,7 +8,8 @@ plugins {
 
 // Release signing: create android/key.properties (never commit it) with
 // storePassword, keyPassword, keyAlias, storeFile. Without it, release builds
-// fall back to the debug key (fine for local testing, NOT accepted by Play).
+// fall back to the debug key (fine for local testing, NOT accepted by Play),
+// and app bundle (Play upload) builds fail.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -17,16 +18,19 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.mybudget.my_budget"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications and androidx.core 1.19 require API 37+.
+    // (compileSdk only enables newer APIs; targetSdk/minSdk are unchanged.)
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Permanent once published on Google Play.
         applicationId = "com.mybudget.my_budget"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -62,10 +66,26 @@ android {
     }
 }
 
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    val hasKeystore = keystorePropertiesFile.exists()
+    doFirst {
+        if (!hasKeystore) {
+            throw GradleException(
+                "android/key.properties is missing: refusing to build a debug-signed app bundle.",
+            )
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    // Required by flutter_local_notifications (java.time on older Android).
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

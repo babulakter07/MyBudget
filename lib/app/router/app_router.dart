@@ -19,6 +19,34 @@ import '../../features/profiles/presentation/profile_selection_screen.dart';
 import '../shell/settings_screen.dart';
 import '../../features/sub_categories/presentation/sub_category_list_screen.dart';
 import '../../shared/providers/core_providers.dart';
+import '../../features/currency/presentation/exchange_rates_screen.dart';
+import '../../features/credit_cards/presentation/credit_card_bill_screen.dart';
+import '../../features/credit_cards/presentation/credit_card_detail_screen.dart';
+import '../../features/credit_cards/presentation/credit_card_list_screen.dart';
+import '../../features/debts/presentation/debt_detail_screen.dart';
+import '../../features/debts/presentation/debt_list_screen.dart';
+import '../../features/goals/presentation/goal_list_screen.dart';
+import '../../features/import/presentation/csv_import_screen.dart';
+import '../../features/dps/presentation/dps_detail_screen.dart';
+import '../../features/dps/presentation/dps_list_screen.dart';
+import '../../features/fixed_deposits/presentation/fd_detail_screen.dart';
+import '../../features/fixed_deposits/presentation/fd_list_screen.dart';
+import '../../features/loans/presentation/loan_detail_screen.dart';
+import '../../features/loans/presentation/loan_list_screen.dart';
+import '../../features/wallets/presentation/wallet_detail_screen.dart';
+import '../../features/wallets/presentation/wallets_screen.dart';
+import '../../features/help/presentation/user_manual_screen.dart';
+import '../../features/onboarding/presentation/setup_guide_screen.dart';
+import '../../features/transactions/presentation/split_expense_screen.dart';
+import '../../features/insights/presentation/insights_screen.dart';
+import '../../features/notifications/presentation/notification_schedule_screen.dart';
+import '../../features/notifications/presentation/notification_settings_screen.dart';
+import '../../features/preferences/preferences.dart';
+import '../../features/recurring/presentation/recurring_list_screen.dart';
+import '../../features/search/presentation/search_screen.dart';
+import '../../features/security/security.dart';
+import '../../features/tags/presentation/tag_list_screen.dart';
+import '../../features/tags/presentation/tag_report_screen.dart';
 
 /// Pure redirect decision, exposed for testing.
 String? profileRedirect({
@@ -88,6 +116,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const AccountListScreen(),
       ),
       GoRoute(
+        path: '/transactions/split',
+        builder: (_, _) => const SplitExpenseScreen(),
+      ),
+      GoRoute(
         path: '/transactions/:id',
         builder: (_, state) => TransactionDetailScreen(
           transactionId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
@@ -118,6 +150,128 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/reports/range',
         builder: (_, _) => const CustomRangeReportScreen(),
+      ),
+      GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
+      GoRoute(path: '/insights', builder: (_, _) => const InsightsScreen()),
+      GoRoute(path: '/goals', builder: (_, _) => const GoalListScreen()),
+      GoRoute(
+        path: '/debts',
+        builder: (_, _) => const DebtListScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => DebtDetailScreen(
+              debtId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/loans',
+        builder: (_, _) => const LoanListScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => LoanDetailScreen(
+              loanId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/dps',
+        builder: (_, _) => const DpsListScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => DpsDetailScreen(
+              dpsId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/fd',
+        builder: (_, _) => const FdListScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => FdDetailScreen(
+              depositId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/cards',
+        builder: (_, _) => const CreditCardListScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => CreditCardDetailScreen(
+              cardId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+            routes: [
+              GoRoute(
+                path: 'bills/:billId',
+                builder: (_, state) => CreditCardBillScreen(
+                  cardId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                  billId:
+                      int.tryParse(state.pathParameters['billId'] ?? '') ?? -1,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/wallets',
+        builder: (_, _) => const WalletsScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => WalletDetailScreen(
+              accountId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/config/recurring',
+        builder: (_, _) => const RecurringListScreen(),
+      ),
+      GoRoute(
+        path: '/config/currencies',
+        builder: (_, _) => const ExchangeRatesScreen(),
+      ),
+      GoRoute(path: '/config/tags', builder: (_, _) => const TagListScreen()),
+      GoRoute(path: '/tags/report', builder: (_, _) => const TagReportScreen()),
+      GoRoute(path: '/setup', builder: (_, _) => const SetupGuideScreen()),
+      GoRoute(
+        path: '/help',
+        builder: (_, state) => UserManualScreen(
+          initialTopicId: state.uri.queryParameters['topic'],
+        ),
+      ),
+      GoRoute(
+        path: '/settings/security',
+        builder: (_, _) => const SecuritySettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/preferences',
+        builder: (_, _) => const PreferencesScreen(),
+      ),
+      GoRoute(
+        path: '/notifications/schedule',
+        builder: (_, _) => const NotificationScheduleScreen(),
+      ),
+      GoRoute(
+        path: '/settings/notifications',
+        builder: (_, _) => const NotificationSettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/import',
+        builder: (_, _) => const CsvImportScreen(),
       ),
       GoRoute(
         path: '/settings/backup',

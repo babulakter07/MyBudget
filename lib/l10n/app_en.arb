@@ -1,0 +1,3585 @@
+{
+  "@@locale": "en",
+  "accountsActivateMessage": "\"{name}\" will be available again.",
+  "@accountsActivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountsActivateTitle": "Activate account?",
+  "accountsAdd": "Add account",
+  "accountsAmountInvalid": "Enter a valid amount (max 2 decimals)",
+  "accountsDeactivateMessage": "\"{name}\" will be hidden from new entries. Existing data is kept.",
+  "@accountsDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountsDeactivateTitle": "Deactivate account?",
+  "accountsEdit": "Edit account",
+  "accountsEmpty": "No accounts yet. Tap + to add one.",
+  "accountsNameLabel": "Name",
+  "accountsNameRequired": "Name is required",
+  "accountsOpeningBalance": "Opening balance",
+  "accountsOpeningDate": "Opening date",
+  "accountsSearchHint": "Search accounts",
+  "accountsSelectProfile": "Select a profile to manage accounts.",
+  "accountsShowInactive": "Show inactive",
+  "accountsTitle": "Accounts",
+  "accountsTypeBank": "Bank",
+  "accountsTypeCash": "Cash",
+  "accountsTypeCreditCard": "Credit card",
+  "accountsTypeMobile": "Mobile banking",
+  "accountsTypeOther": "Other",
+  "accountsTypeSavings": "Savings account",
+  "appShellAbout": "About",
+  "appShellAboutContact": "Contact",
+  "appShellAboutCopied": "{label} copied",
+  "@appShellAboutCopied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "appShellAboutCurrentWork": "Current work",
+  "appShellAboutEmail": "Email",
+  "appShellAboutJob": "Software Engineer - Jan 2024 to present",
+  "appShellAboutPortfolio": "Portfolio",
+  "appShellAboutRole": "Software Engineer | Full Stack .NET Developer",
+  "appShellAboutTagline": "Offline-first personal and family budget manager. Your data stays on your device.",
+  "appShellAboutTapToCopy": "Tap a contact to copy it",
+  "appShellAccounts": "Accounts",
+  "appShellBackupRestore": "Backup & Restore",
+  "appShellBankLoans": "Bank loans",
+  "appShellCategories": "Categories",
+  "appShellCostItems": "Cost Items",
+  "appShellCreditCards": "Credit cards",
+  "appShellDebtsLoans": "Debts & loans",
+  "appShellExchangeRates": "Exchange rates",
+  "appShellFixedDeposits": "Fixed deposits (FDR)",
+  "appShellImportCsv": "Import from CSV",
+  "appShellInsights": "Insights",
+  "appShellMore": "More",
+  "appShellNoErrorsLogged": "No errors have been logged.",
+  "appShellNotifications": "Notifications",
+  "appShellPreferences": "Preferences",
+  "appShellProfiles": "Profiles",
+  "appShellRecurring": "Recurring transactions",
+  "appShellSavingsGoals": "Savings goals",
+  "appShellSectionApp": "App",
+  "appShellSectionData": "Data",
+  "appShellSectionMaster": "Master Configuration",
+  "appShellSectionOperations": "Operations",
+  "appShellSectionPlan": "Plan",
+  "appShellSecurity": "Security",
+  "appShellSettings": "Settings",
+  "appShellShareErrorLog": "Share error log",
+  "appShellShareErrorLogSubtitle": "Stays on your device unless you send it",
+  "appShellSubCategories": "Sub-categories",
+  "appShellTabAdd": "Add",
+  "appShellTabBudget": "Budget",
+  "appShellTabHome": "Home",
+  "appShellTabLedger": "Ledger",
+  "appShellTabReports": "Reports",
+  "appShellTagReport": "Tag report",
+  "appShellTags": "Tags",
+  "appShellWallets": "Wallets & balances",
+  "attachmentsAddFailed": "Could not add the photo.",
+  "attachmentsAddPhoto": "Add photo",
+  "attachmentsCamera": "Camera",
+  "attachmentsDeleteTitle": "Delete attachment",
+  "attachmentsGallery": "Gallery",
+  "attachmentsHeader": "Attachments ({count}/{max})",
+  "@attachmentsHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "attachmentsNone": "No attachments",
+  "attachmentsRemoveMessage": "Remove this photo?",
+  "attachmentsViewerTitle": "Attachment",
+  "backupAutoBackup": "Automatic backup",
+  "backupAutoNote": "Android decides when background work runs, so automatic backups may be delayed by hours (battery saver, Doze). Backups stay on this device. Manual and safety backups are never removed automatically. Automatic backups are NOT password protected and do not include receipt photos; use \"Create & share\" for an encrypted copy with photos.",
+  "backupBackUpNow": "Back up now",
+  "backupCannotRestoreTitle": "Backup cannot be restored",
+  "backupConfirmPassword": "Confirm password",
+  "backupContains": "Contains:",
+  "backupContainsRow": "• {count} {label}",
+  "@backupContainsRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateAndShare": "Create & share",
+  "backupCreateBackup": "Create backup",
+  "backupCreatedAt": "Backup created: {date}",
+  "@backupCreatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleteMessage": "Delete {name}? This cannot be undone.",
+  "@backupDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleteTitle": "Delete backup?",
+  "backupEncrypt": "Encrypt with a password",
+  "backupEncryptNote": "AES-256. If you forget the password the backup cannot be opened by anyone, including us.",
+  "backupEncryptedPrompt": "This backup is encrypted. Enter its password.",
+  "backupEncryptedSuffix": " (encrypted)",
+  "backupFolderChange": "Change folder",
+  "backupFolderChoose": "Choose folder",
+  "backupFolderCurrent": "Folder: {name}",
+  "@backupFolderCurrent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolderError": "Last attempt failed: {message}",
+  "@backupFolderError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolderFailed": "Could not save the copy.",
+  "backupFolderIntro": "Keep password-protected copies in a folder you choose. They stay there even if the app is uninstalled.",
+  "backupFolderLastCopy": "Last copy: {time}",
+  "@backupFolderLastCopy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolderNewPassword": "New password",
+  "backupFolderNoCopy": "No copy saved yet.",
+  "backupFolderNote": "A new copy is saved when you open or leave the app after your data changes. One copy per day is kept, using the 'Keep last automatic backups' number as the number of days. A folder on this phone does not help if the phone is lost: copy the files elsewhere, or use a folder that is synced or on an SD card. To restore, tap 'Restore from file'.",
+  "backupFolderNothing": "Folder set. A copy will be saved once you add an account or a record.",
+  "backupFolderOffMessage": "No new copies will be saved. Files already in the folder are kept.",
+  "backupFolderOffTitle": "Turn off folder backup?",
+  "backupFolderPasswordTitle": "Backup password",
+  "backupFolderPasswordWarning": "Write this password down. Without it the copies cannot be restored, and nobody can recover it.",
+  "backupFolderSaveNow": "Save now",
+  "backupFolderSavePassword": "Save",
+  "backupFolderSaved": "Copy saved to the backup folder.",
+  "backupFolderTitle": "Backup folder",
+  "backupFolderTurnOff": "Turn off",
+  "backupFreqDaily": "Daily",
+  "backupFreqOff": "Off",
+  "backupFreqWeekly": "Weekly",
+  "backupFrequency": "Frequency",
+  "backupHide": "Hide",
+  "backupIncludePhotos": "Include receipt photos",
+  "backupKeepLast": "Keep last automatic backups",
+  "backupKindAuto": "Automatic",
+  "backupKindManual": "Manual",
+  "backupKindSafety": "Safety (before restore)",
+  "backupLastRunFailed": "Last run failed",
+  "backupLastRunSucceeded": "Last run succeeded",
+  "backupMissingPhotosSuffix": ". {count} receipt photo(s) were missing and skipped.",
+  "@backupMissingPhotosSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupMissingSkipped": " ({count} missing file(s) will be skipped)",
+  "@backupMissingSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNoAutoRun": "No automatic backup has run yet.",
+  "backupNoBackupsYet": "No backups yet. Tap \"Create backup\" to make the first one.",
+  "backupNoPhotos": "No receipt photos to include.",
+  "backupNothingChanged": "Nothing was changed. Problems found:",
+  "backupPassword": "Password",
+  "backupPasswordMinLabel": "Password (min {min})",
+  "@backupPasswordMinLabel": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "The two passwords do not match.",
+  "backupPasswordRequired": "Password required",
+  "backupPasswordTooShort": "Use at least {min} characters for the password.",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPhotoCount": "{count} photo(s), about {size}",
+  "@backupPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReminderAction": "Back up",
+  "backupReminderLater": "Later",
+  "backupReminderNone": "Automatic backups are lost if the app is removed. Create and share a backup, or set a backup folder.",
+  "backupReminderOld": "Your last backup was {days} days ago.",
+  "@backupReminderOld": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "backupReminderTitle": "Back up your data",
+  "backupReplaceAllTitle": "Replace all data?",
+  "backupReplaceData": "Replace data",
+  "backupReplaceWarning": "Restoring will REPLACE all current data in the app with this backup. A safety backup of your current data is created first, so you can go back.",
+  "backupRestoreComplete": "Restore complete. A safety backup of the previous data was saved.",
+  "backupRestoreCompleteCleared": "Restore complete. Your previous profile is not in this backup; please choose a profile.",
+  "backupRestoreFromFile": "Restore from file",
+  "backupSavedBackups": "Saved backups",
+  "backupSavedToast": "Backup saved: {name}",
+  "@backupSavedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupShow": "Show",
+  "backupSomethingWrong": "Something went wrong: {error}",
+  "@backupSomethingWrong": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusAt": " at {time}",
+  "@backupStatusAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusMessage": " ({message})",
+  "@backupStatusMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "backupTableAccounts": "accounts",
+  "backupTableCategories": "categories",
+  "backupTableCategoryBudgets": "category budgets",
+  "backupTableCostItems": "cost items",
+  "backupTableDebtPayments": "debt payments",
+  "backupTableDebts": "debts",
+  "backupTableExchangeRates": "exchange rates",
+  "backupTableFinancialProfiles": "financial profiles",
+  "backupTableFinancialTransactions": "financial transactions",
+  "backupTableMonthlyBudgets": "monthly budgets",
+  "backupTableRecurringRules": "recurring rules",
+  "backupTableSavingsGoals": "savings goals",
+  "backupTableSubCategories": "sub categories",
+  "backupTableTags": "tags",
+  "backupTableTransactionAttachments": "transaction attachments",
+  "backupTableTransactionAuditLogs": "transaction audit logs",
+  "backupTitle": "Backup & Restore",
+  "backupUnlock": "Unlock",
+  "backupUnreadableFile": "That file is not a readable JSON backup.",
+  "budgetsAddAllocation": "Add allocation",
+  "budgetsAllocatedSummary": "Allocated {allocated} of {total} (inside the total, not added).",
+  "@budgetsAllocatedSummary": {
+    "placeholders": {
+      "allocated": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsAllocation": "Allocation",
+  "budgetsBudget": "Budget",
+  "budgetsCarriedOver": "+{amount} carried over",
+  "@budgetsCarriedOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsCarryOverUnspent": "Carry over unspent",
+  "budgetsCategory": "Category",
+  "budgetsCategoryAllocations": "Category allocations",
+  "budgetsEditAllocation": "Edit allocation",
+  "budgetsEditBudget": "Edit budget",
+  "budgetsEmptyMessage": "New month: set a budget; nothing carries over.",
+  "budgetsErrorWithDetail": "Something went wrong: {error}",
+  "@budgetsErrorWithDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsInvalidAmount": "Enter a valid amount (max 2 decimals)",
+  "budgetsMonthApril": "April",
+  "budgetsMonthAugust": "August",
+  "budgetsMonthDecember": "December",
+  "budgetsMonthFebruary": "February",
+  "budgetsMonthJanuary": "January",
+  "budgetsMonthJuly": "July",
+  "budgetsMonthJune": "June",
+  "budgetsMonthMarch": "March",
+  "budgetsMonthMay": "May",
+  "budgetsMonthNovember": "November",
+  "budgetsMonthOctober": "October",
+  "budgetsMonthSeptember": "September",
+  "budgetsMonthYear": "{month} {year}",
+  "@budgetsMonthYear": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsMonthlyBudget": "Monthly budget",
+  "budgetsNextMonth": "Next month",
+  "budgetsNoAllocations": "No category allocations for this month.",
+  "budgetsNoCategoriesLeft": "No active categories left to allocate.",
+  "budgetsPercentUsed": "{percent}% used",
+  "@budgetsPercentUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsPickMonthHelp": "Select any day in the month",
+  "budgetsPreviousMonth": "Previous month",
+  "budgetsRemaining": "Remaining",
+  "budgetsRemainingAmount": "Remaining {amount}",
+  "@budgetsRemainingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsRemoveAllocation": "Remove allocation",
+  "budgetsRemoveAllocationMessage": "Remove the allocation for \"{name}\"?",
+  "@budgetsRemoveAllocationMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsRemoveAllocationTitle": "Remove allocation?",
+  "budgetsSelectProfile": "Select a profile to manage budgets.",
+  "budgetsSetBudget": "Set budget",
+  "budgetsSpent": "Spent",
+  "budgetsSpentOf": "Spent {spent} of {allowance}",
+  "@budgetsSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "allowance": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsTotalBudget": "Total budget",
+  "categoriesActivateMessage": "\"{name}\" will be available again.",
+  "@categoriesActivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesActivateTitle": "Activate category?",
+  "categoriesAdd": "Add category",
+  "categoriesColorLabel": "Color",
+  "categoriesDeactivateMessage": "\"{name}\" will be hidden from new entries. Existing data is kept.",
+  "@categoriesDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesDeactivateTitle": "Deactivate category?",
+  "categoriesDescriptionLabel": "Description",
+  "categoriesEdit": "Edit category",
+  "categoriesEmpty": "No categories yet. Tap + to add one.",
+  "categoriesIconLabel": "Icon",
+  "categoriesLoadError": "Something went wrong: {error}",
+  "@categoriesLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesNameLabel": "Name",
+  "categoriesNameRequired": "Name is required",
+  "categoriesSearchHint": "Search categories",
+  "categoriesSelectProfile": "Select a profile to manage categories.",
+  "categoriesShowInactive": "Show inactive",
+  "categoriesTitle": "Categories",
+  "commonActive": "Active",
+  "commonAdd": "Add",
+  "commonAll": "All",
+  "commonApply": "Apply",
+  "commonArchive": "Archive",
+  "commonBack": "Back",
+  "commonCancel": "Cancel",
+  "commonClear": "Clear",
+  "commonClose": "Close",
+  "commonConfirm": "Confirm",
+  "commonCreate": "Create",
+  "commonDelete": "Delete",
+  "commonDone": "Done",
+  "commonEdit": "Edit",
+  "commonInactive": "Inactive",
+  "commonLoading": "Loading…",
+  "commonNext": "Next",
+  "commonNo": "No",
+  "commonNoData": "No data yet",
+  "commonNone": "None",
+  "commonOk": "OK",
+  "commonOptional": "Optional",
+  "commonRemove": "Remove",
+  "commonRequired": "Required",
+  "commonRestore": "Restore",
+  "commonRetry": "Retry",
+  "commonSave": "Save",
+  "commonSearch": "Search",
+  "commonSelectProfile": "Select a profile to continue.",
+  "commonShare": "Share",
+  "commonSomethingWentWrong": "Something went wrong",
+  "commonUndo": "Undo",
+  "commonUpdate": "Update",
+  "commonYes": "Yes",
+  "costItemsActivateAction": "Activate",
+  "costItemsActivateMessage": "\"{name}\" will be available again.",
+  "@costItemsActivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "costItemsActivateTitle": "Activate cost item?",
+  "costItemsAdd": "Add cost item",
+  "costItemsAmountInvalid": "Enter a valid amount (max 2 decimals)",
+  "costItemsCategoryLabel": "Category",
+  "costItemsDeactivateAction": "Deactivate",
+  "costItemsDeactivateMessage": "\"{name}\" will be hidden from new entries. Existing data is preserved.",
+  "@costItemsDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "costItemsDeactivateTitle": "Deactivate cost item?",
+  "costItemsDefaultAmountOptional": "Default amount (optional)",
+  "costItemsDescriptionOptional": "Description (optional)",
+  "costItemsEdit": "Edit cost item",
+  "costItemsEmpty": "No cost items found.",
+  "costItemsFavAddTooltip": "Add to quick add",
+  "costItemsFavRemoveTooltip": "Remove from quick add",
+  "costItemsInactiveSuffix": " · Inactive",
+  "costItemsLoadError": "Could not load cost items: {error}",
+  "@costItemsLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "costItemsNameLabel": "Name",
+  "costItemsNameRequired": "Name is required",
+  "costItemsSearchHint": "Search name or description",
+  "costItemsSelectCategory": "Select a category",
+  "costItemsSelectProfile": "Select a profile first.",
+  "costItemsSelectSubCategory": "Select a sub-category",
+  "costItemsShowInactive": "Show inactive",
+  "costItemsSubCategoryLabel": "Sub-category",
+  "costItemsTitle": "Cost Items",
+  "creditCardsActivate": "Activate card",
+  "creditCardsAdd": "Add card",
+  "creditCardsAddBill": "Add bill",
+  "creditCardsAmountPositive": "Amount must be greater than zero",
+  "creditCardsAvailable": "Available credit",
+  "creditCardsAvailableShort": "Available",
+  "creditCardsBillAmount": "Bill {amount}",
+  "@creditCardsBillAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsBillAmountLabel": "Bill amount",
+  "creditCardsBillNotFound": "Bill not found.",
+  "creditCardsBillTitle": "{month} bill",
+  "@creditCardsBillTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsBills": "Bills",
+  "creditCardsBreakdown": "Bill breakdown",
+  "creditCardsChargesAdded": "Interest & fees added",
+  "creditCardsChipApr": "APR {rate}",
+  "@creditCardsChipApr": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsChipDueDays": "Pay within {days} days",
+  "@creditCardsChipDueDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "creditCardsChipLateFee": "Late fee {rate}",
+  "@creditCardsChipLateFee": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsChipMin": "Min {rate}",
+  "@creditCardsChipMin": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsChipStatementDay": "Statement day {day}",
+  "@creditCardsChipStatementDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "creditCardsDaysOverdue": "{days} days overdue",
+  "@creditCardsDaysOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "creditCardsDeactivate": "Deactivate card",
+  "creditCardsDueOn": "Due {date}",
+  "@creditCardsDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsEdit": "Edit card",
+  "creditCardsEditBill": "Edit bill",
+  "creditCardsEffectiveAnnual": "Effective annual cost so far: {percent}",
+  "@creditCardsEffectiveAnnual": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsEmpty": "No credit cards yet. Add one to track bills, interest and late fees.",
+  "creditCardsExtraCharges": "Added to this bill",
+  "creditCardsExtraPct": "+{percent} charges",
+  "@creditCardsExtraPct": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsExtraValue": "{amount} (+{percent})",
+  "@creditCardsExtraValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsFieldApr": "Interest rate per year (APR %)",
+  "creditCardsFieldBank": "Bank",
+  "creditCardsFieldBillAmount": "New charges this month",
+  "creditCardsFieldDueDate": "Payment due date",
+  "creditCardsFieldDueDays": "Days to pay after statement",
+  "creditCardsFieldLastFour": "Last 4 digits (optional)",
+  "creditCardsFieldLateFeeFloor": "Late fee minimum amount",
+  "creditCardsFieldLateFeePct": "Late fee (% of unpaid minimum)",
+  "creditCardsFieldLimit": "Credit limit",
+  "creditCardsFieldMinDue": "Minimum payment due",
+  "creditCardsFieldMinFloor": "Minimum payment floor (amount)",
+  "creditCardsFieldMinPct": "Minimum payment (% of bill)",
+  "creditCardsFieldMonth": "Statement month (YYYY-MM)",
+  "creditCardsFieldName": "Card name",
+  "creditCardsFieldNote": "Note",
+  "creditCardsFieldPayAmount": "Amount",
+  "creditCardsFieldPayDate": "Payment date",
+  "creditCardsFieldStatementDate": "Statement date",
+  "creditCardsFieldStatementDay": "Statement day (1-28)",
+  "creditCardsHelpApr": "Charged on the unpaid bill after the due date, as a daily rate (APR / 365).",
+  "creditCardsHelpBillAmount": "Only this month's new charges, not the unpaid balance of earlier bills.",
+  "creditCardsHelpDueDays": "Payment due date = statement date + this many days.",
+  "creditCardsHelpInterestFromStatement": "Many banks remove the interest-free period when the whole bill is not paid by the due date. On: interest runs from the statement date. Off: from the due date.",
+  "creditCardsHelpLateFee": "Charged when the minimum is not paid by the due date: the larger of the % and this amount.",
+  "creditCardsHelpMin": "Minimum due = the larger of the % and this amount, never more than the bill.",
+  "creditCardsHelpMinDue": "Filled from the card policy; change it to match your statement.",
+  "creditCardsHelpStatementDay": "Day of the month your bank generates the statement.",
+  "creditCardsInactiveBanner": "This card is inactive.",
+  "creditCardsInterest": "Interest ({rate} APR)",
+  "@creditCardsInterest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsInterestFromStatement": "Interest from statement date if not paid in full",
+  "creditCardsInvalidMonth": "Use the format YYYY-MM",
+  "creditCardsInvalidNumber": "Enter a valid number",
+  "creditCardsInvalidPercent": "Enter a percentage from 0 to 100",
+  "creditCardsLastFourInvalid": "Enter exactly 4 digits",
+  "creditCardsLateFee": "Late fee ({rate})",
+  "@creditCardsLateFee": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsLimit": "Credit limit",
+  "creditCardsMaxAmount": "Maximum is {amount}",
+  "@creditCardsMaxAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsMinimumDue": "Minimum due",
+  "creditCardsNextDue": "Next due: {card} on {date}",
+  "@creditCardsNextDue": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsNoBills": "No bills yet. Add a monthly statement to start tracking.",
+  "creditCardsNoPayments": "No payments recorded.",
+  "creditCardsNotFound": "Card not found.",
+  "creditCardsNothingDue": "Nothing due",
+  "creditCardsOutstanding": "Outstanding",
+  "creditCardsOverdueBadge": "Overdue",
+  "creditCardsOverdueBills": "Overdue bills: {count}",
+  "@creditCardsOverdueBills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creditCardsPaidSoFar": "Paid so far",
+  "creditCardsPay": "Pay",
+  "creditCardsPayFull": "Full remaining",
+  "creditCardsPayMinimum": "Minimum due",
+  "creditCardsPaymentTitle": "Record payment",
+  "creditCardsPayments": "Payments",
+  "creditCardsPolicy": "Billing policy",
+  "creditCardsProjectionIntro": "Estimated interest and fees on this bill by {date} (30 days after the due date):",
+  "@creditCardsProjectionIntro": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsProjectionMin": "Pay only the minimum ({amount}) now: {charges}",
+  "@creditCardsProjectionMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "charges": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsProjectionNothing": "Pay nothing more: {charges}",
+  "@creditCardsProjectionNothing": {
+    "placeholders": {
+      "charges": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsProjectionTitle": "What if you delay?",
+  "creditCardsRangeInt": "Enter a number from {min} to {max}",
+  "@creditCardsRangeInt": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "creditCardsRemaining": "Remaining",
+  "creditCardsRemainingAmount": "Remaining {amount}",
+  "@creditCardsRemainingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsRemainingNow": "Remaining: {amount}",
+  "@creditCardsRemainingNow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsShowInactive": "Show inactive cards",
+  "creditCardsStatusMinPaid": "Minimum paid",
+  "creditCardsStatusOverdue": "Overdue",
+  "creditCardsStatusPaid": "Paid",
+  "creditCardsStatusPartial": "Partly paid",
+  "creditCardsStatusUnpaid": "Unpaid",
+  "creditCardsTitle": "Credit cards",
+  "creditCardsTotalLimit": "Total limit",
+  "creditCardsTotalOutstanding": "Total outstanding",
+  "creditCardsTotalPayable": "Total payable",
+  "creditCardsUsed": "Used {percent}",
+  "@creditCardsUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsVoid": "Void",
+  "creditCardsVoidBill": "Void bill",
+  "creditCardsVoidBillMessage": "Void this bill? It is kept for history but no longer counts toward your outstanding balance.",
+  "creditCardsVoidPayment": "Void payment",
+  "creditCardsVoidPaymentMessage": "Void the payment of {amount}? The balance, interest and fees will be recalculated.",
+  "@creditCardsVoidPaymentMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCardsVoided": "Voided",
+  "creditCardsVoidedBanner": "This bill is voided.",
+  "currencyAddRate": "Add exchange rate",
+  "currencyAddRateTooltip": "Add rate",
+  "currencyBaseCard": "Base currency: {code} ({symbol})",
+  "@currencyBaseCard": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyBaseCardSub": "All balances, budgets and reports use it",
+  "currencyCodeLabel": "3-letter currency code",
+  "currencyEditRate": "Edit exchange rate",
+  "currencyEmptyBody": "Add a rate for each foreign currency you spend or earn in, e.g. 1 USD = your base currency amount.",
+  "currencyEmptyTitle": "No exchange rates yet",
+  "currencyErrChoose": "Choose a currency.",
+  "currencyErrCode": "Currency code must be 3 letters, e.g. USD.",
+  "currencyErrRate": "Enter a rate greater than zero with up to 6 decimals, e.g. 122.5.",
+  "currencyFieldCurrency": "Currency",
+  "currencyInfo": "Rates are entered by you and are never fetched online. They are only used when you enter a transaction in a foreign currency. Transactions you already saved keep the rate they were saved with, so changing a rate here never rewrites history.",
+  "currencyNoProfile": "Select a profile to manage exchange rates.",
+  "currencyOtherCode": "Other code",
+  "currencyRateEquals": "1 {code} = {symbol}{rate}",
+  "@currencyRateEquals": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyRateHelper": "Base currency amount for 1 unit of the foreign currency",
+  "currencyRateLabel": "Rate (in {base})",
+  "@currencyRateLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyTitle": "Exchange rates",
+  "currencyUpdated": "Updated {date}",
+  "@currencyUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyUpdatedInactive": "Updated {date} - inactive",
+  "@currencyUpdatedInactive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardAverageDailyExpense": "Average daily expense",
+  "dashboardAverageMonthlyExpense": "Average monthly expense",
+  "dashboardBudgetUtilization": "Budget utilization",
+  "dashboardCashBalance": "Cash balance (active accounts)",
+  "dashboardCategoryDistribution": "Category distribution",
+  "dashboardCurrentMonth": "Current month",
+  "dashboardHighestSpendingDay": "Highest spending day",
+  "dashboardHighestSpendingMonth": "Highest spending month",
+  "dashboardLowestSpendingMonth": "Lowest spending month",
+  "dashboardMonthExpense": "Month expense",
+  "dashboardMonthIncome": "Month income",
+  "dashboardMonthlyBudget": "Monthly budget",
+  "dashboardMonthlyExpenseTrend": "Monthly expense trend",
+  "dashboardNoCategoryExpenses": "No category expenses this month.",
+  "dashboardNoCostItemExpenses": "No cost-item expenses this month.",
+  "dashboardNoExpensesToChart": "No expenses to chart this month.",
+  "dashboardNoProfile": "No profile",
+  "dashboardPreviousMonth": "Previous month",
+  "dashboardRemainingBudget": "Remaining budget",
+  "dashboardSelectMonth": "Select month",
+  "dashboardSpendingHighlights": "Spending highlights",
+  "dashboardSwitch": "Switch",
+  "dashboardTop5Categories": "Top 5 categories",
+  "dashboardTop5CostItems": "Top 5 cost items",
+  "dashboardTotalExpense": "Total expense",
+  "dashboardTotalIncome": "Total income",
+  "dashboardYear": "Year {year}",
+  "@dashboardYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardYearlyOverview": "Yearly overview",
+  "debtsAddDebt": "Add debt",
+  "debtsAddPayment": "Add payment",
+  "debtsAmount": "Amount",
+  "debtsAmountPositive": "Amount must be greater than zero",
+  "debtsArchived": "Archived",
+  "debtsBorrowed": "Borrowed",
+  "debtsClearField": "Clear {label}",
+  "@debtsClearField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsDue": "Due {date}",
+  "@debtsDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsDueDate": "Due date",
+  "debtsDueWithPrincipal": "{due}  •  of {principal}",
+  "@debtsDueWithPrincipal": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsEditDebt": "Edit debt",
+  "debtsGroupByPerson": "Group by person",
+  "debtsIAmOwed": "I am owed",
+  "debtsIBorrowed": "I borrowed",
+  "debtsILent": "I lent",
+  "debtsIOwe": "I owe",
+  "debtsInvalidAmount": "Enter a valid amount (max 2 decimals)",
+  "debtsLent": "Lent",
+  "debtsListTitle": "Debts & loans",
+  "debtsMarkSettled": "Mark fully settled",
+  "debtsMaxAmount": "Maximum is {amount}",
+  "@debtsMaxAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsNet": "Net",
+  "debtsNoBorrowed": "No money borrowed yet.",
+  "debtsNoDueDate": "No due date",
+  "debtsNoLent": "No money lent yet.",
+  "debtsNoPayments": "No payments yet.",
+  "debtsNotFound": "Debt not found.",
+  "debtsNotSet": "Not set",
+  "debtsNote": "Note",
+  "debtsOutstanding": "Outstanding",
+  "debtsOutstandingAmount": "Outstanding: {amount}",
+  "@debtsOutstandingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsOverdue": "Overdue",
+  "debtsOwedToMe": "Owed to me",
+  "debtsPaid": "Paid",
+  "debtsPaymentDate": "Payment date",
+  "debtsPayments": "Payments",
+  "debtsPerson": "Person",
+  "debtsPersonRequired": "Person name is required",
+  "debtsPrincipal": "Principal",
+  "debtsReminderBorrowed": "Reminder: I owe {person} {outstanding} (of {principal}).",
+  "@debtsReminderBorrowed": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "outstanding": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsReminderBorrowedDue": "Reminder: I owe {person} {outstanding} (of {principal}). Due: {date}.",
+  "@debtsReminderBorrowedDue": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "outstanding": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsReminderLent": "Reminder: {person} owes me {outstanding} (of {principal}).",
+  "@debtsReminderLent": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "outstanding": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsReminderLentDue": "Reminder: {person} owes me {outstanding} (of {principal}). Due: {date}.",
+  "@debtsReminderLentDue": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "outstanding": {
+        "type": "String"
+      },
+      "principal": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsSettle": "Settle",
+  "debtsSettleMessage": "Record a payment of {amount}?",
+  "@debtsSettleMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsShareReminder": "Share reminder",
+  "debtsShowFlatList": "Show flat list",
+  "debtsStartDate": "Start date",
+  "debtsStarted": "Started {date}",
+  "@debtsStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsStatusOpen": "Open",
+  "debtsStatusOverdue": "Overdue",
+  "debtsStatusSettled": "Settled",
+  "debtsTitle": "Debt",
+  "debtsUnarchive": "Unarchive",
+  "debtsVoid": "Void",
+  "debtsVoidMessage": "Void this payment of {amount}? The outstanding balance will increase.",
+  "@debtsVoidMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsVoidPayment": "Void payment",
+  "debtsVoided": "Voided",
+  "dpsAccountNumber": "DPS account number (optional)",
+  "dpsAccountNumberValue": "Account: {number}",
+  "@dpsAccountNumberValue": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsAdd": "Add DPS",
+  "dpsAlreadyPaid": "Installments already paid (optional)",
+  "dpsAlreadyPaidHelper": "For a DPS you already have. {count} due dates have passed. Check your statement.",
+  "@dpsAlreadyPaidHelper": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsArchive": "Archive",
+  "dpsArchived": "Archived",
+  "dpsAtRiskWarning": "{count} installments are overdue. Your bank may close this DPS. Contact the bank.",
+  "@dpsAtRiskWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsBankMaturity": "Maturity amount quoted by bank (optional)",
+  "dpsBankMaturityHelper": "Before tax. Use the figure from your bank if you have it.",
+  "dpsBankName": "Bank or institution",
+  "dpsBankRequired": "Enter a name (up to 80 characters)",
+  "dpsBankRules": "Your bank's rules",
+  "dpsBankRulesNote": "These differ between banks. Copy them from your DPS terms.",
+  "dpsCalculatedNet": "Calculated amount received: {amount}",
+  "@dpsCalculatedNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsCharges": "Excise duty and other charges",
+  "dpsChargesHelper": "Enter what the bank deducted.",
+  "dpsClose": "Close DPS",
+  "dpsCloseBank": "Closed by bank",
+  "dpsCloseConfirm": "Close this DPS with {amount} received? A closed DPS cannot be changed.",
+  "@dpsCloseConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsCloseMatured": "Matured",
+  "dpsClosePremature": "Closed early",
+  "dpsCloseTitle": "Close or encash",
+  "dpsClosingDate": "Closing date",
+  "dpsDepositDate": "Deposit date",
+  "dpsDepositTotal": "Total paid: {amount}",
+  "@dpsDepositTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsDepositedAmount": "Deposited {amount}",
+  "@dpsDepositedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsDeposits": "Deposits",
+  "dpsEarlyNote": "Rules for early closure differ between banks. Some do not allow it in the first months and many pay a lower rate. Enter the figures from your bank.",
+  "dpsEdit": "Edit DPS",
+  "dpsEmpty": "No DPS yet. Tap + to add one.",
+  "dpsEstimateHelper": "Before tax. App estimate: {amount}. Your bank's figure may differ.",
+  "@dpsEstimateHelper": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsExpectedNet": "Expected after tax",
+  "dpsExpectedTax": "Tax on profit at {rate}%",
+  "@dpsExpectedTax": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsFinalNet": "Amount actually received (optional)",
+  "dpsFinalNetHelper": "Fill only if it differs from the calculated amount.",
+  "dpsFirstDueDate": "First installment due date",
+  "dpsGraceDays": "Grace days after the due date",
+  "dpsInstallment": "Monthly installment",
+  "dpsInstallmentCount": "Number of installments",
+  "dpsInstallmentCountHelper": "{remaining} left, {overdue} overdue",
+  "@dpsInstallmentCountHelper": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "overdue": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsInstallmentDue": "Due",
+  "dpsInstallmentPaid": "Paid",
+  "dpsInstallmentUpcoming": "Upcoming",
+  "dpsInstallmentsCount": "{count} installment(s)",
+  "@dpsInstallmentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsInvalid": "Check this value",
+  "dpsLateFee": "Late fee per installment (0 if none)",
+  "dpsLateFeeCharged": "Late fee charged",
+  "dpsLateFeeValue": "Late fee {amount}",
+  "@dpsLateFeeValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsLateFeesPaid": "Late fees paid",
+  "dpsLockedNote": "The installment, term and dates are locked because deposits are recorded.",
+  "dpsMaturesOn": "All paid. Matures {date}",
+  "@dpsMaturesOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsMaturityDate": "Maturity date",
+  "dpsMaturityEstimate": "Maturity value (app estimate)",
+  "dpsMaturityFromBank": "Maturity value (from bank)",
+  "dpsMaturityNote": "Assumes every installment is paid on time. Excise duty and bank charges are not included.",
+  "dpsMissedLimit": "Missed installments in a row before closure",
+  "dpsMissedLimitHelper": "Some banks use 3. Enter 0 if yours has no such rule.",
+  "dpsNetReceived": "Amount received",
+  "dpsNextDue": "Next installment: {date}",
+  "@dpsNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsNextInstallment": "Next installment",
+  "dpsNoDeposits": "No deposits recorded yet.",
+  "dpsNotFound": "This DPS was not found.",
+  "dpsNote": "Note (optional)",
+  "dpsOneMoreWarning": "One more missed installment reaches your bank's limit of {limit}.",
+  "@dpsOneMoreWarning": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsOpenDate": "Opening date",
+  "dpsOverdueWarning": "{count} installment(s) overdue: {amount}",
+  "@dpsOverdueWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsPaidOf": "{paid} of {total} installments paid",
+  "@dpsPaidOf": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dpsPaidOn": "Paid {date}",
+  "@dpsPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsPerMonth": "{amount} per month",
+  "@dpsPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsProfit": "Profit",
+  "dpsProfitHelper": "Before tax, from the bank's statement.",
+  "dpsRate": "Yearly profit rate %",
+  "dpsRecordDeposit": "Record deposit",
+  "dpsSchedule": "Installment schedule",
+  "dpsSeparateLedgerNote": "This does not change your account balances or budgets.",
+  "dpsShowArchived": "Show archived",
+  "dpsStatusActive": "Active",
+  "dpsStatusAtRisk": "At risk",
+  "dpsStatusClosed": "Closed",
+  "dpsStatusMatured": "Matured",
+  "dpsStatusOverdue": "Overdue",
+  "dpsSummaryDeposited": "Deposited",
+  "dpsSummaryMonthly": "Per month",
+  "dpsSummaryOpen": "Open",
+  "dpsSummaryOverdue": "Overdue installments: {amount}",
+  "@dpsSummaryOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dpsTax": "Tax deducted",
+  "dpsTaxHelper": "Often 10% with a TIN and 15% without. Rules change, so confirm with your bank.",
+  "dpsTaxRate": "Tax deducted from profit %",
+  "dpsTenureMonths": "Term in months",
+  "dpsTitle": "DPS (monthly savings)",
+  "dpsUnarchive": "Unarchive",
+  "dpsVoid": "Void",
+  "dpsVoidMessage": "It stays in the history but no longer counts.",
+  "dpsVoidTitle": "Void this deposit?",
+  "dpsVoided": "Voided",
+  "dpsYears": "{years} years",
+  "@dpsYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsAdd": "Add deposit",
+  "fixedDepositsAmountPositive": "Amount must be greater than zero",
+  "fixedDepositsArchived": "Archived",
+  "fixedDepositsBadgeReissued": "Reissued",
+  "fixedDepositsBank": "Bank",
+  "fixedDepositsBankRequired": "Enter the bank name",
+  "fixedDepositsBeneficiary": "Beneficiary name",
+  "fixedDepositsCalculatedNet": "Calculated net: {amount}",
+  "@fixedDepositsCalculatedNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsClosedBanner": "This deposit is closed (encashed).",
+  "fixedDepositsClosedOn": "Closed on {date}",
+  "@fixedDepositsClosedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsClosingCharge": "Bank charge",
+  "fixedDepositsClosingDate": "Closing date",
+  "fixedDepositsClosingInterest": "Interest received",
+  "fixedDepositsClosingTax": "Tax deducted",
+  "fixedDepositsDaysLeft": "{days} days left",
+  "@fixedDepositsDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsEditDetails": "Edit bank details",
+  "fixedDepositsEditInstrument": "Edit instrument",
+  "fixedDepositsEditTitle": "Edit deposit",
+  "fixedDepositsEmpty": "No deposits yet. Tap + to add an FDR, DPS or savings certificate.",
+  "fixedDepositsEncash": "Encash",
+  "fixedDepositsEncashNote": "After encashing, this deposit is closed and its instrument can no longer be edited.",
+  "fixedDepositsEncashTitle": "Encash deposit",
+  "fixedDepositsExpectedInterest": "Expected interest",
+  "fixedDepositsExpectedNote": "An estimate (simple interest on 365 days). You enter the bank figure when you close it.",
+  "fixedDepositsFinalNet": "Final net received (optional)",
+  "fixedDepositsFinalNetHelper": "Fill only if the bank paid a different amount.",
+  "fixedDepositsHistory": "Instrument history",
+  "fixedDepositsInstrumentNo": "Instrument #{no}",
+  "@fixedDepositsInstrumentNo": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsInstrumentNumber": "Instrument number",
+  "fixedDepositsInstrumentRequired": "Enter the instrument number",
+  "fixedDepositsInstrumentRow": "Instrument {number}",
+  "@fixedDepositsInstrumentRow": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsInterestHelper": "Suggested for {days} days. Change it to the amount the bank paid.",
+  "@fixedDepositsInterestHelper": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsInterestRate": "Interest rate (% per year)",
+  "fixedDepositsInvalidAmount": "Enter a valid amount",
+  "fixedDepositsInvalidRate": "Enter a rate between 0 and 100",
+  "fixedDepositsInvalidTenure": "Enter 1 to 36500 days",
+  "fixedDepositsIssueDate": "Issue date",
+  "fixedDepositsListTitle": "Fixed deposits",
+  "fixedDepositsMaturedAgo": "Matured {days} days ago",
+  "@fixedDepositsMaturedAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsMaturedAlert": "{count} matured: encash or reissue",
+  "@fixedDepositsMaturedAlert": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsMaturedBanner": "This deposit has matured. Encash it or reissue it as a new instrument.",
+  "fixedDepositsMaturesToday": "Matures today",
+  "fixedDepositsMaturityDate": "Maturity date",
+  "fixedDepositsNetMustBePositive": "Net received must be greater than zero to reissue",
+  "fixedDepositsNetReceived": "Net received",
+  "fixedDepositsNewInstrument": "New instrument",
+  "fixedDepositsNewInstrumentNumber": "New instrument number",
+  "fixedDepositsNewPrincipal": "New principal = net received: {amount}",
+  "@fixedDepositsNewPrincipal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsNextMaturity": "Next maturity {date} • {amount}",
+  "@fixedDepositsNextMaturity": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsNotFound": "Deposit not found.",
+  "fixedDepositsNote": "Note",
+  "fixedDepositsOutcomeEncashed": "Encashed",
+  "fixedDepositsOutcomeReissued": "Reissued",
+  "fixedDepositsOutcomeRunning": "Running",
+  "fixedDepositsPrincipal": "Principal",
+  "fixedDepositsRatePerYear": "{rate}% per year",
+  "@fixedDepositsRatePerYear": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsReissue": "Reissue",
+  "fixedDepositsReissueDate": "Reissue date",
+  "fixedDepositsReissueTitle": "Reissue deposit",
+  "fixedDepositsReissuedFrom": "Reissued from #{no}",
+  "@fixedDepositsReissuedFrom": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "fixedDepositsSchemeDps": "DPS",
+  "fixedDepositsSchemeFdr": "FDR",
+  "fixedDepositsSchemeRequired": "Enter the scheme type",
+  "fixedDepositsSchemeSanchaypatra": "Sanchaypatra",
+  "fixedDepositsSchemeType": "Scheme type",
+  "fixedDepositsShowArchived": "Show archived deposits",
+  "fixedDepositsStatusActive": "Active",
+  "fixedDepositsStatusClosed": "Closed",
+  "fixedDepositsStatusMatured": "Matured",
+  "fixedDepositsSummaryInterest": "Expected interest",
+  "fixedDepositsSummaryOpen": "Open",
+  "fixedDepositsSummaryPlaced": "Placed",
+  "fixedDepositsTenureDays": "Tenure (days)",
+  "fixedDepositsTenureHelper": "≈ {months} months (30 days = 1 month)",
+  "@fixedDepositsTenureHelper": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsTenureValue": "{days} days (~{months} months)",
+  "@fixedDepositsTenureValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedDepositsTitle": "Deposit",
+  "goalsAccountLine": "Account: {account}",
+  "@goalsAccountLine": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsAccountLineArchived": "Account: {account} - archived",
+  "@goalsAccountLineArchived": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsAchieved": "Achieved",
+  "goalsAddGoal": "Add goal",
+  "goalsArchiveGoal": "Archive goal",
+  "goalsArchiveMessage": "\"{name}\" will be hidden from your goals. Your account and transactions are not affected.",
+  "@goalsArchiveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsArchiveTitle": "Archive goal?",
+  "goalsChooseAccount": "Choose the account that holds the savings.",
+  "goalsClearDate": "Clear date",
+  "goalsDaysLeft": "{days, plural, =1{1 day left ({date})} other{{days} days left ({date})}}",
+  "@goalsDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsDueToday": "Due today ({date})",
+  "@goalsDueToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsEditGoal": "Edit goal",
+  "goalsEmpty": "No savings goals yet. Tap + to add one.",
+  "goalsGoalName": "Goal name",
+  "goalsGoalReached": "Goal reached",
+  "goalsInvalidAmount": "Enter a valid amount (max 2 decimals)",
+  "goalsNameRequired": "Name is required",
+  "goalsNoAccounts": "No active accounts. Add an account first.",
+  "goalsNoDeadline": "No deadline",
+  "goalsNoteOptional": "Note (optional)",
+  "goalsOverdueBy": "Overdue by {days, plural, =1{1 day} other{{days} days}} ({date})",
+  "@goalsOverdueBy": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsProgressOf": "{current} of {target}",
+  "@goalsProgressOf": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsRemaining": "{amount} remaining",
+  "@goalsRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsRestoreGoal": "Restore goal",
+  "goalsSavePerMonth": "Save {amount} / month",
+  "@goalsSavePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsSavingsAccount": "Savings account",
+  "goalsSelectProfile": "Select a profile to manage goals.",
+  "goalsShowArchived": "Show archived",
+  "goalsTargetAmount": "Target amount",
+  "goalsTargetDate": "Target date {date}",
+  "@goalsTargetDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsTargetDateOptional": "Target date (optional)",
+  "goalsTargetPositive": "Target must be greater than zero",
+  "goalsTitle": "Savings goals",
+  "importChooseFile": "Choose CSV file",
+  "importColAmount": "Amount *",
+  "importColCategory": "Category",
+  "importColDate": "Date *",
+  "importColDescription": "Description",
+  "importColType": "Type (expense/income)",
+  "importColTypeNone": "Use the +/- sign of the amount",
+  "importCouldNotRead": "Could not read that file: {error}",
+  "@importCouldNotRead": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importDateFormat": "Date format",
+  "importDefaultCategory": "Default category for expenses",
+  "importDefaultCategoryHelp": "Used when a row has no category or its name does not match an existing category exactly. Categories are never created automatically.",
+  "importDefaultCategoryNone": "None (rows without a match are invalid)",
+  "importDelimiterTab": "tab",
+  "importFinished": "Import finished",
+  "importFirstRowHeader": "First row is a header",
+  "importImportFailed": "Import failed: {error}",
+  "@importImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importImportRows": "Import {count} rows",
+  "@importImportRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importImported": "Imported: {count}",
+  "@importImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importIntoAccount": "Import into account *",
+  "importIntro": "Import expenses and income from a bank or e-wallet CSV. Re-importing the same file never creates duplicates.",
+  "importInvalidNote": "Invalid rows are skipped; the valid rows are imported all-or-nothing.",
+  "importInvalidRows": "Invalid rows: {count}",
+  "@importInvalidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importKindExpense": "Expense",
+  "importKindIncome": "Income",
+  "importNoDescription": "(no description)",
+  "importNotMapped": "(not mapped)",
+  "importRowDuplicate": "Row {number}: already imported",
+  "@importRowDuplicate": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "importRowInvalid": "Row {number}: {cells}",
+  "@importRowInvalid": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
+  },
+  "importRowValid": "Row {number}: {kind} {amount}",
+  "@importRowValid": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "importSkippedDuplicates": "Skipped duplicates: {count}",
+  "@importSkippedDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importStep1": "1. Choose a file",
+  "importStep2": "2. Map the columns  ({rows} rows, delimiter \"{delimiter}\")",
+  "@importStep2": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "delimiter": {
+        "type": "String"
+      }
+    }
+  },
+  "importStep3": "3. Preview",
+  "importSummary": "{valid} to import · {duplicate} already imported · {invalid} invalid (showing first {shown} rows)",
+  "@importSummary": {
+    "placeholders": {
+      "valid": {
+        "type": "int"
+      },
+      "duplicate": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "int"
+      }
+    }
+  },
+  "importTitle": "Import CSV",
+  "insightsCategoryDown": "{name} is down {amount}{percent} vs last month",
+  "@insightsCategoryDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsCategoryNew": "{name} is new this month: {amount}",
+  "@insightsCategoryNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsCategoryUp": "{name} is up {amount}{percent} vs last month",
+  "@insightsCategoryUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastAtRisk": "At risk: projected {projected} is close to your {budget} budget",
+  "@insightsForecastAtRisk": {
+    "placeholders": {
+      "projected": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastDetail": "Spent so far {spent} · daily average {average} · {days} days left",
+  "@insightsForecastDetail": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "average": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsForecastNoBudget": "Projected month-end spending: {projected} (no budget set)",
+  "@insightsForecastNoBudget": {
+    "placeholders": {
+      "projected": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastOnTrack": "On track: projected {projected} of your {budget} budget",
+  "@insightsForecastOnTrack": {
+    "placeholders": {
+      "projected": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastOver": "Projected to exceed your budget by {over} ({projected} vs {budget})",
+  "@insightsForecastOver": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      },
+      "projected": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastRecurring": "Includes {amount} of upcoming recurring expenses",
+  "@insightsForecastRecurring": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsForecastTitle": "Month-end forecast",
+  "insightsNextMonth": "Next month",
+  "insightsNoData": "No spending data for this month yet.",
+  "insightsNoExpenses": "No expenses this month.",
+  "insightsNoIncome": "No income recorded this month.",
+  "insightsNothingUnusual": "Nothing unusual this month.",
+  "insightsPreviousMonth": "Previous month",
+  "insightsSavingsOverspent": "You spent {percent}% more than you earned this month",
+  "@insightsSavingsOverspent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsSavingsRate": "Savings rate",
+  "insightsSavingsSaved": "You saved {percent}% of your income this month",
+  "@insightsSavingsSaved": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsTitle": "Insights",
+  "insightsTopItems": "Top items this month",
+  "insightsTotalDown": "Total spending is down {amount}{percent} vs last month",
+  "@insightsTotalDown": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsTotalNoPrevious": "You spent {amount} with no spending last month",
+  "@insightsTotalNoPrevious": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsTotalNone": "No spending this month or last month",
+  "insightsTotalSame": "Spending is the same as last month",
+  "insightsTotalUp": "Total spending is up {amount}{percent} vs last month",
+  "@insightsTotalUp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsUnusual": "Unusual: {amount} on {label} is {excess} above your usual {usual}",
+  "@insightsUnusual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "excess": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsUnusualSpending": "Unusual spending",
+  "insightsVsLastMonth": "Vs last month",
+  "insightsWeekdayCardTitle": "Spending by weekday (last 90 days)",
+  "insightsWeekdayMostFri": "You spend the most on Fridays",
+  "insightsWeekdayMostMon": "You spend the most on Mondays",
+  "insightsWeekdayMostSat": "You spend the most on Saturdays",
+  "insightsWeekdayMostSun": "You spend the most on Sundays",
+  "insightsWeekdayMostThu": "You spend the most on Thursdays",
+  "insightsWeekdayMostTue": "You spend the most on Tuesdays",
+  "insightsWeekdayMostWed": "You spend the most on Wednesdays",
+  "ledgerAccount": "Account",
+  "ledgerAccountInactive": "{name} (inactive)",
+  "@ledgerAccountInactive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerAccountTab": "Account Ledger",
+  "ledgerBudgetTab": "Budget Ledger",
+  "ledgerClearSearch": "Clear search",
+  "ledgerColBalance": "Balance",
+  "ledgerColCategory": "Category",
+  "ledgerColCostItem": "Cost Item",
+  "ledgerColDate": "Date",
+  "ledgerColDescription": "Description",
+  "ledgerColExpense": "Expense",
+  "ledgerColIncome": "Income",
+  "ledgerColRemainingBudget": "Remaining Budget",
+  "ledgerColTransferIn": "Transfer In",
+  "ledgerColTransferOut": "Transfer Out",
+  "ledgerMonthlyBudget": "Monthly budget: {amount}",
+  "@ledgerMonthlyBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerNextMonth": "Next month",
+  "ledgerNextYear": "Next year",
+  "ledgerNoAccounts": "No accounts yet. Add an account to see its ledger.",
+  "ledgerNoBudget": "No budget",
+  "ledgerNoBudgetSet": "No budget set for this month.",
+  "ledgerNoExpenses": "No expenses in this month.",
+  "ledgerNoTransactions": "No transactions in this period.",
+  "ledgerOpeningBalance": "Opening Balance",
+  "ledgerPreviousMonth": "Previous month",
+  "ledgerPreviousYear": "Previous year",
+  "ledgerSearchHint": "Search title, remarks, category, item",
+  "ledgerSelect": "Select",
+  "ledgerTotal": "Total",
+  "loansAdd": "Add loan",
+  "loansAdjust": "Adjust / top-up",
+  "loansAdjustHelper": "The current loan is closed and a new loan replaces it. The amount is prefilled with the principal you still owe; add new money if you are topping up.",
+  "loansAdjustNewLoan": "New loan",
+  "loansAdjustTitle": "Adjust loan",
+  "loansAdjusted": "Adjusted",
+  "loansAdjustedFromBanner": "This loan replaced an earlier loan (adjustment).",
+  "loansAmount": "Amount",
+  "loansAmountPaidToClose": "Amount paid to close (optional)",
+  "loansAmountPositive": "Amount must be greater than zero",
+  "loansArchived": "Archived",
+  "loansBalanceAfter": "Balance {amount}",
+  "@loansBalanceAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansBannerAdjusted": "Adjusted on {date}: replaced by a new loan",
+  "@loansBannerAdjusted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loansBannerEarly": "Closed early on {date}",
+  "@loansBannerEarly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loansBannerPaid": "Paid to close: {amount}",
+  "@loansBannerPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansBannerRemarks": "Remarks: {remarks}",
+  "@loansBannerRemarks": {
+    "placeholders": {
+      "remarks": {
+        "type": "String"
+      }
+    }
+  },
+  "loansCloseEarly": "Close early",
+  "loansCloseEarlyNote": "The rest of the schedule is waived and the loan becomes history. An amount you enter is recorded as a payment on the closing date.",
+  "loansCloseEarlyTitle": "Close loan early",
+  "loansClosedEarly": "Early closed",
+  "loansClosedMessage": "Loan fully paid",
+  "loansClosingDate": "Closing date",
+  "loansClosingRemarks": "Remarks",
+  "loansDueOn": "Due on {date}. Pick the date you actually paid.",
+  "@loansDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loansEdit": "Edit loan",
+  "loansEmpty": "No loans yet. Tap + to add a bank loan.",
+  "loansFirstDueDate": "First installment date",
+  "loansFreqMonthly": "Monthly",
+  "loansFreqWeekly": "Weekly",
+  "loansFreqYearly": "Yearly",
+  "loansFrequency": "Repayment frequency",
+  "loansInstDue": "Due",
+  "loansInstOverdue": "Overdue",
+  "loansInstPaid": "Paid",
+  "loansInstPartial": "Partial",
+  "loansInstallment": "Installment per period",
+  "loansInstallmentHelper": "Calculated: {amount}. Leave empty to use it, or type the figure from your bank.",
+  "@loansInstallmentHelper": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansInstallmentNo": "Installment {no}",
+  "@loansInstallmentNo": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "loansInterestMethod": "Interest method",
+  "loansInterestPart": "Interest",
+  "loansInterestRate": "Annual interest rate (%)",
+  "loansInvalidAmount": "Enter a valid amount",
+  "loansInvalidRate": "Enter a rate between 0 and 100",
+  "loansInvalidTenure": "Enter 1 to 1200 installments",
+  "loansLender": "Bank / lender name",
+  "loansLenderRequired": "Enter the bank or lender name",
+  "loansListTitle": "Loans",
+  "loansMarkInstallmentPaid": "Mark installment {no} as paid",
+  "@loansMarkInstallmentPaid": {
+    "placeholders": {
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "loansMarkPaid": "Mark paid",
+  "loansMaxAmount": "Maximum is {max}",
+  "@loansMaxAmount": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "loansMethodFlat": "Flat rate",
+  "loansMethodReducing": "Reducing balance",
+  "loansMonthlyCommitment": "Per month",
+  "loansNextDueRow": "Next due {date} • {amount}",
+  "@loansNextDueRow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansNoPayments": "No payments recorded yet.",
+  "loansNotFound": "Loan not found.",
+  "loansNote": "Note",
+  "loansOverdue": "Overdue",
+  "loansOverdueSummary": "{count} overdue installments • {amount}",
+  "@loansOverdueSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPaidOfAmount": "{paid} of {total} paid",
+  "@loansPaidOfAmount": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPaidOn": "Paid on {date}",
+  "@loansPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPaidSoFar": "Paid so far",
+  "loansPaymentDate": "Payment date",
+  "loansPayments": "Payments",
+  "loansPerMonth": "{amount} / month",
+  "@loansPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPerWeek": "{amount} / week",
+  "@loansPerWeek": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPerYear": "{amount} / year",
+  "@loansPerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansPrincipal": "Loan amount (principal)",
+  "loansPrincipalPart": "Principal",
+  "loansProcessingFee": "Processing fee (optional)",
+  "loansProgressPercent": "{percent}% repaid",
+  "@loansProgressPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "loansRatePerYear": "{rate}% per year",
+  "@loansRatePerYear": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "loansRecordPayment": "Record payment",
+  "loansReferenceNo": "Loan account / reference no. (optional)",
+  "loansRemaining": "Remaining",
+  "loansRemainingAmount": "Remaining: {amount}",
+  "@loansRemainingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansRemainingInstallments": "Remaining installments",
+  "loansRemainingInterest": "Remaining interest",
+  "loansRemainingPrincipal": "Remaining principal",
+  "loansSchedule": "Schedule",
+  "loansShowArchived": "Show archived loans",
+  "loansStartDate": "Disbursement date",
+  "loansStatusActive": "Active",
+  "loansStatusClosed": "Closed",
+  "loansStatusOverdue": "Overdue",
+  "loansTenure": "Number of installments",
+  "loansTenureApprox": "≈ {years} years {months} months",
+  "@loansTenureApprox": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "loansTenureValue": "{count} installments ({frequency})",
+  "@loansTenureValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "loansTermsLocked": "Payments are recorded. You can still change the interest rate and installment (for a rate revision); other terms are locked. Void the payments to change them.",
+  "loansTitle": "Loan",
+  "loansTotalCost": "Total cost (with fee)",
+  "loansTotalInterest": "Total interest",
+  "loansTotalPayable": "Total payable",
+  "loansTotalRemaining": "Remaining",
+  "loansType": "Loan type",
+  "loansTypeBusiness": "Business loan",
+  "loansTypeEducation": "Education loan",
+  "loansTypeHome": "Home loan",
+  "loansTypeOther": "Other loan",
+  "loansTypePersonal": "Personal loan",
+  "loansTypeVehicle": "Vehicle loan",
+  "loansUnarchive": "Unarchive",
+  "loansViewPrevious": "View the previous loan",
+  "loansViewReplacement": "View the new loan",
+  "loansVoid": "Void",
+  "loansVoidMessage": "Void the payment of {amount}? The remaining balance will be recalculated.",
+  "@loansVoidMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loansVoidPayment": "Void payment",
+  "loansVoided": "Voided",
+  "notificationsBudgetAlerts": "Budget alerts",
+  "notificationsBudgetAlertsSubtitle": "Warn me at 80% and when I go over a budget",
+  "notificationsBudgetSound": "Budget alert sound",
+  "notificationsBudgetWarningBody": "You have used 80% of your budget ({spent} of {budget}).",
+  "@notificationsBudgetWarningBody": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsBudgetWarningTitle": "Budget warning: {label}",
+  "@notificationsBudgetWarningTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsCardName": "{card} card bill",
+  "@notificationsCardName": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsCategoryFallback": "Category",
+  "notificationsCollectTitle": "Money to collect",
+  "notificationsDaysAfter": "{days, plural, =1{1 day after} other{{days} days after}}",
+  "@notificationsDaysAfter": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDaysBefore": "{days, plural, =1{1 day before} other{{days} days before}}",
+  "@notificationsDaysBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDebtBorrowedName": "Debt to {person}",
+  "@notificationsDebtBorrowedName": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDebtDueTitle": "Debt payment due",
+  "notificationsDebtLentName": "{person} (to collect)",
+  "@notificationsDebtLentName": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDpsName": "{bank} DPS installment #{number}",
+  "@notificationsDpsName": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDueInDays": "{title} ({amount}) is due in {days} days ({date}).",
+  "@notificationsDueInDays": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDueToday": "{title} ({amount}) is due today.",
+  "@notificationsDueToday": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDueTomorrow": "{title} ({amount}) is due tomorrow.",
+  "@notificationsDueTomorrow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsExpireReminder": "Remind once after it expires",
+  "notificationsExpireReminderSubtitle": "One reminder if it is still unpaid after the date",
+  "notificationsFdrBodyToday": "{scheme} {number} of {bank} matures today. Principal {amount}.",
+  "@notificationsFdrBodyToday": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "bank": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsFdrBodyTomorrow": "{scheme} {number} of {bank} matures tomorrow. Principal {amount}.",
+  "@notificationsFdrBodyTomorrow": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "bank": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsFdrBodyUpcoming": "{scheme} {number} of {bank} matures in {days} days ({date}). Principal {amount}.",
+  "@notificationsFdrBodyUpcoming": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "bank": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsFdrTitle": "{scheme} maturing",
+  "@notificationsFdrTitle": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsFiresAt": "Notifies on {when}",
+  "@notificationsFiresAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsFiresAtOff": "Switched off ({when})",
+  "@notificationsFiresAtOff": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemExpiredBody": "{name} ({amount}) was due on {date} and is still unpaid.",
+  "@notificationsItemExpiredBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemExpiredTitle": "Overdue: {name}",
+  "@notificationsItemExpiredTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemTodayBody": "{name} ({amount}) is due today.",
+  "@notificationsItemTodayBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemTodayTitle": "Due today: {name}",
+  "@notificationsItemTodayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemUpcomingBody": "{name} ({amount}) is due in {days, plural, =1{1 day} other{{days} days}} ({date}). Get ready.",
+  "@notificationsItemUpcomingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsItemUpcomingTitle": "Upcoming: {name}",
+  "@notificationsItemUpcomingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsLoanName": "{lender} installment #{no}",
+  "@notificationsLoanName": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "no": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsMonthlyBudget": "Monthly budget",
+  "notificationsOff": "Off",
+  "notificationsOverBudgetBody": "You have spent {spent} of {budget} this month and are over budget.",
+  "@notificationsOverBudgetBody": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsOverBudgetTitle": "Over budget: {label}",
+  "@notificationsOverBudgetTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsOwesYouToday": "{person} owes you {amount}, due today.",
+  "@notificationsOwesYouToday": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsOwesYouTomorrow": "{person} owes you {amount}, due tomorrow.",
+  "@notificationsOwesYouTomorrow": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionDenied": "Notification permission was denied. Allow notifications for MyBudget in the system settings, then turn this on again.",
+  "notificationsPhaseExpired": "Expired",
+  "notificationsPhaseToday": "Due day",
+  "notificationsPhaseUpcoming": "Upcoming",
+  "notificationsPickDays": "Number of days",
+  "notificationsReminderSound": "Reminder sound",
+  "notificationsReminderTime": "Reminder time",
+  "notificationsReminders": "Bill & debt reminders",
+  "notificationsRemindersSubtitle": "Remind me before recurring bills and debt due dates",
+  "notificationsScheduleEmpty": "No upcoming reminders. Add a due date to a loan, card bill, debt or recurring task.",
+  "notificationsScheduleOffBanner": "Reminders are switched off, so none of these will be delivered. Turn them on in Notification settings.",
+  "notificationsSendTest": "Send test notification",
+  "notificationsSoundCustom": "Custom sound",
+  "notificationsSoundDefault": "Default",
+  "notificationsSoundSilent": "Silent",
+  "notificationsTestBody": "Notifications are working.",
+  "notificationsTestDenied": "Permission denied - cannot send",
+  "notificationsTestSent": "Test notification sent",
+  "notificationsTestTitle": "MyBudget test notification",
+  "notificationsTitle": "Notifications",
+  "notificationsTodayReminder": "Remind on the due day",
+  "notificationsTodayReminderSubtitle": "A notification on the day an installment, bill or task is due",
+  "notificationsUpcomingReminder": "Remind before the due date",
+  "notificationsUpcomingTitle": "Upcoming: {title}",
+  "@notificationsUpcomingTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsViewSchedule": "Notification schedule",
+  "notificationsViewScheduleSubtitle": "See when each reminder will fire and switch single ones off",
+  "notificationsYouOweToday": "You owe {person} {amount}, due today.",
+  "@notificationsYouOweToday": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsYouOweTomorrow": "You owe {person} {amount}, due tomorrow.",
+  "@notificationsYouOweTomorrow": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "preferencesLanguage": "Language",
+  "preferencesLanguageSystem": "System default",
+  "preferencesTheme": "Theme",
+  "preferencesThemeDark": "Dark",
+  "preferencesThemeLight": "Light",
+  "preferencesThemeSystem": "System",
+  "preferencesTitle": "Preferences",
+  "profilesCurrencyLabel": "Currency",
+  "profilesDeactivate": "Deactivate",
+  "profilesDeactivateMessage": "\"{name}\" will be hidden from selection. No data is deleted and you can reactivate it anytime.",
+  "@profilesDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesDeactivateTitle": "Deactivate profile?",
+  "profilesEmpty": "No profiles yet.\nCreate one to get started.",
+  "profilesInactiveSubtitle": "{currency} - Inactive",
+  "@profilesInactiveSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesNameLabel": "Profile name",
+  "profilesNameRequired": "Name is required",
+  "profilesNew": "New profile",
+  "profilesReactivate": "Reactivate",
+  "profilesReactivateMessage": "\"{name}\" will be available again.",
+  "@profilesReactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesReactivateTitle": "Reactivate profile?",
+  "profilesSelectTitle": "Select profile",
+  "recurringAddTooltip": "Add recurring rule",
+  "recurringClearEndDate": "Clear end date",
+  "recurringCreateRule": "Create rule",
+  "recurringDaysBefore": "{count, plural, =1{{count} day before} other{{count} days before}}",
+  "@recurringDaysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringDifferentAccount": "Choose a different account",
+  "recurringEmpty": "No recurring rules yet. Tap + to add one.",
+  "recurringEnterAmount": "Enter a valid amount",
+  "recurringEnterIncomeSource": "Enter an income source",
+  "recurringEnterTitle": "Enter a title",
+  "recurringEveryN": "{frequency} (every {count})",
+  "@recurringEveryN": {
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringFieldAccount": "Account",
+  "recurringFieldAmount": "Amount",
+  "recurringFieldCategory": "Category",
+  "recurringFieldCostItem": "Cost item (optional)",
+  "recurringFieldEndDate": "End date (optional)",
+  "recurringFieldEveryN": "Every N",
+  "recurringFieldFrequency": "Frequency",
+  "recurringFieldFromAccount": "From account",
+  "recurringFieldIncomeSource": "Income source",
+  "recurringFieldRemarks": "Remarks (optional)",
+  "recurringFieldReminder": "Reminder",
+  "recurringFieldStartDate": "Start date",
+  "recurringFieldSubCategory": "Sub-category (optional)",
+  "recurringFieldTitle": "Title",
+  "recurringFieldToAccount": "To account",
+  "recurringFormEdit": "Edit recurring rule",
+  "recurringFormNew": "New recurring rule",
+  "recurringFreqDaily": "Daily",
+  "recurringFreqMonthly": "Monthly",
+  "recurringFreqWeekly": "Weekly",
+  "recurringFreqYearly": "Yearly",
+  "recurringMin1": "Min 1",
+  "recurringNoEnd": "No end",
+  "recurringNoProfile": "Select a profile to manage recurring transactions.",
+  "recurringNoReminder": "No reminder",
+  "recurringOnTheDay": "On the day",
+  "recurringPause": "Pause",
+  "recurringReminderDefault": "Default (notification settings)",
+  "recurringResume": "Resume",
+  "recurringSaveChanges": "Save changes",
+  "recurringSelectAccount": "Select an account",
+  "recurringSelectCategory": "Select a category",
+  "recurringSelectDestination": "Select a destination",
+  "recurringStatusEnded": "Ended",
+  "recurringStatusNext": "Next: {date}",
+  "@recurringStatusNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringStatusPaused": "Paused",
+  "recurringTitle": "Recurring transactions",
+  "recurringTypeExpense": "Expense",
+  "recurringTypeIncome": "Income",
+  "recurringTypeTransfer": "Transfer",
+  "reportsAccount": "Account",
+  "reportsAccountFlow": "{name}\n+{income}  -{expense}  in {transferIn}  out {transferOut}",
+  "@reportsAccountFlow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      },
+      "transferIn": {
+        "type": "String"
+      },
+      "transferOut": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAccountMovements": "Account movements",
+  "reportsAmount": "Amount",
+  "reportsAvgMonthlyExpense": "Avg monthly expense",
+  "reportsBudget": "Budget",
+  "reportsCategory": "Category",
+  "reportsCategoryComparison": "Category comparison",
+  "reportsCategoryWiseExpense": "Category-wise expense",
+  "reportsClosing": "Closing",
+  "reportsCustomRange": "Custom range",
+  "reportsCustomRangeReport": "Custom range report",
+  "reportsCustomRangeSubtitle": "Pick any start and end date",
+  "reportsDailyExpenditure": "Daily expenditure",
+  "reportsExpense": "Expense",
+  "reportsExportCsv": "Export CSV",
+  "reportsExportFailed": "Export failed: {error}",
+  "@reportsExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsExportPdf": "Export PDF",
+  "reportsHighestMonth": "Highest month",
+  "reportsIncome": "Income",
+  "reportsIncomeVsExpense": "Income vs expense",
+  "reportsItem": "Item",
+  "reportsItems": "Items",
+  "reportsLowestMonth": "Lowest month",
+  "reportsMonth": "Month",
+  "reportsMonth01Full": "January",
+  "reportsMonth01Short": "Jan",
+  "reportsMonth02Full": "February",
+  "reportsMonth02Short": "Feb",
+  "reportsMonth03Full": "March",
+  "reportsMonth03Short": "Mar",
+  "reportsMonth04Full": "April",
+  "reportsMonth04Short": "Apr",
+  "reportsMonth05Full": "May",
+  "reportsMonth05Short": "May",
+  "reportsMonth06Full": "June",
+  "reportsMonth06Short": "Jun",
+  "reportsMonth07Full": "July",
+  "reportsMonth07Short": "Jul",
+  "reportsMonth08Full": "August",
+  "reportsMonth08Short": "Aug",
+  "reportsMonth09Full": "September",
+  "reportsMonth09Short": "Sep",
+  "reportsMonth10Full": "October",
+  "reportsMonth10Short": "Oct",
+  "reportsMonth11Full": "November",
+  "reportsMonth11Short": "Nov",
+  "reportsMonth12Full": "December",
+  "reportsMonth12Short": "Dec",
+  "reportsMonthlyComparison": "Monthly comparison",
+  "reportsMonthlyReport": "Monthly report",
+  "reportsMonthlyReportSubtitle": "Income, expense, budget, categories, daily spending",
+  "reportsNet": "Net",
+  "reportsNext": "Next",
+  "reportsNoData": "No data",
+  "reportsNoDataMonth": "No data for this month.",
+  "reportsNoDataYear": "No data for this year.",
+  "reportsNoExpensesMonth": "No expenses this month.",
+  "reportsNoExpensesRange": "No expenses in this range.",
+  "reportsNoTransactionsRange": "No transactions in this range.",
+  "reportsNotSet": "Not set",
+  "reportsOpening": "Opening",
+  "reportsOverBudget": "Over budget",
+  "reportsPrevious": "Previous",
+  "reportsPrint": "Print",
+  "reportsRangeFromTo": "{from}  to  {to}",
+  "@reportsRangeFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsRemaining": "Remaining",
+  "reportsSelectDayHelp": "Select any day in the month",
+  "reportsSelectYear": "Select year",
+  "reportsSubCategories": "Sub-categories",
+  "reportsSubCategory": "Sub-category",
+  "reportsTotal": "Total",
+  "reportsTransactions": "Transactions",
+  "reportsTxnComment": "Comment",
+  "reportsTxnTitle": "Title",
+  "reportsUtilization": "Utilization",
+  "reportsYearlyReport": "Yearly report",
+  "reportsYearlyReportSubtitle": "All 12 months, comparison, highest and lowest month",
+  "searchChipAccount": "Account",
+  "searchChipCategory": "Category",
+  "searchChipFrom": "From {date}",
+  "@searchChipFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchChipTag": "#{name}",
+  "@searchChipTag": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchChipTo": "To {date}",
+  "@searchChipTo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchClearAll": "Clear all",
+  "searchClearFilters": "Clear filters",
+  "searchClearText": "Clear text",
+  "searchEmptyHint": "Search by title, remarks, category, account, tag…",
+  "searchErrDateOrder": "From date is after to date",
+  "searchErrInvalidMax": "Invalid maximum amount",
+  "searchErrInvalidMin": "Invalid minimum amount",
+  "searchErrMinGreater": "Minimum is greater than maximum",
+  "searchFilters": "Filters",
+  "searchFrom": "From",
+  "searchHint": "Search transactions",
+  "searchMax": "Max",
+  "searchMin": "Min",
+  "searchNoResults": "No matching transactions.",
+  "searchNoneAvailable": "None available",
+  "searchRecent": "Recent searches",
+  "searchRemove": "Remove",
+  "searchReset": "Reset",
+  "searchResults": "Results",
+  "searchSectionAccounts": "Accounts",
+  "searchSectionAmount": "Amount",
+  "searchSectionCategories": "Categories",
+  "searchSectionDateRange": "Date range",
+  "searchSectionSortBy": "Sort by",
+  "searchSectionTags": "Tags",
+  "searchSectionType": "Type",
+  "searchSortHighest": "Highest",
+  "searchSortLowest": "Lowest",
+  "searchSortNewest": "Newest",
+  "searchSortOldest": "Oldest",
+  "searchTagFallback": "tag",
+  "searchTo": "To",
+  "searchTypeExpense": "Expense",
+  "searchTypeIncome": "Income",
+  "searchTypeTransfer": "Transfer",
+  "securityAppLock": "App lock",
+  "securityAppLockSubtitle": "Require a PIN to open MyBudget",
+  "securityAutoLock": "Auto-lock",
+  "securityAutoLockSubtitle": "Lock after the app is in the background",
+  "securityBiometric": "Unlock with biometrics",
+  "securityBiometricConfirm": "Confirm to enable biometric unlock",
+  "securityBiometricUnlock": "Unlock MyBudget",
+  "securityChangePin": "Change PIN",
+  "securityConfirmNewPinLabel": "Confirm new PIN",
+  "securityConfirmPinLabel": "Confirm PIN",
+  "securityCurrentPinLabel": "Current PIN",
+  "securityDelay1m": "After 1 minute",
+  "securityDelay30s": "After 30 seconds",
+  "securityDelay5m": "After 5 minutes",
+  "securityDelayImmediately": "Immediately",
+  "securityEnterPin": "Enter PIN to unlock",
+  "securityForgotPin": "Forgot PIN?",
+  "securityIncorrectPin": "Incorrect PIN.",
+  "securityIncorrectPinShort": "Incorrect PIN",
+  "securityLockout": "Too many attempts. Try again in {seconds}s.",
+  "@securityLockout": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "securityLockoutShort": "Too many attempts. Try again in {seconds}s",
+  "@securityLockoutShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "securityNewPinLabel": "New PIN (4-6 digits)",
+  "securityNewPinsMismatch": "New PINs do not match.",
+  "securityNewRecoveryCode": "New recovery code",
+  "securityNewRecoveryCodeSubtitle": "Replaces your old code",
+  "securityNotEnabled": "App lock is not enabled.",
+  "securityPinChanged": "PIN changed",
+  "securityPinInvalid": "PIN must be 4 to 6 digits.",
+  "securityPinsMismatch": "PINs do not match.",
+  "securityRecoverAction": "Reset",
+  "securityRecoverBody": "Enter your recovery code. App lock will be turned off, and you can set a new PIN in Settings > Security.",
+  "securityRecoverCancel": "Back",
+  "securityRecoverInvalid": "That recovery code is not correct.",
+  "securityRecoverLabel": "Recovery code",
+  "securityRecoverTitle": "Reset with recovery code",
+  "securityRecoveryBody": "If you forget your PIN, this code is the only way back in. Write it down and keep it somewhere safe. It is shown only once.",
+  "securityRecoveryCopied": "Code copied",
+  "securityRecoveryCopy": "Copy",
+  "securityRecoverySaved": "I have saved it",
+  "securityRecoveryTitle": "Your recovery code",
+  "securitySetPin": "Set PIN",
+  "securityTitle": "Security",
+  "securityTurnOff": "Turn off app lock",
+  "setupAllDone": "All set! You are ready to use MyBudget.",
+  "setupCardAction": "Continue",
+  "setupCardTitle": "Finish setting up",
+  "setupDismiss": "Hide this guide",
+  "setupDone": "Done",
+  "setupGo": "Go",
+  "setupOpenManual": "Read the user manual",
+  "setupProgress": "{done} of {total} steps done",
+  "@setupProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupStepAccount": "Add an account",
+  "setupStepAccountBody": "Where your money sits, such as Cash or a bank. Enter its opening balance.",
+  "setupStepBudget": "Set this month's budget",
+  "setupStepBudgetBody": "How much you plan to spend this month.",
+  "setupStepCategory": "Create a category",
+  "setupStepCategoryBody": "For example Food or Transport. Sub-categories and items can come later.",
+  "setupStepTransaction": "Record your first transaction",
+  "setupStepTransactionBody": "Add an expense or some income.",
+  "setupTitle": "Getting started",
+  "splitAccount": "Account",
+  "splitAddLine": "Add line",
+  "splitAmount": "Amount",
+  "splitBillTitle": "Title (optional)",
+  "splitCategory": "Category",
+  "splitCostItem": "Cost item (optional)",
+  "splitErrAccount": "Choose an account.",
+  "splitErrLine": "Every line needs a category and an amount greater than zero.",
+  "splitIntro": "Use this when one bill covers several categories, for example groceries and household items. Each line is saved as its own expense, all together or not at all.",
+  "splitLine": "Line {n}",
+  "@splitLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "splitOpen": "Split a bill",
+  "splitRemoveLine": "Remove line",
+  "splitSave": "Save split",
+  "splitSaved": "{n} expenses saved",
+  "@splitSaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "splitSubCategory": "Sub-category (optional)",
+  "splitTitle": "Split a bill",
+  "splitTotal": "Total: {amount}",
+  "@splitTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subCategoriesActivateMessage": "\"{name}\" will be available again.",
+  "@subCategoriesActivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subCategoriesActivateTitle": "Activate sub-category?",
+  "subCategoriesAdd": "Add sub-category",
+  "subCategoriesCategoryLabel": "Category",
+  "subCategoriesDeactivateMessage": "\"{name}\" will be hidden from new entries. Existing data is kept.",
+  "@subCategoriesDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subCategoriesDeactivateTitle": "Deactivate sub-category?",
+  "subCategoriesEdit": "Edit sub-category",
+  "subCategoriesEmpty": "No sub-categories found.",
+  "subCategoriesInactiveSubtitle": "{category} - inactive",
+  "@subCategoriesInactiveSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "subCategoriesLoadError": "Could not load sub-categories: {error}",
+  "@subCategoriesLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "subCategoriesNameLabel": "Name",
+  "subCategoriesNameRequired": "Name is required",
+  "subCategoriesSearchHint": "Search sub-categories",
+  "subCategoriesSelectCategory": "Select a category",
+  "subCategoriesSelectProfile": "Select a profile first.",
+  "subCategoriesShowInactive": "Show inactive",
+  "subCategoriesTitle": "Sub-categories",
+  "tagsAdd": "Add tag",
+  "tagsArchiveMessage": "\"{name}\" stays on old transactions but can no longer be added to new ones.",
+  "@tagsArchiveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsArchiveTitle": "Archive tag",
+  "tagsArchived": "Archived",
+  "tagsDateRange": "{from}  to  {to}",
+  "@tagsDateRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsEdit": "Edit tag",
+  "tagsEmpty": "No tags yet. Tap + to create one.",
+  "tagsHideArchived": "Hide archived",
+  "tagsName": "Name",
+  "tagsNameRequired": "Tag name is required.",
+  "tagsNew": "New tag",
+  "tagsNewName": "New tag name",
+  "tagsReportEmpty": "No tagged transactions in this range.",
+  "tagsReportTitle": "Tag report",
+  "tagsShowArchived": "Show archived",
+  "tagsTitle": "Tags",
+  "tagsTransactionCount": "{count, plural, =1{{count} transaction} other{{count} transactions}}",
+  "@tagsTransactionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionsAccount": "Account",
+  "transactionsAddExchangeRates": "Add exchange rates",
+  "transactionsAmount": "Amount",
+  "transactionsAmountPositive": "Amount must be greater than zero",
+  "transactionsAuditCreated": "Created",
+  "transactionsAuditDeleted": "Deleted",
+  "transactionsAuditEdited": "Edited",
+  "transactionsAuditRestored": "Restored",
+  "transactionsCalculator": "Calculator",
+  "transactionsCannotConvertSave": "This amount cannot be converted at the selected rate (it rounds to zero or is too large). Change the amount or rate.",
+  "transactionsCategory": "Category",
+  "transactionsChangeAmount": "amount: {from} → {to}",
+  "@transactionsChangeAmount": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsChangeGeneric": "{field}: {from} → {to}",
+  "@transactionsChangeGeneric": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsChangeOriginalAmount": "original amount: {from} → {to}",
+  "@transactionsChangeOriginalAmount": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsChangeOriginalCurrency": "original currency: {from} → {to}",
+  "@transactionsChangeOriginalCurrency": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsChangeRate": "rate: {from} → {to}",
+  "@transactionsChangeRate": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsChooseDifferentAccount": "Choose a different account",
+  "transactionsConvertFail": "Amount cannot be converted (rounds to zero or too large).",
+  "transactionsConvertedLine": "= {amount} at 1 {code} = {rate}",
+  "@transactionsConvertedLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsCostItem": "Cost item",
+  "transactionsCostItemOptional": "Cost item (optional)",
+  "transactionsDate": "Date",
+  "transactionsDeleteMessage": "This transaction will be removed from balances, budgets and reports. You can undo this.",
+  "transactionsDeleteTitle": "Delete transaction?",
+  "transactionsDeleteTransferMessage": "This transfer will be removed from both accounts. You can undo this.",
+  "transactionsDeleted": "Transaction deleted",
+  "transactionsDeletedCannotEdit": "This transaction is deleted. Restore it to edit.",
+  "transactionsDescription": "Description",
+  "transactionsDetailTitle": "Transaction",
+  "transactionsEditTitle": "Edit transaction",
+  "transactionsEnterAmount": "Enter an amount",
+  "transactionsEnterIncomeSource": "Enter an income source",
+  "transactionsExcludedNote": "It is excluded from balances, budgets and reports.",
+  "transactionsExtrasWarning": "Warning: {problems}. You can add them by editing the transaction.",
+  "@transactionsExtrasWarning": {
+    "placeholders": {
+      "problems": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsFieldDate": "txnDate",
+  "transactionsFieldIncomeSource": "incomeSource",
+  "transactionsFieldRemarks": "remarks",
+  "transactionsFieldTitle": "title",
+  "transactionsFieldType": "type",
+  "transactionsFromAccount": "From account",
+  "transactionsHistory": "History",
+  "transactionsHistoryLoadFailed": "Could not load history: {error}",
+  "@transactionsHistoryLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsInactiveSuffix": "{name} (inactive)",
+  "@transactionsInactiveSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsIncomeSource": "Income source",
+  "transactionsInvalidAmount": "Enter a valid amount, like 1250 or 1250.50 (max 2 decimals)",
+  "transactionsIsDeleted": "This transaction is deleted",
+  "transactionsKeypadAmountPositive": "Amount must be greater than zero.",
+  "transactionsKeypadUseAmount": "Use amount",
+  "transactionsNoAccounts": "No accounts yet.\nCreate an account in Settings > Accounts before adding transactions.",
+  "transactionsNoCategories": "No categories yet. Create a category in Settings > Categories to record expenses.",
+  "transactionsNoHistory": "No history yet.",
+  "transactionsNoRate": "No exchange rate for {code}. Add one in exchange rates.",
+  "@transactionsNoRate": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsNotFound": "Transaction not found.",
+  "transactionsOriginalLine": "{original} at 1 {code} = {symbol}{rate}",
+  "@transactionsOriginalLine": {
+    "placeholders": {
+      "original": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsRateLine": "1 {code} = {symbol}{rate}",
+  "@transactionsRateLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsReceipts": "Receipts",
+  "transactionsReceiptsSaveFailed": "receipts could not be saved ({reason})",
+  "@transactionsReceiptsSaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsRemarks": "Remarks",
+  "transactionsRemarksOptional": "Remarks (optional)",
+  "transactionsRepeatLast": "Repeat last",
+  "transactionsRestored": "Transaction restored",
+  "transactionsSaveChanges": "Save changes",
+  "transactionsSaveFailed": "Could not save the transaction: {error}",
+  "@transactionsSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsSaved": "Transaction saved",
+  "transactionsSavedWithWarning": "Transaction saved. {warning}",
+  "@transactionsSavedWithWarning": {
+    "placeholders": {
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsSelectAccount": "Select an account",
+  "transactionsSelectCategory": "Select a category",
+  "transactionsSelectProfileFirst": "Select a profile first.",
+  "transactionsSource": "Source",
+  "transactionsSourceBusiness": "Business",
+  "transactionsSourceFreelance": "Freelance",
+  "transactionsSourceOther": "Other",
+  "transactionsSourceSalary": "Salary",
+  "transactionsSubCategory": "Sub-category",
+  "transactionsSubCategoryOptional": "Sub-category (optional)",
+  "transactionsTags": "Tags",
+  "transactionsTagsSaveFailed": "tags could not be saved ({reason})",
+  "@transactionsTagsSaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsTitle": "Title",
+  "transactionsTitleOptional": "Title (optional)",
+  "transactionsToAccount": "To account",
+  "transactionsTypeExpense": "Expense",
+  "transactionsTypeIncome": "Income",
+  "transactionsTypeTransfer": "Transfer",
+  "transactionsUpdated": "Transaction updated",
+  "transactionsWarningAnd": " and ",
+  "upcomingCard": "Card bill",
+  "upcomingCount": "{count} payments",
+  "@upcomingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingDebt": "Debt",
+  "upcomingDps": "DPS installment",
+  "upcomingDueOn": "Due {date}",
+  "@upcomingDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingDueToday": "Due today",
+  "upcomingDueTomorrow": "Due tomorrow",
+  "upcomingDueTotal": "Due in {days} days: {amount}",
+  "@upcomingDueTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingLoan": "Loan",
+  "upcomingNextDays": "Next {days} days",
+  "@upcomingNextDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingNothingDue": "Nothing due in the next {days} days.",
+  "@upcomingNothingDue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingOverdueSince": "Overdue since {date}",
+  "@upcomingOverdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingOverdueTotal": "Overdue: {amount}",
+  "@upcomingOverdueTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingRecurring": "Recurring",
+  "upcomingShowAll": "Show all ({count})",
+  "@upcomingShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingShowLess": "Show less",
+  "upcomingTitle": "Upcoming payments",
+  "walletsAddAccount": "Add account",
+  "walletsAddMoney": "Add money",
+  "walletsAmount": "Amount",
+  "walletsBalanceAfter": "Balance after: {amount}",
+  "@walletsBalanceAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletsCardsNote": "Credit-card accounts are shown separately and are not part of the total.",
+  "walletsClosing": "Closing",
+  "walletsCurrentBalance": "Current balance",
+  "walletsDate": "Date",
+  "walletsEmpty": "No accounts yet. Add a cash, bank or mobile wallet account to start tracking balances.",
+  "walletsInOut": "In {inAmount} · Out {outAmount}",
+  "@walletsInOut": {
+    "placeholders": {
+      "inAmount": {
+        "type": "String"
+      },
+      "outAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletsLedgerTitle": "Ledger",
+  "walletsMoneyAdded": "Money added",
+  "walletsMoneyIn": "Money in",
+  "walletsMoneyOut": "Money out",
+  "walletsNoMovements": "No movements in this period.",
+  "walletsNoOtherAccount": "Add another account first to transfer money.",
+  "walletsNotFound": "Account not found.",
+  "walletsNote": "Note (optional)",
+  "walletsOpening": "Opening",
+  "walletsOpeningBalance": "Opening balance",
+  "walletsPeriod3Months": "Last 3 months",
+  "walletsPeriodAll": "All",
+  "walletsPeriodMonth": "This month",
+  "walletsPeriodYear": "This year",
+  "walletsPreviewAdd": "Current {current} + {added} = {after} after",
+  "@walletsPreviewAdd": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "added": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "walletsPreviewMove": "{name}: {before} → {after}",
+  "@walletsPreviewMove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "walletsSource": "Source",
+  "walletsSourceDeposit": "Deposit",
+  "walletsSourceGift": "Gift",
+  "walletsSourceInterest": "Interest",
+  "walletsSourceOther": "Other",
+  "walletsSourceRequired": "Enter the source of this money",
+  "walletsSourceSalary": "Salary",
+  "walletsThisMonth": "This month",
+  "walletsTitle": "Wallets & balances",
+  "walletsTotalBalance": "Total balance",
+  "walletsTotalIn": "Total in",
+  "walletsTotalNote": "Cash, bank, mobile and savings accounts (credit cards excluded)",
+  "walletsTotalOut": "Total out",
+  "walletsTransferHint": "Moving money from a bank to cash is a withdrawal.",
+  "walletsTransferSaved": "Transfer saved",
+  "walletsTransferTo": "Transfer to",
+  "walletsTransferWithdraw": "Transfer / Withdraw"
+}
