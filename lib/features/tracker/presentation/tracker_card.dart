@@ -61,17 +61,26 @@ class TrackerTile extends StatelessWidget {
   }
 }
 
-/// Dashboard shortcut to the newest tracked income; empty when there is none.
+/// Dashboard shortcut: the newest tracked income, else a way to start.
 class TrackerCard extends ConsumerWidget {
   const TrackerCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final latest = ref.watch(trackerListProvider).value?.firstOrNull;
-    if (latest == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: TrackerTile(latest),
+      child: latest != null
+          ? TrackerTile(latest)
+          : Card(
+              child: ListTile(
+                leading: const Icon(Icons.route_outlined),
+                title: Text(context.l10n.trackerTitle),
+                subtitle: Text(context.l10n.trackerAdd),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/tracker'),
+              ),
+            ),
     );
   }
 }

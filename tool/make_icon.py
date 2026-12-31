@@ -224,8 +224,9 @@ def main():
         # Splash logo for Android 11 and older.
         save(resize(legacy, round(112 * scale)), RES / f"drawable-{name}" / "splash_logo.png")
 
-    # Google Play: full-bleed square, no transparency (Play rounds the corners).
-    save(resize(crop_dp(full, 76), 512).convert("RGB"), ROOT / "docs" / "playstore_icon_512.png")
+    # Google Play: full-bleed square saved as 32-bit PNG, fully opaque (Play
+    # asks for an alpha channel and rounds the corners itself).
+    save(resize(crop_dp(full, 76), 512).convert("RGBA"), ROOT / "docs" / "playstore_icon_512.png")
 
     preview = os.environ.get("ICON_PREVIEW")
     if preview:
