@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/providers/core_providers.dart';
+import '../../budgets/presentation/budget_month_widgets.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../domain/transaction_models.dart';
 import '../providers/transaction_providers.dart';
 
@@ -32,6 +35,13 @@ class _SplitExpenseScreenState extends ConsumerState<SplitExpenseScreen> {
   final _lines = [_Line(), _Line()];
   int? _accountId;
   DateTime _date = DateTime.now();
+
+  /// Budget month picked by hand; null = the default for the date.
+  String? _chosenBudgetMonth;
+
+  String get _budgetMonth =>
+      _chosenBudgetMonth ??
+      BudgetMonth.resolve(_date, ref.read(currentBudgetMonthSettingProvider));
   String? _error;
   bool _busy = false;
   // One key per screen visit so a double tap or retry cannot duplicate rows.
@@ -95,6 +105,7 @@ class _SplitExpenseScreenState extends ConsumerState<SplitExpenseScreen> {
             profileId: pid,
             accountId: _accountId!,
             date: dateKey(_date),
+            budgetMonth: _budgetMonth,
             lines: lines,
             title: _title.text,
             remarks: _remarks.text,
@@ -143,6 +154,13 @@ class _SplitExpenseScreenState extends ConsumerState<SplitExpenseScreen> {
             icon: const Icon(Icons.event),
             label: Text(dateKey(_date)),
             onPressed: _pickDate,
+          ),
+          const SizedBox(height: 12),
+          BudgetMonthField(
+            date: _date,
+            value: _budgetMonth,
+            categoryIds: {for (final line in _lines) ?line.categoryId},
+            onChanged: (v) => setState(() => _chosenBudgetMonth = v),
           ),
           const SizedBox(height: 12),
           TextField(

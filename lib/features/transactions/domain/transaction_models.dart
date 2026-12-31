@@ -28,6 +28,7 @@ class TransactionView {
     this.originalCurrency,
     this.rateMicro,
     required this.date,
+    this.budgetMonth,
     this.title,
     this.remarks,
     required this.isDeleted,
@@ -65,6 +66,12 @@ class TransactionView {
 
   /// 'yyyy-MM-dd'
   final String date;
+
+  /// Stored budget month; null for transfers and older rows.
+  final String? budgetMonth;
+
+  /// 'yyyy-MM' whose budget and reports this counts in.
+  String get budgetMonthKey => budgetMonth ?? date.substring(0, 7);
   final String? title;
   final String? remarks;
   final bool isDeleted;

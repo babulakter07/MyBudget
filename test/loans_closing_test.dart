@@ -320,6 +320,10 @@ CREATE TABLE loan_payments (
               "INSERT INTO loans (id,profile_id,lender_name,principal_minor,interest_rate_bp,tenure_count,installment_minor,start_date,first_due_date,created_at,updated_at) "
               "VALUES (1,1,'City Bank',10000000,1200,12,888488,'2026-01-01','2026-02-01',$_ts,$_ts)",
             );
+            // Exists in every database since v2; the v10 step adds a column to it.
+            raw.execute(
+              'CREATE TABLE financial_transactions (id INTEGER PRIMARY KEY)',
+            );
             raw.execute('PRAGMA user_version = 6');
           },
         ),

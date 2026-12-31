@@ -15,13 +15,20 @@ abstract class NotificationGateway {
   /// Asks for POST_NOTIFICATIONS (Android 13+). Returns whether granted.
   Future<bool> requestPermission();
 
+  /// Calls [onTap] with the payload of a tapped notification, including the
+  /// one that started the app.
+  Future<void> listenForTaps(void Function(String payload) onTap);
+
   /// Schedules (inexact, no exact-alarm permission). Same id replaces.
+  /// With [repeatDaily] it fires every day at the time of day of [when].
   Future<void> schedule({
     required int id,
     required DateTime when,
     required String title,
     required String body,
     NotificationKind kind = NotificationKind.recurring,
+    bool repeatDaily = false,
+    String? payload,
   });
 
   Future<void> cancel(int id);
@@ -47,6 +54,24 @@ class LocalNotificationGateway implements NotificationGateway {
   /// Source of the user's chosen sounds (default sound when null).
   final SharedPreferences? _prefs;
   bool _initialised = false;
+  bool _launchChecked = false;
+  void Function(String payload)? _onTap;
+
+  void _tapped(String? payload) {
+    if (payload != null) _onTap?.call(payload);
+  }
+
+  @override
+  Future<void> listenForTaps(void Function(String payload) onTap) async {
+    _onTap = onTap;
+    await init();
+    if (_launchChecked) return;
+    _launchChecked = true;
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      _tapped(launch!.notificationResponse?.payload);
+    }
+  }
 
   @override
   Future<void> init() async {
@@ -62,6 +87,7 @@ class LocalNotificationGateway implements NotificationGateway {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_stat_mybudget'),
       ),
+      onDidReceiveNotificationResponse: (r) => _tapped(r.payload),
     );
     _initialised = true;
   }
@@ -71,21 +97,33 @@ class LocalNotificationGateway implements NotificationGateway {
     final sounds = _prefs == null
         ? const NotificationSounds()
         : NotificationSounds.load(_prefs);
+    final daily = kind == NotificationKind.dailyExpense;
     final sound = budget ? sounds.budget : sounds.reminders;
-    final baseId = budget
-        ? NotificationChannels.budget
-        : NotificationChannels.reminders;
+    // Its own channel, so Android settings can control it separately.
+    final (baseId, name, description) = budget
+        ? (
+            NotificationChannels.budget,
+            NotificationChannels.budgetName,
+            NotificationChannels.budgetDescription,
+          )
+        : daily
+        ? (
+            NotificationChannels.dailyExpense,
+            NotificationChannels.dailyExpenseName,
+            NotificationChannels.dailyExpenseDescription,
+          )
+        : (
+            NotificationChannels.reminders,
+            NotificationChannels.remindersName,
+            NotificationChannels.remindersDescription,
+          );
     return NotificationDetails(
       android: AndroidNotificationDetails(
         // A channel's sound is fixed once created, so each sound choice
         // uses its own channel id.
         '$baseId${sound.channelSuffix}',
-        budget
-            ? NotificationChannels.budgetName
-            : NotificationChannels.remindersName,
-        channelDescription: budget
-            ? NotificationChannels.budgetDescription
-            : NotificationChannels.remindersDescription,
+        name,
+        channelDescription: description,
         importance: Importance.high,
         priority: Priority.high,
         playSound: !sound.isSilent,
@@ -114,6 +152,8 @@ class LocalNotificationGateway implements NotificationGateway {
     required String title,
     required String body,
     NotificationKind kind = NotificationKind.recurring,
+    bool repeatDaily = false,
+    String? payload,
   }) async {
     await init();
     await _plugin.zonedSchedule(
@@ -123,6 +163,8 @@ class LocalNotificationGateway implements NotificationGateway {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       title: title,
       body: body,
+      payload: payload,
+      matchDateTimeComponents: repeatDaily ? DateTimeComponents.time : null,
     );
   }
 
@@ -172,6 +214,18 @@ class FakeNotificationGateway implements NotificationGateway {
   /// Everything shown immediately, in order.
   final List<PlannedNotification> shown = [];
 
+  /// Ids scheduled to repeat every day, and the payload of each id.
+  final Set<int> dailyIds = {};
+  final Map<int, String?> payloads = {};
+
+  /// Set by [listenForTaps]; call it to simulate a tap.
+  void Function(String payload)? onTap;
+
+  @override
+  Future<void> listenForTaps(void Function(String payload) onTap) async {
+    this.onTap = onTap;
+  }
+
   @override
   Future<void> init() async => initCalls++;
 
@@ -188,8 +242,12 @@ class FakeNotificationGateway implements NotificationGateway {
     required String title,
     required String body,
     NotificationKind kind = NotificationKind.recurring,
+    bool repeatDaily = false,
+    String? payload,
   }) async {
     scheduleCalls++;
+    payloads[id] = payload;
+    repeatDaily ? dailyIds.add(id) : dailyIds.remove(id);
     scheduled[id] = PlannedNotification(
       id: id,
       when: when,
@@ -203,12 +261,14 @@ class FakeNotificationGateway implements NotificationGateway {
   Future<void> cancel(int id) async {
     cancelCalls++;
     scheduled.remove(id);
+    dailyIds.remove(id);
   }
 
   @override
   Future<void> cancelAll() async {
     cancelAllCalls++;
     scheduled.clear();
+    dailyIds.clear();
   }
 
   @override

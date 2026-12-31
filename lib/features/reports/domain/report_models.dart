@@ -161,7 +161,8 @@ class MonthlyReport {
   final List<SubCategoryTotal> subCategories;
   final List<ItemTotal> items;
 
-  /// One entry per calendar day of the month (zeros included).
+  /// One entry per calendar day of the month (zeros included), stretched to
+  /// cover spending counted in this budget month but dated outside it.
   final List<DailyTotal> daily;
   final List<AccountMovement> accounts;
 
@@ -322,4 +323,15 @@ class RangeReport {
 
   int get netMinor => incomeMinor - expenseMinor;
   bool get isEmpty => incomeMinor == 0 && expenseMinor == 0;
+}
+
+/// One entry of the Reports tab's budget dropdown.
+class BudgetChoice {
+  const BudgetChoice({required this.month, required this.budgetMinor});
+
+  /// 'yyyy-MM'.
+  final String month;
+
+  /// Null when the month has entries (or is current) but no budget.
+  final int? budgetMinor;
 }

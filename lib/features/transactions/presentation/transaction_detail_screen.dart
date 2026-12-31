@@ -10,6 +10,7 @@ import '../../../core/utils/currency.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
+import '../../budgets/presentation/budget_month_widgets.dart';
 import '../../../shared/providers/core_providers.dart';
 import '../../attachments/presentation/attachments_section.dart';
 import '../../profiles/data/profile_providers.dart';
@@ -181,6 +182,8 @@ class _Body extends StatelessWidget {
         const SizedBox(height: 12),
         _row(l.transactionsDescription, t.description),
         _row(l.transactionsDate, t.date),
+        if (!t.isTransfer)
+          _row(l.budgetsMonthField, budgetMonthLabel(l, t.budgetMonthKey)),
         if (t.isTransfer) ...[
           _row(l.transactionsFromAccount, t.accountName),
           _row(l.transactionsToAccount, t.toAccountName),
@@ -250,6 +253,7 @@ class _Body extends StatelessWidget {
     'remarks' => l.transactionsFieldRemarks,
     'incomeSource' => l.transactionsFieldIncomeSource,
     'txnDate' => l.transactionsFieldDate,
+    'budgetMonth' => l.budgetsMonthField,
     'type' => l.transactionsFieldType,
     _ => key,
   };

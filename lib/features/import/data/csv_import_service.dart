@@ -225,6 +225,8 @@ class CsvImportService {
               categoryId: r.categoryId!,
               amountMinor: r.amountMinor!,
               date: r.date!,
+              // Imported history belongs to the month it happened in.
+              budgetMonth: r.date!.substring(0, 7),
               title: title,
               remarks: 'Imported from CSV',
               idempotencyKey: r.key,
@@ -236,6 +238,8 @@ class CsvImportService {
               incomeSource: r.incomeSource!,
               amountMinor: r.amountMinor!,
               date: r.date!,
+              // Imported history belongs to the month it happened in.
+              budgetMonth: r.date!.substring(0, 7),
               title: title,
               remarks: 'Imported from CSV',
               idempotencyKey: r.key,

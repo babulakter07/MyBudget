@@ -28,24 +28,33 @@ class DashboardView extends ConsumerWidget {
       data: (profile) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.account_circle_outlined),
-              title: Text(profile?.name ?? context.l10n.dashboardNoProfile),
-              subtitle: Text(profile?.currencyCode ?? ''),
-              trailing: TextButton.icon(
-                onPressed: () => context.go('/profiles'),
-                icon: const Icon(Icons.swap_horiz),
-                label: Text(context.l10n.dashboardSwitch),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: CircleAvatar(
+              radius: 22,
+              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+              child: Icon(
+                Icons.person,
+                color: Theme.of(context).colorScheme.onPrimaryContainer,
               ),
+            ),
+            title: Text(
+              profile?.name ?? context.l10n.dashboardNoProfile,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            subtitle: Text(profile?.currencyCode ?? ''),
+            trailing: TextButton.icon(
+              onPressed: () => context.go('/profiles'),
+              icon: const Icon(Icons.swap_horiz),
+              label: Text(context.l10n.dashboardSwitch),
             ),
           ),
           const SizedBox(height: 8),
-          const UpcomingPaymentsCard(),
           const _PeriodFilter(),
           const SizedBox(height: 12),
           const OverviewSection(),
           const SizedBox(height: 12),
+          const UpcomingPaymentsCard(),
           const InsightsHighlightsCard(),
           const GoalsSummaryCard(),
           const DebtSummaryCard(),

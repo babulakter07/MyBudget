@@ -21,6 +21,10 @@ CREATE TABLE financial_profiles (
         raw.execute(
           "INSERT INTO financial_profiles VALUES (1,'Home','BDT',1,$_ts,$_ts)",
         );
+        // Exists in every database since v2; the v10 step adds a column to it.
+        raw.execute(
+          'CREATE TABLE financial_transactions (id INTEGER PRIMARY KEY)',
+        );
         raw.execute('PRAGMA user_version = 5');
       },
     ),
@@ -45,8 +49,8 @@ const _bill =
     "VALUES (1,1,1,'2026-03','2026-03-05','2026-03-25',100000,5000,1,$_ts,$_ts)";
 
 void main() {
-  test('schema version is 8', () {
-    expect(AppDatabase.currentSchemaVersion, 8);
+  test('schema version is 10', () {
+    expect(AppDatabase.currentSchemaVersion, 10);
   });
 
   test('v5 -> v6 creates loan and credit card tables, keeps data', () async {

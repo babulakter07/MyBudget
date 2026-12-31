@@ -95,6 +95,82 @@ void main() {
       clock: () => now,
     );
   });
+
+  group('daily expense reminder', () {
+    NotificationSettings daily({
+      bool on = true,
+      int minutes = 20 * 60 + 30,
+      bool bills = false,
+    }) => NotificationSettings(
+      remindersEnabled: bills,
+      dailyExpenseEnabled: on,
+      dailyExpenseMinutes: minutes,
+    );
+
+    test(
+      'repeats every day at the chosen time, without bill reminders',
+      () async {
+        await daily().save(prefs);
+        await scheduler.resync();
+        final n = gateway.scheduled[dailyExpenseNotificationId]!;
+        expect(gateway.scheduled, hasLength(1));
+        expect(n.when, DateTime(2026, 11, 18, 20, 30));
+        expect(n.kind, NotificationKind.dailyExpense);
+        expect(gateway.dailyIds, {dailyExpenseNotificationId});
+        expect(gateway.payloads[dailyExpenseNotificationId], addExpensePayload);
+      },
+    );
+
+    test('a time already passed today starts tomorrow', () async {
+      await daily(minutes: 7 * 60).save(prefs);
+      await scheduler.resync();
+      expect(
+        gateway.scheduled[dailyExpenseNotificationId]!.when,
+        DateTime(2026, 11, 19, 7),
+      );
+    });
+
+    test(
+      'sits beside bill reminders, follows a new time and switches off',
+      () async {
+        await addRule(db, pid, acc);
+        await daily(bills: true).save(prefs);
+        await scheduler.resync();
+        await scheduler.resync();
+        expect(gateway.scheduled.length, greaterThan(1));
+        expect(gateway.dailyIds, {dailyExpenseNotificationId});
+
+        await daily(bills: true, minutes: 22 * 60).save(prefs);
+        await scheduler.resync();
+        expect(
+          gateway.scheduled[dailyExpenseNotificationId]!.when,
+          DateTime(2026, 11, 18, 22),
+        );
+
+        await daily(on: false).save(prefs);
+        await scheduler.resync();
+        expect(gateway.scheduled, isEmpty);
+      },
+    );
+
+    test('next time rolls over month and year ends', () {
+      expect(
+        nextDailyTime(DateTime(2026, 12, 31, 23), 60),
+        DateTime(2027, 1, 1, 1),
+      );
+      expect(
+        nextDailyTime(DateTime(2026, 3, 5, 21), 21 * 60),
+        DateTime(2026, 3, 6, 21),
+      );
+    });
+
+    test('a broken saved time falls back to 9 PM', () async {
+      await prefs.setInt(NotificationSettings.dailyExpenseTimeKey, 5000);
+      final s = NotificationSettings.load(prefs);
+      expect(s.dailyExpenseMinutes, 21 * 60);
+      expect(s.dailyExpenseEnabled, isFalse);
+    });
+  });
   tearDown(() => db.close());
 
   group('scheduler', () {

@@ -14,7 +14,7 @@ const String backupFormatName = 'mybudget-backup';
 /// restore with empty tables);
 /// 6 = adds schema v8 (`dps_accounts`, `dps_payments`; older files restore
 /// with empty tables).
-const int backupFormatVersion = 6;
+const int backupFormatVersion = 8;
 
 /// Origin of a backup file. Encoded in the file name prefix.
 enum BackupKind {

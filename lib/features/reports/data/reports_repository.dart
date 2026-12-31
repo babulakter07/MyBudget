@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../domain/report_models.dart';
 
@@ -26,7 +27,7 @@ class ReportsRepository {
   Future<List<TransactionRow>> _txns(
     int profileId, {
     String from = '0000-01-01',
-    required String to,
+    String to = '9999-12-31',
   }) {
     final q = _db.select(_db.financialTransactions)
       ..where(
@@ -52,6 +53,58 @@ class ReportsRepository {
     }
   }
 
+  // ----------------------------------------------------------- reports tab
+
+  Stream<T> _live<T>(Future<T> Function() load) => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.financialTransactions,
+          _db.monthlyBudgets,
+          _db.accounts,
+          _db.financialProfiles,
+        },
+      )
+      .watch()
+      .asyncMap((_) => load());
+
+  /// Every budget month with a budget, income or expense, plus [include],
+  /// newest first.
+  Future<List<BudgetChoice>> budgetChoices(
+    int profileId, {
+    required String include,
+  }) async {
+    final budgets = await (_db.select(
+      _db.monthlyBudgets,
+    )..where((b) => b.profileId.equals(profileId))).get();
+    final used = await _db
+        .customSelect(
+          'SELECT DISTINCT ${BudgetMonth.sql} AS m '
+          'FROM financial_transactions WHERE profile_id = ? '
+          "AND is_deleted = 0 AND type IN ('expense', 'income')",
+          variables: [Variable.withInt(profileId)],
+        )
+        .get();
+    final totals = <String, int?>{
+      include: null,
+      for (final r in used) r.read<String>('m'): null,
+      for (final b in budgets) monthKey(b.year, b.month): b.totalBudgetMinor,
+    };
+    return [
+      for (final key in totals.keys.toList()..sort((a, b) => b.compareTo(a)))
+        BudgetChoice(month: key, budgetMinor: totals[key]),
+    ];
+  }
+
+  Stream<List<BudgetChoice>> watchBudgetChoices(
+    int profileId, {
+    required String include,
+  }) => _live(() => budgetChoices(profileId, include: include));
+
+  /// [monthly], refreshed whenever the data behind it changes.
+  Stream<MonthlyReport> watchMonthly(int profileId, int year, int month) =>
+      _live(() => monthly(profileId, year, month));
+
   // ---------------------------------------------------------------- monthly
 
   Future<MonthlyReport> monthly(int profileId, int year, int month) async {
@@ -60,12 +113,22 @@ class ReportsRepository {
     final start = monthStartKey(year, month);
     final end = monthEndKey(year, month);
 
-    final rows = await _txns(profileId, to: end);
+    final all = await _txns(profileId);
+    // Income and spending follow the budget month; account balances follow
+    // the dates the money actually moved.
+    final key = monthKey(year, month);
+    final counted = [
+      for (final r in all)
+        if (_budgetMonthOf(r) == key) r,
+    ];
+    final rows = [
+      for (final r in all)
+        if (r.txnDate.compareTo(end) <= 0) r,
+    ];
 
     var income = 0, expense = 0;
     final expenses = <TransactionRow>[];
-    for (final r in rows) {
-      if (r.txnDate.compareTo(start) < 0) continue;
+    for (final r in counted) {
       if (r.type == 'income') income += r.amountMinor;
       if (r.type == 'expense') {
         expense += r.amountMinor;
@@ -99,11 +162,12 @@ class ReportsRepository {
       items: agg.items,
       daily: _dailySeries(expenses, start, end),
       accounts: accounts,
-      transactions: _txnLines(
-        rows.where((r) => r.txnDate.compareTo(start) >= 0),
-      ),
+      transactions: _txnLines(counted),
     );
   }
+
+  static String _budgetMonthOf(TransactionRow r) =>
+      r.budgetMonth ?? r.txnDate.substring(0, 7);
 
   /// [rows] are all non-deleted rows with txnDate <= [end].
   /// Rows dated before an account's opening date are never counted.
@@ -177,17 +241,17 @@ class ReportsRepository {
   Future<YearlyReport> yearly(int profileId, int year) async {
     _checkMonth(year, 1);
     final profile = await _profile(profileId);
-    final rows = await _txns(
-      profileId,
-      from: monthStartKey(year, 1),
-      to: monthEndKey(year, 12),
-    );
+    final prefix = monthKey(year, 1).substring(0, 5);
+    final rows = [
+      for (final r in await _txns(profileId))
+        if (_budgetMonthOf(r).startsWith(prefix)) r,
+    ];
     final income = List<int>.filled(12, 0);
     final expense = List<int>.filled(12, 0);
     final names = <int?, String>{};
     final matrix = <int?, List<int>>{};
     for (final r in rows) {
-      final m = int.parse(r.txnDate.substring(5, 7)) - 1;
+      final m = int.parse(_budgetMonthOf(r).substring(5, 7)) - 1;
       if (r.type == 'income') income[m] += r.amountMinor;
       if (r.type == 'expense') {
         expense[m] += r.amountMinor;
@@ -309,7 +373,12 @@ class ReportsRepository {
     for (final r in expenses) {
       byDay[r.txnDate] = (byDay[r.txnDate] ?? 0) + r.amountMinor;
     }
-    final a = parseDateKey(from), b = parseDateKey(to);
+    var a = parseDateKey(from), b = parseDateKey(to);
+    for (final key in byDay.keys) {
+      final d = parseDateKey(key);
+      if (d.isBefore(a)) a = d;
+      if (d.isAfter(b)) b = d;
+    }
     final out = <DailyTotal>[];
     for (var i = 0; ; i++) {
       final d = DateTime(a.year, a.month, a.day + i);

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/budget_month.dart';
 import '../../../shared/providers/core_providers.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../data/dashboard_repository.dart';
 import '../domain/dashboard_models.dart';
 
@@ -41,22 +43,25 @@ class DashboardFilter {
   );
 
   /// The month the overview/analytics sections show.
-  DateTime resolveMonth(DateTime now) => switch (mode) {
-    DashboardPeriodMode.current => DateTime(now.year, now.month),
-    DashboardPeriodMode.previous => DateTime(now.year, now.month - 1),
-    DashboardPeriodMode.selected => selectedMonth,
-  };
+  DateTime resolveMonth(DateTime now, [String? currentSetting]) {
+    final current = BudgetMonth.currentFor(now, currentSetting);
+    return switch (mode) {
+      DashboardPeriodMode.current => current,
+      DashboardPeriodMode.previous => DateTime(current.year, current.month - 1),
+      DashboardPeriodMode.selected => selectedMonth,
+    };
+  }
 }
 
 class DashboardFilterNotifier extends Notifier<DashboardFilter> {
   @override
   DashboardFilter build() {
     ref.watch(activeProfileIdProvider); // reset when the profile switches
-    final now = ref.read(dashboardClockProvider)();
-    return DashboardFilter(
-      selectedMonth: DateTime(now.year, now.month),
-      year: now.year,
+    final current = BudgetMonth.currentFor(
+      ref.read(dashboardClockProvider)(),
+      ref.watch(currentBudgetMonthSettingProvider),
     );
+    return DashboardFilter(selectedMonth: current, year: current.year);
   }
 
   void setCurrent() =>
@@ -78,7 +83,9 @@ final dashboardFilterProvider =
 /// Resolved (year, month) of the monthly sections.
 final dashboardMonthProvider = Provider<DateTime>((ref) {
   final now = ref.watch(dashboardClockProvider)();
-  return ref.watch(dashboardFilterProvider).resolveMonth(now);
+  return ref
+      .watch(dashboardFilterProvider)
+      .resolveMonth(now, ref.watch(currentBudgetMonthSettingProvider));
 });
 
 /// Builds a profile+month scoped stream provider.

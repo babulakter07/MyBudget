@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../budgets/presentation/budget_month_widgets.dart';
 import '../../help/presentation/help_button.dart';
 import '../data/locale_provider.dart';
 import '../data/theme_mode_provider.dart';
@@ -74,6 +75,7 @@ class PreferencesScreen extends ConsumerWidget {
                 .read(localeProvider.notifier)
                 .set(s.first.isEmpty ? null : Locale(s.first)),
           ),
+          const CurrentBudgetMonthTile(),
         ],
       ),
     );

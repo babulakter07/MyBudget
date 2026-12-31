@@ -52,8 +52,8 @@ void main() {
     expect(find.text('হিসাব লেজার'), findsOneWidget);
     expect(find.text('বাজেট লেজার'), findsOneWidget);
     expect(find.text('প্রারম্ভিক ব্যালেন্স'), findsOneWidget);
-    expect(find.text('মোট'), findsOneWidget);
-    expect(find.text('ব্যালেন্স'), findsOneWidget);
+    expect(find.text('জমা'), findsOneWidget);
+    expect(find.text('এই মাস'), findsOneWidget);
     expect(find.text('Opening Balance'), findsNothing);
     expect(tester.takeException(), isNull);
 
@@ -73,7 +73,7 @@ void main() {
     await _pump(tester, bangla: false);
     expect(find.text('Account Ledger'), findsOneWidget);
     expect(find.text('Opening Balance'), findsOneWidget);
-    expect(find.text('Total'), findsOneWidget);
+    expect(find.text('Money in'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

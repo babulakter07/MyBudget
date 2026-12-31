@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:my_budget/app/app_constants.dart';
 import 'package:my_budget/app/shell/about_screen.dart';
 import 'package:my_budget/app/shell/settings_screen.dart';
 
@@ -37,9 +40,23 @@ void main() {
     tall(tester);
     await tester.pumpWidget(localizedApp(home: const AboutScreen()));
     expect(find.text('সম্পর্কে'), findsOneWidget);
-    expect(find.text('যোগাযোগ'), findsOneWidget);
+    expect(find.text('মতামত ও সহায়তা'), findsOneWidget);
     expect(find.text('Md. Babul Akter'), findsOneWidget);
+    expect(find.text('babul.pust@gmail.com'), findsOneWidget);
+    expect(
+      find.text(
+        'সংস্করণ ${AppConstants.version} (বিল্ড ${AppConstants.buildNumber})',
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
+  });
+
+  test('the version shown matches pubspec.yaml', () {
+    expect(
+      File('pubspec.yaml').readAsLinesSync(),
+      contains('version: ${AppConstants.version}+${AppConstants.buildNumber}'),
+    );
   });
 
   testWidgets('English smoke', (tester) async {

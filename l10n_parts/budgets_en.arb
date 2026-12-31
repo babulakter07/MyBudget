@@ -106,5 +106,30 @@
   "budgetsCarryOverUnspent": "Carry over unspent",
   "budgetsNoCategoriesLeft": "No active categories left to allocate.",
   "budgetsCategory": "Category",
-  "budgetsAllocation": "Allocation"
+  "budgetsAllocation": "Allocation",
+  "budgetsCopyLastMonth": "Copy last month",
+  "budgetsCarryOverNote": "Carried-over money does not increase your monthly total.",
+  "budgetsMonthField": "Budget month",
+  "budgetsTargetMonth": "Counts in: {month} budget",
+  "@budgetsTargetMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsTargetNoBudget": "No budget set for this month yet. The expense is still saved.",
+  "budgetsTargetCategories": "Category limit: {names}",
+  "@budgetsTargetCategories": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsNewEntriesHere": "Entries dated today go to this budget.",
+  "budgetsUseForNewEntries": "Use for new entries",
+  "budgetsCurrentMonthTitle": "Current budget month",
+  "budgetsCurrentMonthHelp": "The default Budget month for new entries. Choose next month when its salary arrives early: entries dated this month then go there.",
+  "budgetsCurrentMonthAutomatic": "Automatic (month of the date)"
 }

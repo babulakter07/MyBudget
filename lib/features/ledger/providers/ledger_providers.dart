@@ -1,9 +1,35 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../../../shared/providers/core_providers.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../data/ledger_repository.dart';
 import '../domain/ledger_models.dart';
+
+/// Ledger sub-tab (0 = account, 1 = budget), so other screens can open one.
+class LedgerSubTabNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void select(int index) => state = index;
+}
+
+final ledgerSubTabProvider = NotifierProvider<LedgerSubTabNotifier, int>(
+  LedgerSubTabNotifier.new,
+);
+
+/// Ledgers show an easy list by default; this switches to the full table.
+class LedgerTableViewNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void toggle() => state = !state;
+}
+
+final ledgerTableViewProvider = NotifierProvider<LedgerTableViewNotifier, bool>(
+  LedgerTableViewNotifier.new,
+);
 
 final ledgerRepositoryProvider = Provider<LedgerRepository>(
   (ref) => LedgerRepository(ref.watch(appDatabaseProvider)),
@@ -103,8 +129,10 @@ class BudgetLedgerMonthNotifier extends Notifier<DateTime> {
   @override
   DateTime build() {
     ref.watch(activeProfileIdProvider);
-    final now = ref.read(ledgerClockProvider)();
-    return DateTime(now.year, now.month);
+    return BudgetMonth.currentFor(
+      ref.read(ledgerClockProvider)(),
+      ref.watch(currentBudgetMonthSettingProvider),
+    );
   }
 
   void set(DateTime month) => state = DateTime(month.year, month.month);

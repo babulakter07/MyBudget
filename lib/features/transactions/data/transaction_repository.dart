@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/currency.dart';
 import '../../../core/utils/date_keys.dart';
 import '../domain/transaction_models.dart';
@@ -38,6 +39,7 @@ class TransactionRepository {
     originalCurrency: r.originalCurrency,
     rateMicro: r.rateMicro,
     date: r.txnDate,
+    budgetMonth: r.budgetMonth,
     title: r.title,
     remarks: r.remarks,
     isDeleted: r.isDeleted,
@@ -62,6 +64,43 @@ class TransactionRepository {
       throw ValidationException('Enter a valid date (yyyy-MM-dd).');
     }
     return date;
+  }
+
+  /// An explicit budget month must be close to the date, so a typo cannot
+  /// hide an entry years away.
+  String _validBudgetMonth(String month, String date) {
+    if (!BudgetMonth.isValid(month) ||
+        BudgetMonth.distance(date.substring(0, 7), month).abs() > 12) {
+      throw ValidationException(
+        'The budget month must be within 12 months of the date.',
+      );
+    }
+    return month;
+  }
+
+  /// Budget month of a new expense or income: [chosen], else the default for
+  /// [date] from the profile's current budget month.
+  Future<String> _newBudgetMonth(
+    int profileId,
+    String? chosen,
+    String date,
+  ) async {
+    if (chosen != null) return _validBudgetMonth(chosen, date);
+    final profile = await (_db.select(
+      _db.financialProfiles,
+    )..where((p) => p.id.equals(profileId))).getSingleOrNull();
+    return BudgetMonth.resolve(parseDateKey(date), profile?.currentBudgetMonth);
+  }
+
+  /// Budget month after an edit. Without an explicit choice, a month that
+  /// matched the old date follows the new date; a moved one is kept.
+  String _editedBudgetMonth(TransactionRow old, String? chosen, String date) {
+    if (chosen != null) return _validBudgetMonth(chosen, date);
+    final oldOwn = old.txnDate.substring(0, 7);
+    final stored = old.budgetMonth ?? oldOwn;
+    return old.txnDate == date || stored != oldOwn
+        ? stored
+        : date.substring(0, 7);
   }
 
   Future<AccountRow> _account(
@@ -316,6 +355,7 @@ class TransactionRepository {
     String? originalCurrency,
     int? rateMicro,
     required String date,
+    String? budgetMonth,
     String? title,
     String? remarks,
     String? idempotencyKey,
@@ -345,9 +385,11 @@ class TransactionRepository {
         costItemId,
         null,
       );
+      final month = await _newBudgetMonth(profileId, budgetMonth, date);
       return FinancialTransactionsCompanion.insert(
         profileId: profileId,
         type: TransactionType.expense,
+        budgetMonth: Value(month),
         accountId: accountId,
         accountNameSnapshot: acc.name,
         categoryId: Value(categoryId),
@@ -379,6 +421,7 @@ class TransactionRepository {
     required int accountId,
     required String date,
     required List<SplitExpenseLine> lines,
+    String? budgetMonth,
     String? title,
     String? remarks,
     String? keyPrefix,
@@ -400,6 +443,7 @@ class TransactionRepository {
               costItemId: l.costItemId,
               amountMinor: l.amountMinor,
               date: date,
+              budgetMonth: budgetMonth,
               title: title,
               remarks: remarks,
               idempotencyKey: keyPrefix == null ? null : '$keyPrefix-$i',
@@ -424,6 +468,7 @@ class TransactionRepository {
     String? originalCurrency,
     int? rateMicro,
     required String date,
+    String? budgetMonth,
     String? title,
     String? remarks,
     String? idempotencyKey,
@@ -448,9 +493,11 @@ class TransactionRepository {
         requireActive: true,
         date: date,
       );
+      final month = await _newBudgetMonth(profileId, budgetMonth, date);
       return FinancialTransactionsCompanion.insert(
         profileId: profileId,
         type: TransactionType.income,
+        budgetMonth: Value(month),
         accountId: accountId,
         accountNameSnapshot: acc.name,
         incomeSource: Value(src),
@@ -561,6 +608,7 @@ class TransactionRepository {
     String? originalCurrency,
     int? rateMicro,
     required String date,
+    String? budgetMonth,
     String? title,
     String? remarks,
   }) => _update(profileId, id, TransactionType.expense, (old) async {
@@ -602,6 +650,7 @@ class TransactionRepository {
       originalCurrency: Value(fx?.currency),
       rateMicro: Value(fx?.rateMicro),
       txnDate: Value(date),
+      budgetMonth: Value(_editedBudgetMonth(old, budgetMonth, date)),
       title: Value(_clean(title)),
       remarks: Value(_clean(remarks)),
     );
@@ -617,6 +666,7 @@ class TransactionRepository {
     String? originalCurrency,
     int? rateMicro,
     required String date,
+    String? budgetMonth,
     String? title,
     String? remarks,
   }) => _update(profileId, id, TransactionType.income, (old) async {
@@ -648,6 +698,7 @@ class TransactionRepository {
       originalCurrency: Value(fx?.currency),
       rateMicro: Value(fx?.rateMicro),
       txnDate: Value(date),
+      budgetMonth: Value(_editedBudgetMonth(old, budgetMonth, date)),
       title: Value(_clean(title)),
       remarks: Value(_clean(remarks)),
     );

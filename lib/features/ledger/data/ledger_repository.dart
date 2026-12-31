@@ -162,8 +162,7 @@ class LedgerRepository {
             Variable<int>(profileId),
             Variable<int>(year),
             Variable<int>(month),
-            Variable<String>(monthStartKey(year, month)),
-            Variable<String>(monthEndKey(year, month)),
+            Variable<String>(monthKey(year, month)),
           ],
           readsFrom: {_db.financialTransactions, _db.monthlyBudgets},
         )
@@ -244,7 +243,7 @@ SELECT * FROM (
 ) ORDER BY kind, txn_date, id
 ''';
 
-  static const _budgetSql = r'''
+  static const _budgetSql = '''
 WITH b AS (
   SELECT total_budget_minor AS tb FROM monthly_budgets
   WHERE profile_id = ?1 AND year = ?2 AND month = ?3
@@ -256,7 +255,7 @@ WITH b AS (
            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum
   FROM financial_transactions t
   WHERE t.profile_id = ?1 AND t.is_deleted = 0 AND t.type = 'expense'
-    AND t.txn_date >= ?4 AND t.txn_date <= ?5
+    AND COALESCE(t.budget_month, substr(t.txn_date, 1, 7)) = ?4
 )
 SELECT * FROM (
   SELECT 0 AS kind, 0 AS id, '' AS txn_date, NULL AS title, NULL AS item,

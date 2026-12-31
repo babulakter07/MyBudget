@@ -7,11 +7,15 @@ class Profile {
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
+    this.currentBudgetMonth,
   });
 
   final int id;
   final String name;
   final String currencyCode;
+
+  /// 'yyyy-MM' being budgeted now; null = follow transaction dates.
+  final String? currentBudgetMonth;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;

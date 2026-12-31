@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @appShellAboutContact.
   ///
   /// In en, this message translates to:
-  /// **'Contact'**
+  /// **'Feedback and support'**
   String get appShellAboutContact;
 
   /// No description provided for @appShellAboutCopied.
@@ -248,34 +248,22 @@ abstract class AppLocalizations {
   /// **'{label} copied'**
   String appShellAboutCopied(String label);
 
-  /// No description provided for @appShellAboutCurrentWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Current work'**
-  String get appShellAboutCurrentWork;
-
   /// No description provided for @appShellAboutEmail.
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get appShellAboutEmail;
 
-  /// No description provided for @appShellAboutJob.
+  /// No description provided for @appShellAboutFeedback.
   ///
   /// In en, this message translates to:
-  /// **'Software Engineer - Jan 2024 to present'**
-  String get appShellAboutJob;
-
-  /// No description provided for @appShellAboutPortfolio.
-  ///
-  /// In en, this message translates to:
-  /// **'Portfolio'**
-  String get appShellAboutPortfolio;
+  /// **'Are you facing a problem, or do you have an idea to improve the app? Please feel free to email me. Your feedback is always welcome.'**
+  String get appShellAboutFeedback;
 
   /// No description provided for @appShellAboutRole.
   ///
   /// In en, this message translates to:
-  /// **'Software Engineer | Full Stack .NET Developer'**
+  /// **'Software Engineer'**
   String get appShellAboutRole;
 
   /// No description provided for @appShellAboutTagline.
@@ -287,8 +275,14 @@ abstract class AppLocalizations {
   /// No description provided for @appShellAboutTapToCopy.
   ///
   /// In en, this message translates to:
-  /// **'Tap a contact to copy it'**
+  /// **'Tap the email address to copy it'**
   String get appShellAboutTapToCopy;
+
+  /// No description provided for @appShellAboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} (build {build})'**
+  String appShellAboutVersion(String version, int build);
 
   /// No description provided for @appShellAccounts.
   ///
@@ -1166,6 +1160,12 @@ abstract class AppLocalizations {
   /// **'+{amount} carried over'**
   String budgetsCarriedOver(String amount);
 
+  /// No description provided for @budgetsCarryOverNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried-over money does not increase your monthly total.'**
+  String get budgetsCarryOverNote;
+
   /// No description provided for @budgetsCarryOverUnspent.
   ///
   /// In en, this message translates to:
@@ -1183,6 +1183,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category allocations'**
   String get budgetsCategoryAllocations;
+
+  /// No description provided for @budgetsCopyLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy last month'**
+  String get budgetsCopyLastMonth;
+
+  /// No description provided for @budgetsCurrentMonthAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (month of the date)'**
+  String get budgetsCurrentMonthAutomatic;
+
+  /// No description provided for @budgetsCurrentMonthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The default Budget month for new entries. Choose next month when its salary arrives early: entries dated this month then go there.'**
+  String get budgetsCurrentMonthHelp;
+
+  /// No description provided for @budgetsCurrentMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current budget month'**
+  String get budgetsCurrentMonthTitle;
 
   /// No description provided for @budgetsEditAllocation.
   ///
@@ -1237,6 +1261,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'February'**
   String get budgetsMonthFebruary;
+
+  /// No description provided for @budgetsMonthField.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget month'**
+  String get budgetsMonthField;
 
   /// No description provided for @budgetsMonthJanuary.
   ///
@@ -1297,6 +1327,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly budget'**
   String get budgetsMonthlyBudget;
+
+  /// No description provided for @budgetsNewEntriesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries dated today go to this budget.'**
+  String get budgetsNewEntriesHere;
 
   /// No description provided for @budgetsNextMonth.
   ///
@@ -1388,11 +1424,35 @@ abstract class AppLocalizations {
   /// **'Spent {spent} of {allowance}'**
   String budgetsSpentOf(String spent, String allowance);
 
+  /// No description provided for @budgetsTargetCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Category limit: {names}'**
+  String budgetsTargetCategories(String names);
+
+  /// No description provided for @budgetsTargetMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts in: {month} budget'**
+  String budgetsTargetMonth(String month);
+
+  /// No description provided for @budgetsTargetNoBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set for this month yet. The expense is still saved.'**
+  String get budgetsTargetNoBudget;
+
   /// No description provided for @budgetsTotalBudget.
   ///
   /// In en, this message translates to:
   /// **'Total budget'**
   String get budgetsTotalBudget;
+
+  /// No description provided for @budgetsUseForNewEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for new entries'**
+  String get budgetsUseForNewEntries;
 
   /// No description provided for @categoriesActivateMessage.
   ///
@@ -4917,6 +4977,24 @@ abstract class AppLocalizations {
   /// **'Transfer Out'**
   String get ledgerColTransferOut;
 
+  /// No description provided for @ledgerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get ledgerLeft;
+
+  /// No description provided for @ledgerMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get ledgerMoneyIn;
+
+  /// No description provided for @ledgerMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get ledgerMoneyOut;
+
   /// No description provided for @ledgerMonthlyBudget.
   ///
   /// In en, this message translates to:
@@ -4989,11 +5067,29 @@ abstract class AppLocalizations {
   /// **'Search title, remarks, category, item'**
   String get ledgerSearchHint;
 
+  /// No description provided for @ledgerSearchTotalsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in and out include only the entries that match your search.'**
+  String get ledgerSearchTotalsNote;
+
   /// No description provided for @ledgerSelect.
   ///
   /// In en, this message translates to:
   /// **'Select'**
   String get ledgerSelect;
+
+  /// No description provided for @ledgerShowList.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get ledgerShowList;
+
+  /// No description provided for @ledgerShowTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get ledgerShowTable;
 
   /// No description provided for @ledgerTotal.
   ///
@@ -5696,6 +5792,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money to collect'**
   String get notificationsCollectTitle;
+
+  /// No description provided for @notificationsDailyExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily expense reminder'**
+  String get notificationsDailyExpense;
+
+  /// No description provided for @notificationsDailyExpenseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your costs for today. Tap to add them now.'**
+  String get notificationsDailyExpenseBody;
+
+  /// No description provided for @notificationsDailyExpenseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me every day to add my expenses'**
+  String get notificationsDailyExpenseSubtitle;
+
+  /// No description provided for @notificationsDailyExpenseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder time'**
+  String get notificationsDailyExpenseTime;
+
+  /// No description provided for @notificationsDailyExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add today\'s expenses'**
+  String get notificationsDailyExpenseTitle;
 
   /// No description provided for @notificationsDaysAfter.
   ///
@@ -6516,6 +6642,12 @@ abstract class AppLocalizations {
   /// **'Account movements'**
   String get reportsAccountMovements;
 
+  /// No description provided for @reportsAccountMovementsByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Account movements follow transaction dates, so they can differ from the budget month totals above.'**
+  String get reportsAccountMovementsByDate;
+
   /// No description provided for @reportsAmount.
   ///
   /// In en, this message translates to:
@@ -6539,6 +6671,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get reportsCategory;
+
+  /// No description provided for @reportsCategoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets'**
+  String get reportsCategoryBudgets;
 
   /// No description provided for @reportsCategoryComparison.
   ///
@@ -6600,11 +6738,23 @@ abstract class AppLocalizations {
   /// **'Export failed: {error}'**
   String reportsExportFailed(String error);
 
+  /// No description provided for @reportsExportMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Export or print'**
+  String get reportsExportMenu;
+
   /// No description provided for @reportsExportPdf.
   ///
   /// In en, this message translates to:
   /// **'Export PDF'**
   String get reportsExportPdf;
+
+  /// No description provided for @reportsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportsFilterAll;
 
   /// No description provided for @reportsHighestMonth.
   ///
@@ -6635,6 +6785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items'**
   String get reportsItems;
+
+  /// No description provided for @reportsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get reportsLimit;
 
   /// No description provided for @reportsLowestMonth.
   ///
@@ -6822,6 +6978,18 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get reportsNext;
 
+  /// No description provided for @reportsNoBudgetOption.
+  ///
+  /// In en, this message translates to:
+  /// **'no budget'**
+  String get reportsNoBudgetOption;
+
+  /// No description provided for @reportsNoCategoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'No category limits for this budget.'**
+  String get reportsNoCategoryBudgets;
+
   /// No description provided for @reportsNoData.
   ///
   /// In en, this message translates to:
@@ -6876,6 +7044,36 @@ abstract class AppLocalizations {
   /// **'Over budget'**
   String get reportsOverBudget;
 
+  /// No description provided for @reportsPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get reportsPeriodCustom;
+
+  /// No description provided for @reportsPeriodLast3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get reportsPeriodLast3Months;
+
+  /// No description provided for @reportsPeriodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get reportsPeriodLastMonth;
+
+  /// No description provided for @reportsPeriodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportsPeriodThisMonth;
+
+  /// No description provided for @reportsPeriodThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get reportsPeriodThisYear;
+
   /// No description provided for @reportsPrevious.
   ///
   /// In en, this message translates to:
@@ -6900,17 +7098,53 @@ abstract class AppLocalizations {
   /// **'Remaining'**
   String get reportsRemaining;
 
+  /// No description provided for @reportsSectionLedgers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledgers'**
+  String get reportsSectionLedgers;
+
+  /// No description provided for @reportsSectionReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsSectionReports;
+
+  /// No description provided for @reportsSelectBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get reportsSelectBudget;
+
   /// No description provided for @reportsSelectDayHelp.
   ///
   /// In en, this message translates to:
   /// **'Select any day in the month'**
   String get reportsSelectDayHelp;
 
+  /// No description provided for @reportsSelectProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a profile to see its reports.'**
+  String get reportsSelectProfile;
+
   /// No description provided for @reportsSelectYear.
   ///
   /// In en, this message translates to:
   /// **'Select year'**
   String get reportsSelectYear;
+
+  /// No description provided for @reportsSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get reportsSpent;
+
+  /// No description provided for @reportsSpentOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String reportsSpentOfLimit(String spent, String limit);
 
   /// No description provided for @reportsSubCategories.
   ///
@@ -6923,6 +7157,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sub-category'**
   String get reportsSubCategory;
+
+  /// No description provided for @reportsTapMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a month to open its full report.'**
+  String get reportsTapMonthHint;
 
   /// No description provided for @reportsTotal.
   ///

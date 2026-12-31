@@ -1,10 +1,14 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../core/utils/budget_month.dart';
+import '../../../core/widgets/report_ui.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../domain/report_document.dart';
 import '../domain/report_models.dart';
 import '../providers/report_providers.dart';
@@ -19,13 +23,16 @@ class YearlyReportScreen extends ConsumerStatefulWidget {
 }
 
 class _YearlyReportScreenState extends ConsumerState<YearlyReportScreen> {
-  late int _year;
+  /// Null until the user moves: then the current budget month's year.
+  int? _chosen;
 
-  @override
-  void initState() {
-    super.initState();
-    _year = widget.year ?? DateTime.now().year;
-  }
+  int get _year =>
+      _chosen ??
+      widget.year ??
+      BudgetMonth.currentFor(
+        DateTime.now(),
+        ref.read(currentBudgetMonthSettingProvider),
+      ).year;
 
   Future<void> _pick() async {
     final picked = await showDialog<int>(
@@ -44,11 +51,12 @@ class _YearlyReportScreenState extends ConsumerState<YearlyReportScreen> {
         ),
       ),
     );
-    if (picked != null) setState(() => _year = picked);
+    if (picked != null) setState(() => _chosen = picked);
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(currentBudgetMonthSettingProvider);
     final async = ref.watch(yearlyReportProvider(_year));
     final report = async.asData?.value;
     return Scaffold(
@@ -68,8 +76,8 @@ class _YearlyReportScreenState extends ConsumerState<YearlyReportScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: PeriodNavigator(
               label: '$_year',
-              onPrev: () => setState(() => _year--),
-              onNext: () => setState(() => _year++),
+              onPrev: () => setState(() => _chosen = _year - 1),
+              onNext: () => setState(() => _chosen = _year + 1),
               onPick: _pick,
             ),
           ),
@@ -107,63 +115,83 @@ class _YearlyBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: [
-        SummaryGrid(
-          cards: [
-            SummaryCard(
-              label: l.reportsIncome,
-              value: m(r.incomeMinor),
-              color: AppColors.income,
-            ),
-            SummaryCard(
-              label: l.reportsExpense,
-              value: m(r.expenseMinor),
-              color: AppColors.expense,
-            ),
-            SummaryCard(
-              label: l.reportsBudget,
-              value: r.budgetMinor == null
-                  ? l.reportsNotSet
-                  : m(r.budgetMinor!),
-            ),
-            SummaryCard(
-              label: l.reportsAvgMonthlyExpense,
-              value: m(r.averageMonthlyExpenseMinor),
-            ),
-            SummaryCard(
-              label: l.reportsHighestMonth,
-              value: monthOf(r.highestSpendingMonth),
-            ),
-            SummaryCard(
-              label: l.reportsLowestMonth,
-              value: monthOf(r.lowestSpendingMonth),
-            ),
-          ],
+        ReportSummary(
+          currencyCode: cur,
+          incomeMinor: r.incomeMinor,
+          expenseMinor: r.expenseMinor,
+          netMinor: r.incomeMinor - r.expenseMinor,
+          budgetMinor: r.budgetMinor,
+          remainingMinor: r.remainingMinor,
+          extra: StatRow(
+            tiles: [
+              StatTile(
+                label: l.reportsAvgMonthlyExpense,
+                value: m(r.averageMonthlyExpenseMinor),
+              ),
+              StatTile(
+                label: l.reportsHighestMonth,
+                value: monthOf(r.highestSpendingMonth),
+              ),
+              StatTile(
+                label: l.reportsLowestMonth,
+                value: monthOf(r.lowestSpendingMonth),
+              ),
+            ],
+          ),
         ),
-        SectionTitle(l.reportsIncomeVsExpense),
-        _IncomeExpenseChart(months: r.months),
-        SectionTitle(l.reportsMonthlyComparison),
-        SimpleTable(
-          headers: [
-            l.reportsMonth,
-            l.reportsIncome,
-            l.reportsExpense,
-            l.reportsRemaining,
-          ],
-          rows: [
-            for (final row in r.months)
-              [
-                localMonthName(l, row.month),
-                m(row.incomeMinor),
-                m(row.expenseMinor),
-                row.remainingMinor == null ? '-' : m(row.remainingMinor!),
+        SectionCard(
+          id: 'year-chart',
+          title: l.reportsIncomeVsExpense,
+          icon: Icons.bar_chart,
+          initiallyExpanded: true,
+          children: [_IncomeExpenseChart(months: r.months)],
+        ),
+        SectionCard(
+          id: 'year-months',
+          title: l.reportsMonthlyComparison,
+          icon: Icons.calendar_view_month,
+          initiallyExpanded: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                l.reportsTapMonthHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            SimpleTable(
+              headers: [
+                l.reportsMonth,
+                l.reportsIncome,
+                l.reportsExpense,
+                l.reportsRemaining,
               ],
+              onRowTap: (i) => context.push(
+                '/reports/monthly?year=${r.year}&month=${r.months[i].month}',
+              ),
+              rows: [
+                for (final row in r.months)
+                  [
+                    localMonthName(l, row.month),
+                    m(row.incomeMinor),
+                    m(row.expenseMinor),
+                    row.remainingMinor == null ? '-' : m(row.remainingMinor!),
+                  ],
+              ],
+            ),
           ],
         ),
-        SectionTitle(l.reportsCategoryComparison),
-        SimpleTable(
-          headers: [l.reportsCategory, l.reportsTotal],
-          rows: [
-            for (final c in r.categories) [c.name, m(c.totalMinor)],
+        SectionCard(
+          id: 'year-categories',
+          title: l.reportsCategoryComparison,
+          icon: Icons.donut_large,
+          children: [
+            SimpleTable(
+              headers: [l.reportsCategory, l.reportsTotal],
+              rows: [
+                for (final c in r.categories) [c.name, m(c.totalMinor)],
+              ],
+            ),
           ],
         ),
       ],

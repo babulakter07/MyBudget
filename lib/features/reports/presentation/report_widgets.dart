@@ -6,11 +6,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../core/utils/money.dart';
+import '../../../core/widgets/report_ui.dart';
 import '../../../l10n/l10n.dart';
 import '../data/report_exporters.dart';
 import '../domain/report_document.dart';
 import '../domain/report_models.dart';
 import '../providers/report_providers.dart';
+import 'period_presets.dart';
 
 /// Money text for the UI ('৳' for BDT, otherwise the currency code).
 String moneyText(int minor, String currencyCode) =>
@@ -62,79 +64,115 @@ const chartPalette = <Color>[
   Color(0xFF546E7A),
 ];
 
-class SummaryCard extends StatelessWidget {
-  const SummaryCard({
+/// Income, expense and net, then how much of the budget is used.
+class ReportSummary extends StatelessWidget {
+  const ReportSummary({
     super.key,
-    required this.label,
-    required this.value,
-    this.color,
-    this.subtitle,
+    required this.currencyCode,
+    required this.incomeMinor,
+    required this.expenseMinor,
+    required this.netMinor,
+    this.showBudget = true,
+    this.budgetMinor,
+    this.remainingMinor,
+    this.utilizationPermille,
+    this.extra,
   });
-  final String label;
-  final String value;
-  final Color? color;
-  final String? subtitle;
+  final String currencyCode;
+  final int incomeMinor;
+  final int expenseMinor;
+  final int netMinor;
+
+  /// False for reports without budgets (custom range).
+  final bool showBudget;
+  final int? budgetMinor;
+  final int? remainingMinor;
+  final int? utilizationPermille;
+
+  /// More figures under the budget.
+  final Widget? extra;
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final theme = Theme.of(context);
+    String m(int v) => moneyText(v, currencyCode);
+    final budget = budgetMinor;
+    final remaining = remainingMinor;
+    final over = remaining != null && remaining < 0;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(label, style: theme.textTheme.labelMedium),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                value,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.bold,
+            StatRow(
+              tiles: [
+                StatTile(
+                  label: l.reportsIncome,
+                  value: m(incomeMinor),
+                  color: AppColors.income,
+                  icon: Icons.south_west,
                 ),
-              ),
+                StatTile(
+                  label: l.reportsExpense,
+                  value: m(expenseMinor),
+                  color: AppColors.expense,
+                  icon: Icons.north_east,
+                ),
+                StatTile(
+                  label: l.reportsNet,
+                  value: m(netMinor),
+                  color: netMinor < 0 ? AppColors.expense : null,
+                  icon: Icons.account_balance_wallet_outlined,
+                ),
+              ],
             ),
-            if (subtitle != null)
-              Text(subtitle!, style: theme.textTheme.bodySmall),
+            if (showBudget) ...[
+              const Divider(height: 24),
+              StatRow(
+                tiles: [
+                  StatTile(
+                    label: l.reportsBudget,
+                    value: budget == null ? l.reportsNotSet : m(budget),
+                  ),
+                  StatTile(
+                    label: over ? l.reportsOverBudget : l.reportsRemaining,
+                    value: remaining == null ? '-' : m(remaining),
+                    color: over ? AppColors.expense : null,
+                  ),
+                ],
+              ),
+              if (budget != null) ...[
+                const SizedBox(height: 8),
+                UsageBar(used: expenseMinor, limit: budget),
+                if (utilizationPermille != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${l.reportsUtilization}: ',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        Text(
+                          percentText(utilizationPermille),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ],
+            if (extra != null) ...[const Divider(height: 24), extra!],
           ],
         ),
       ),
     );
   }
-}
-
-/// Two-column grid of summary cards.
-class SummaryGrid extends StatelessWidget {
-  const SummaryGrid({super.key, required this.cards});
-  final List<Widget> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = (c.maxWidth - 8) / 2;
-        return Wrap(
-          spacing: 8,
-          runSpacing: 0,
-          children: [for (final card in cards) SizedBox(width: w, child: card)],
-        );
-      },
-    );
-  }
-}
-
-class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key});
-  final String text;
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(0, 20, 0, 8),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-  );
 }
 
 /// Simple responsive table (no horizontal overflow on phones).
@@ -144,10 +182,12 @@ class SimpleTable extends StatelessWidget {
     required this.headers,
     required this.rows,
     this.emptyText,
+    this.onRowTap,
   });
   final List<String> headers;
   final List<List<String>> rows;
   final String? emptyText;
+  final void Function(int index)? onRowTap;
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +204,7 @@ class SimpleTable extends StatelessWidget {
     Widget cell(String t, int i, {bool bold = false}) => Expanded(
       flex: i == 0 ? 3 : 2,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         child: Text(
           t,
           textAlign: i == 0 ? TextAlign.start : TextAlign.end,
@@ -174,23 +214,29 @@ class SimpleTable extends StatelessWidget {
         ),
       ),
     );
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Column(
-          children: [
-            Row(
+    return Column(
+      children: [
+        ColoredBox(
+          color: theme.colorScheme.surfaceContainerHighest,
+          child: Row(
+            children: [
+              for (var i = 0; i < headers.length; i++)
+                cell(headers[i], i, bold: true),
+            ],
+          ),
+        ),
+        for (var n = 0; n < rows.length; n++) ...[
+          if (n > 0) const Divider(height: 1),
+          InkWell(
+            onTap: onRowTap == null ? null : () => onRowTap!(n),
+            child: Row(
               children: [
-                for (var i = 0; i < headers.length; i++)
-                  cell(headers[i], i, bold: true),
+                for (var i = 0; i < rows[n].length; i++) cell(rows[n][i], i),
               ],
             ),
-            const Divider(height: 1),
-            for (final r in rows)
-              Row(children: [for (var i = 0; i < r.length; i++) cell(r[i], i)]),
-          ],
-        ),
-      ),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -264,6 +310,18 @@ class CategoryPie extends StatelessWidget {
                 Text(
                   moneyText(categories[i].amountMinor, currencyCode),
                   style: theme.textTheme.bodySmall,
+                ),
+                SizedBox(
+                  width: 56,
+                  child: Text(
+                    categories.length < 2
+                        ? ''
+                        : percentText(
+                            permille(categories[i].amountMinor, total),
+                          ),
+                    textAlign: TextAlign.end,
+                    style: theme.textTheme.labelSmall,
+                  ),
                 ),
               ],
             ),
@@ -376,8 +434,8 @@ class ReportAsyncBody<T> extends StatelessWidget {
   }
 }
 
-/// AppBar export actions (PDF, CSV, print). [build] receives the money
-/// formatter to use (plain decimals for CSV, 'BDT ' text for PDF).
+/// Export menu (PDF, CSV, print). [build] receives the money formatter to use
+/// (plain decimals for CSV, 'BDT ' text for PDF).
 List<Widget> exportActions({
   required BuildContext context,
   required WidgetRef ref,
@@ -398,29 +456,38 @@ List<Widget> exportActions({
   }
 
   final svc = ref.read(reportFileServiceProvider);
+  final l = context.l10n;
+  PopupMenuItem<Future<void> Function()> item(
+    IconData icon,
+    String label,
+    Future<void> Function() task,
+  ) => PopupMenuItem(
+    value: task,
+    child: Row(children: [Icon(icon), const SizedBox(width: 12), Text(label)]),
+  );
   return [
-    IconButton(
-      tooltip: context.l10n.reportsExportPdf,
-      icon: const Icon(Icons.picture_as_pdf_outlined),
-      onPressed: enabled
-          ? () =>
-                run(() => svc.sharePdf(build(pdfMoneyFormatter(currencyCode))))
-          : null,
-    ),
-    IconButton(
-      tooltip: context.l10n.reportsExportCsv,
-      icon: const Icon(Icons.table_view_outlined),
-      onPressed: enabled
-          ? () => run(() => svc.shareCsv(build(plainDecimal)))
-          : null,
-    ),
-    IconButton(
-      tooltip: context.l10n.reportsPrint,
-      icon: const Icon(Icons.print_outlined),
-      onPressed: enabled
-          ? () =>
-                run(() => svc.printPdf(build(pdfMoneyFormatter(currencyCode))))
-          : null,
+    PopupMenuButton<Future<void> Function()>(
+      tooltip: l.reportsExportMenu,
+      icon: const Icon(Icons.ios_share),
+      enabled: enabled,
+      onSelected: run,
+      itemBuilder: (_) => [
+        item(
+          Icons.picture_as_pdf_outlined,
+          l.reportsExportPdf,
+          () => svc.sharePdf(build(pdfMoneyFormatter(currencyCode))),
+        ),
+        item(
+          Icons.table_view_outlined,
+          l.reportsExportCsv,
+          () => svc.shareCsv(build(plainDecimal)),
+        ),
+        item(
+          Icons.print_outlined,
+          l.reportsPrint,
+          () => svc.printPdf(build(pdfMoneyFormatter(currencyCode))),
+        ),
+      ],
     ),
   ];
 }
@@ -464,9 +531,9 @@ class PeriodNavigator extends StatelessWidget {
   }
 }
 
-/// Transaction list for reports: date, category / item, amount, plus the
-/// optional Title and Comment the user typed (shown only when present).
-class TransactionLines extends StatelessWidget {
+/// Transaction list for reports, grouped by day: category / item, amount, plus
+/// the optional Title and Comment the user typed (shown only when present).
+class TransactionLines extends StatefulWidget {
   const TransactionLines({
     super.key,
     required this.transactions,
@@ -476,24 +543,56 @@ class TransactionLines extends StatelessWidget {
   final String currencyCode;
 
   @override
+  State<TransactionLines> createState() => _TransactionLinesState();
+}
+
+class _TransactionLinesState extends State<TransactionLines> {
+  /// Null shows both; otherwise 'income' or 'expense'.
+  String? _type;
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    if (transactions.isEmpty) {
+    if (widget.transactions.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Text(l.reportsNoData, style: theme.textTheme.bodyMedium),
       );
     }
-    return Card(
-      child: Column(
-        children: [
-          for (var i = 0; i < transactions.length; i++) ...[
-            if (i > 0) const Divider(height: 1),
-            _line(context, transactions[i]),
+    final shown = [
+      for (final t in widget.transactions)
+        if (_type == null || t.type == _type) t,
+    ];
+    Widget chip(String label, String? type) => ChoiceChip(
+      label: Text(label),
+      selected: _type == type,
+      onSelected: (_) => setState(() => _type = type),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          children: [
+            chip(l.reportsFilterAll, null),
+            chip(l.reportsIncome, 'income'),
+            chip(l.reportsExpense, 'expense'),
           ],
+        ),
+        if (shown.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(l.reportsNoData, style: theme.textTheme.bodyMedium),
+          ),
+        for (var i = 0; i < shown.length; i++) ...[
+          if (i == 0 || shown[i].date != shown[i - 1].date)
+            DayHeader(friendlyDate(l, shown[i].date))
+          else
+            const Divider(height: 1),
+          _line(context, shown[i]),
         ],
-      ),
+      ],
     );
   }
 
@@ -506,7 +605,7 @@ class TransactionLines extends StatelessWidget {
       if (t.remarks != null) '${l.reportsTxnComment}: ${t.remarks}',
     ];
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -515,17 +614,18 @@ class TransactionLines extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${t.date}  ${t.categoryName} / ${t.itemName}',
-                  style: theme.textTheme.bodySmall,
+                  '${t.categoryName} / ${t.itemName}',
+                  style: theme.textTheme.bodyMedium,
                 ),
                 for (final d in detail)
-                  Text(d, style: theme.textTheme.bodyMedium),
+                  Text(d, style: theme.textTheme.bodySmall),
               ],
             ),
           ),
           const SizedBox(width: 8),
           Text(
-            moneyText(t.amountMinor, currencyCode),
+            '${income ? '+' : '-'}'
+            '${moneyText(t.amountMinor, widget.currencyCode)}',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: income ? AppColors.income : AppColors.expense,
               fontWeight: FontWeight.bold,

@@ -43,3 +43,19 @@ final rangeReportProvider = FutureProvider.autoDispose
           .watch(reportsRepositoryProvider)
           .range(profileId, key.$1, key.$2);
     });
+
+/// Budget dropdown of the Reports tab. [include] is the current budget month.
+final budgetChoicesProvider = StreamProvider.autoDispose
+    .family<List<BudgetChoice>, String>(
+      (ref, include) => ref
+          .watch(reportsRepositoryProvider)
+          .watchBudgetChoices(_requireProfile(ref), include: include),
+    );
+
+/// Live report of one budget month. Key: (year, month).
+final budgetOverviewProvider = StreamProvider.autoDispose
+    .family<MonthlyReport, (int, int)>(
+      (ref, key) => ref
+          .watch(reportsRepositoryProvider)
+          .watchMonthly(_requireProfile(ref), key.$1, key.$2),
+    );

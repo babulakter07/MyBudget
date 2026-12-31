@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/providers/core_providers.dart';
 import '../domain/budget.dart';
 import '../providers/budget_providers.dart';
+import 'budget_month_widgets.dart';
 
 String _monthLabel(AppLocalizations l, int year, int month) {
   final name = [
@@ -41,6 +43,11 @@ class BudgetView extends ConsumerWidget {
     return Column(
       children: [
         _MonthPicker(month: month),
+        if (profileId != null)
+          CurrentBudgetMonthBar(
+            profileId: profileId,
+            shown: BudgetMonth.of(DateTime(month.year, month.month)),
+          ),
         Expanded(
           child: profileId == null
               ? EmptyState(
@@ -52,7 +59,11 @@ class BudgetView extends ConsumerWidget {
                   error: (e, _) => ErrorState(error: e),
                   data: (mb) => mb.hasBudget
                       ? _Populated(mb: mb, profileId: profileId)
-                      : _Empty(month: month, profileId: profileId),
+                      : _Empty(
+                          month: month,
+                          profileId: profileId,
+                          canCopy: mb.previousHasBudget,
+                        ),
                 ),
         ),
       ],
@@ -99,19 +110,58 @@ class _MonthPicker extends ConsumerWidget {
 }
 
 class _Empty extends ConsumerWidget {
-  const _Empty({required this.month, required this.profileId});
+  const _Empty({
+    required this.month,
+    required this.profileId,
+    required this.canCopy,
+  });
   final SelectedMonth month;
   final int profileId;
 
+  /// Whether the month before has a budget to copy.
+  final bool canCopy;
+
+  Future<void> _copyLastMonth(BuildContext context, WidgetRef ref) async {
+    final previous = DateTime(month.year, month.month - 1);
+    try {
+      await ref
+          .read(budgetRepositoryProvider)
+          .copyFromMonth(
+            profileId: profileId,
+            fromYear: previous.year,
+            fromMonth: previous.month,
+            toYear: month.year,
+            toMonth: month.month,
+          );
+    } catch (e) {
+      if (context.mounted) _snack(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final setButton = FilledButton(
+      onPressed: () => _showBudgetDialog(context, ref, profileId, month, 0),
+      child: Text(context.l10n.budgetsSetBudget),
+    );
     return EmptyState(
       icon: Icons.savings_outlined,
       message: context.l10n.budgetsEmptyMessage,
-      action: FilledButton(
-        onPressed: () => _showBudgetDialog(context, ref, profileId, month, 0),
-        child: Text(context.l10n.budgetsSetBudget),
-      ),
+      action: !canCopy
+          ? setButton
+          : Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                setButton,
+                OutlinedButton.icon(
+                  onPressed: () => _copyLastMonth(context, ref),
+                  icon: const Icon(Icons.copy_all_outlined),
+                  label: Text(context.l10n.budgetsCopyLastMonth),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -253,6 +303,14 @@ class _Populated extends ConsumerWidget {
           ),
           style: theme.textTheme.bodySmall,
         ),
+        if (mb.categories.any((c) => c.carriedOverMinor > 0))
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              context.l10n.budgetsCarryOverNote,
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
         if (mb.categories.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),

@@ -37,7 +37,7 @@
   "accountsTypeOther": "Other",
   "accountsTypeSavings": "Savings account",
   "appShellAbout": "About",
-  "appShellAboutContact": "Contact",
+  "appShellAboutContact": "Feedback and support",
   "appShellAboutCopied": "{label} copied",
   "@appShellAboutCopied": {
     "placeholders": {
@@ -46,13 +46,22 @@
       }
     }
   },
-  "appShellAboutCurrentWork": "Current work",
   "appShellAboutEmail": "Email",
-  "appShellAboutJob": "Software Engineer - Jan 2024 to present",
-  "appShellAboutPortfolio": "Portfolio",
-  "appShellAboutRole": "Software Engineer | Full Stack .NET Developer",
+  "appShellAboutFeedback": "Are you facing a problem, or do you have an idea to improve the app? Please feel free to email me. Your feedback is always welcome.",
+  "appShellAboutRole": "Software Engineer",
   "appShellAboutTagline": "Offline-first personal and family budget manager. Your data stays on your device.",
-  "appShellAboutTapToCopy": "Tap a contact to copy it",
+  "appShellAboutTapToCopy": "Tap the email address to copy it",
+  "appShellAboutVersion": "Version {version} (build {build})",
+  "@appShellAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
   "appShellAccounts": "Accounts",
   "appShellBackupRestore": "Backup & Restore",
   "appShellBankLoans": "Bank loans",
@@ -344,9 +353,14 @@
       }
     }
   },
+  "budgetsCarryOverNote": "Carried-over money does not increase your monthly total.",
   "budgetsCarryOverUnspent": "Carry over unspent",
   "budgetsCategory": "Category",
   "budgetsCategoryAllocations": "Category allocations",
+  "budgetsCopyLastMonth": "Copy last month",
+  "budgetsCurrentMonthAutomatic": "Automatic (month of the date)",
+  "budgetsCurrentMonthHelp": "The default Budget month for new entries. Choose next month when its salary arrives early: entries dated this month then go there.",
+  "budgetsCurrentMonthTitle": "Current budget month",
   "budgetsEditAllocation": "Edit allocation",
   "budgetsEditBudget": "Edit budget",
   "budgetsEmptyMessage": "New month: set a budget; nothing carries over.",
@@ -363,6 +377,7 @@
   "budgetsMonthAugust": "August",
   "budgetsMonthDecember": "December",
   "budgetsMonthFebruary": "February",
+  "budgetsMonthField": "Budget month",
   "budgetsMonthJanuary": "January",
   "budgetsMonthJuly": "July",
   "budgetsMonthJune": "June",
@@ -383,6 +398,7 @@
     }
   },
   "budgetsMonthlyBudget": "Monthly budget",
+  "budgetsNewEntriesHere": "Entries dated today go to this budget.",
   "budgetsNextMonth": "Next month",
   "budgetsNoAllocations": "No category allocations for this month.",
   "budgetsNoCategoriesLeft": "No active categories left to allocate.",
@@ -429,7 +445,25 @@
       }
     }
   },
+  "budgetsTargetCategories": "Category limit: {names}",
+  "@budgetsTargetCategories": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsTargetMonth": "Counts in: {month} budget",
+  "@budgetsTargetMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsTargetNoBudget": "No budget set for this month yet. The expense is still saved.",
   "budgetsTotalBudget": "Total budget",
+  "budgetsUseForNewEntries": "Use for new entries",
   "categoriesActivateMessage": "\"{name}\" will be available again.",
   "@categoriesActivateMessage": {
     "placeholders": {
@@ -2008,6 +2042,9 @@
   "ledgerColRemainingBudget": "Remaining Budget",
   "ledgerColTransferIn": "Transfer In",
   "ledgerColTransferOut": "Transfer Out",
+  "ledgerLeft": "Left",
+  "ledgerMoneyIn": "Money in",
+  "ledgerMoneyOut": "Money out",
   "ledgerMonthlyBudget": "Monthly budget: {amount}",
   "@ledgerMonthlyBudget": {
     "placeholders": {
@@ -2027,7 +2064,10 @@
   "ledgerPreviousMonth": "Previous month",
   "ledgerPreviousYear": "Previous year",
   "ledgerSearchHint": "Search title, remarks, category, item",
+  "ledgerSearchTotalsNote": "Money in and out include only the entries that match your search.",
   "ledgerSelect": "Select",
+  "ledgerShowList": "List view",
+  "ledgerShowTable": "Table view",
   "ledgerTotal": "Total",
   "loansAdd": "Add loan",
   "loansAdjust": "Adjust / top-up",
@@ -2345,6 +2385,11 @@
   },
   "notificationsCategoryFallback": "Category",
   "notificationsCollectTitle": "Money to collect",
+  "notificationsDailyExpense": "Daily expense reminder",
+  "notificationsDailyExpenseBody": "Please add your costs for today. Tap to add them now.",
+  "notificationsDailyExpenseSubtitle": "Remind me every day to add my expenses",
+  "notificationsDailyExpenseTime": "Daily reminder time",
+  "notificationsDailyExpenseTitle": "Add today's expenses",
   "notificationsDaysAfter": "{days, plural, =1{1 day after} other{{days} days after}}",
   "@notificationsDaysAfter": {
     "placeholders": {
@@ -2823,10 +2868,12 @@
     }
   },
   "reportsAccountMovements": "Account movements",
+  "reportsAccountMovementsByDate": "Account movements follow transaction dates, so they can differ from the budget month totals above.",
   "reportsAmount": "Amount",
   "reportsAvgMonthlyExpense": "Avg monthly expense",
   "reportsBudget": "Budget",
   "reportsCategory": "Category",
+  "reportsCategoryBudgets": "Category budgets",
   "reportsCategoryComparison": "Category comparison",
   "reportsCategoryWiseExpense": "Category-wise expense",
   "reportsClosing": "Closing",
@@ -2844,12 +2891,15 @@
       }
     }
   },
+  "reportsExportMenu": "Export or print",
   "reportsExportPdf": "Export PDF",
+  "reportsFilterAll": "All",
   "reportsHighestMonth": "Highest month",
   "reportsIncome": "Income",
   "reportsIncomeVsExpense": "Income vs expense",
   "reportsItem": "Item",
   "reportsItems": "Items",
+  "reportsLimit": "Limit",
   "reportsLowestMonth": "Lowest month",
   "reportsMonth": "Month",
   "reportsMonth01Full": "January",
@@ -2881,6 +2931,8 @@
   "reportsMonthlyReportSubtitle": "Income, expense, budget, categories, daily spending",
   "reportsNet": "Net",
   "reportsNext": "Next",
+  "reportsNoBudgetOption": "no budget",
+  "reportsNoCategoryBudgets": "No category limits for this budget.",
   "reportsNoData": "No data",
   "reportsNoDataMonth": "No data for this month.",
   "reportsNoDataYear": "No data for this year.",
@@ -2890,6 +2942,11 @@
   "reportsNotSet": "Not set",
   "reportsOpening": "Opening",
   "reportsOverBudget": "Over budget",
+  "reportsPeriodCustom": "Custom",
+  "reportsPeriodLast3Months": "Last 3 months",
+  "reportsPeriodLastMonth": "Last month",
+  "reportsPeriodThisMonth": "This month",
+  "reportsPeriodThisYear": "This year",
   "reportsPrevious": "Previous",
   "reportsPrint": "Print",
   "reportsRangeFromTo": "{from}  to  {to}",
@@ -2904,10 +2961,27 @@
     }
   },
   "reportsRemaining": "Remaining",
+  "reportsSectionLedgers": "Ledgers",
+  "reportsSectionReports": "Reports",
+  "reportsSelectBudget": "Budget",
   "reportsSelectDayHelp": "Select any day in the month",
+  "reportsSelectProfile": "Select a profile to see its reports.",
   "reportsSelectYear": "Select year",
+  "reportsSpent": "Spent",
+  "reportsSpentOfLimit": "{spent} of {limit}",
+  "@reportsSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "reportsSubCategories": "Sub-categories",
   "reportsSubCategory": "Sub-category",
+  "reportsTapMonthHint": "Tap a month to open its full report.",
   "reportsTotal": "Total",
   "reportsTransactions": "Transactions",
   "reportsTxnComment": "Comment",

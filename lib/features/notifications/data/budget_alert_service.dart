@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show Variable;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -48,8 +49,12 @@ class BudgetAlertService {
   Future<void> _evaluate(int profileId, DateTime now) async {
     final settings = NotificationSettings.load(_prefs);
     if (!settings.budgetAlertsEnabled) return;
-    final y = now.year, m = now.month;
-    final from = monthStartKey(y, m), to = monthEndKey(y, m);
+    final profile = await (_db.select(
+      _db.financialProfiles,
+    )..where((p) => p.id.equals(profileId))).getSingleOrNull();
+    final current = BudgetMonth.currentFor(now, profile?.currentBudgetMonth);
+    final y = current.year, m = current.month;
+    final key = monthKey(y, m);
 
     final budgetRows = await _db
         .customSelect(
@@ -72,12 +77,11 @@ class BudgetAlertService {
                   '''
 SELECT COALESCE(SUM(amount_minor), 0) AS s FROM financial_transactions
 WHERE profile_id = ?1 AND is_deleted = 0 AND type = 'expense'
-  AND txn_date >= ?2 AND txn_date <= ?3
+  AND ${BudgetMonth.sql} = ?2
 ''',
                   variables: [
                     Variable.withInt(profileId),
-                    Variable.withString(from),
-                    Variable.withString(to),
+                    Variable.withString(key),
                   ],
                 )
                 .getSingle())
@@ -101,15 +105,14 @@ SELECT cb.category_id AS category_id, cb.amount_minor AS budget,
        COALESCE((SELECT SUM(t.amount_minor) FROM financial_transactions t
                  WHERE t.profile_id = cb.profile_id AND t.is_deleted = 0
                    AND t.type = 'expense' AND t.category_id = cb.category_id
-                   AND t.txn_date >= ?3 AND t.txn_date <= ?4), 0) AS spent
+                   AND ${BudgetMonth.sqlFor('t')} = ?3), 0) AS spent
 FROM category_budgets cb
 WHERE cb.profile_id = ?1 AND cb.monthly_budget_id = ?2
 ''',
           variables: [
             Variable.withInt(profileId),
             Variable.withInt(monthlyId),
-            Variable.withString(from),
-            Variable.withString(to),
+            Variable.withString(key),
           ],
         )
         .get();

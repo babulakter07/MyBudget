@@ -12,6 +12,10 @@ class FinancialProfiles extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(min: 1, max: 80)();
   TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+
+  /// v10: 'yyyy-MM' the user is budgeting in now, or null to follow dates.
+  /// See `core/utils/budget_month.dart`.
+  TextColumn get currentBudgetMonth => text().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -245,6 +249,10 @@ class FinancialTransactions extends Table {
   /// permissions or separate ledgers hang off them.
   TextColumn get paidBy => text().nullable()();
   TextColumn get forWhom => text().nullable()();
+
+  /// v10: 'yyyy-MM' whose budget and reports an expense or income counts
+  /// in. Null = the month of [txnDate] (and always null for transfers).
+  TextColumn get budgetMonth => text().nullable()();
 
   /// v5 multi-currency. When a transaction was entered in a foreign
   /// currency, [amountMinor] is ALREADY the converted base-currency amount

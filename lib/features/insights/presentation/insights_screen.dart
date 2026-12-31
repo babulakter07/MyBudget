@@ -4,9 +4,11 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../domain/insights_calculations.dart';
 import '../domain/insights_models.dart';
 import '../providers/insights_providers.dart';
@@ -19,10 +21,9 @@ class InsightsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final month = ref.watch(insightsMonthProvider);
     final now = ref.watch(insightsClockProvider)();
-    final canNext = DateTime(
-      month.year,
-      month.month + 1,
-    ).isBefore(DateTime(now.year, now.month + 1));
+    final canNext = month.isBefore(
+      BudgetMonth.currentFor(now, ref.watch(currentBudgetMonthSettingProvider)),
+    );
     final async = ref.watch(selectedInsightsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.insightsTitle)),

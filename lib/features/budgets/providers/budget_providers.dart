@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/budget_month.dart';
 import '../../../shared/providers/core_providers.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../data/budget_repository.dart';
 import '../domain/budget.dart';
 
@@ -23,8 +25,11 @@ class SelectedMonth {
 class SelectedMonthNotifier extends Notifier<SelectedMonth> {
   @override
   SelectedMonth build() {
-    final now = DateTime.now();
-    return SelectedMonth(now.year, now.month);
+    final current = BudgetMonth.currentFor(
+      DateTime.now(),
+      ref.watch(currentBudgetMonthSettingProvider),
+    );
+    return SelectedMonth(current.year, current.month);
   }
 
   void set(int year, int month) {
@@ -60,3 +65,14 @@ final budgetSummaryProvider = StreamProvider<MonthBudget>((ref) {
       .watch(budgetRepositoryProvider)
       .watchMonth(profileId, m.year, m.month);
 });
+
+/// Budget of any one month of the active profile (used while entering an
+/// expense, independent of the month open on the Budget tab).
+final budgetForMonthProvider = StreamProvider.autoDispose
+    .family<MonthBudget?, SelectedMonth>((ref, m) {
+      final profileId = ref.watch(activeProfileIdProvider);
+      if (profileId == null) return Stream.value(null);
+      return ref
+          .watch(budgetRepositoryProvider)
+          .watchMonth(profileId, m.year, m.month);
+    });

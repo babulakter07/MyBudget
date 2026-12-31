@@ -6,12 +6,40 @@ class NotificationChannels {
   static const remindersName = 'Bill & debt reminders';
   static const remindersDescription =
       'Upcoming recurring bills and debt due dates';
+  static const dailyExpense = 'mybudget_daily_expense';
+  static const dailyExpenseName = 'Daily expense reminder';
+  static const dailyExpenseDescription = 'A daily nudge to add your expenses';
   static const budget = 'mybudget_budget_alerts';
   static const budgetName = 'Budget alerts';
   static const budgetDescription = 'Warnings when spending nears the budget';
 }
 
-enum NotificationKind { recurring, debt, loan, card, fdr, dps, budget, test }
+enum NotificationKind {
+  recurring,
+  debt,
+  loan,
+  card,
+  fdr,
+  dps,
+  budget,
+  dailyExpense,
+  test,
+}
+
+/// Payload of a notification whose tap should open the Add screen.
+const addExpensePayload = 'add_expense';
+
+/// Fixed id of the daily expense reminder, so a new time replaces the old one.
+final dailyExpenseNotificationId = stableNotificationId('daily-expense');
+
+/// The next time the clock shows [minutes] after midnight, strictly after
+/// [now].
+DateTime nextDailyTime(DateTime now, int minutes) {
+  DateTime on(int day) =>
+      DateTime(now.year, now.month, day, minutes ~/ 60, minutes % 60);
+  final today = on(now.day);
+  return today.isAfter(now) ? today : on(now.day + 1);
+}
 
 /// When a reminder fires relative to the due date.
 enum NotificationPhase { upcoming, today, expired }

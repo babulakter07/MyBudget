@@ -8,7 +8,14 @@ class NotificationSettings {
     this.todayEnabled = true,
     this.upcomingDays = defaultUpcomingDays,
     this.expireAfterDays = defaultExpireAfterDays,
+    this.dailyExpenseEnabled = false,
+    this.dailyExpenseMinutes = defaultDailyExpenseMinutes,
   });
+
+  /// 9:00 PM, as minutes after midnight.
+  static const defaultDailyExpenseMinutes = 21 * 60;
+  static const dailyExpenseKey = 'notif_daily_expense_enabled';
+  static const dailyExpenseTimeKey = 'notif_daily_expense_minutes';
 
   static const defaultReminderHour = 9;
 
@@ -43,6 +50,13 @@ class NotificationSettings {
   final int upcomingDays;
   final int expireAfterDays;
 
+  /// The "add today's expenses" reminder. It does not depend on
+  /// [remindersEnabled].
+  final bool dailyExpenseEnabled;
+
+  /// Time of day for it, in minutes after midnight.
+  final int dailyExpenseMinutes;
+
   NotificationSettings copyWith({
     bool? remindersEnabled,
     bool? budgetAlertsEnabled,
@@ -50,6 +64,8 @@ class NotificationSettings {
     bool? todayEnabled,
     int? upcomingDays,
     int? expireAfterDays,
+    bool? dailyExpenseEnabled,
+    int? dailyExpenseMinutes,
   }) => NotificationSettings(
     remindersEnabled: remindersEnabled ?? this.remindersEnabled,
     budgetAlertsEnabled: budgetAlertsEnabled ?? this.budgetAlertsEnabled,
@@ -57,10 +73,14 @@ class NotificationSettings {
     todayEnabled: todayEnabled ?? this.todayEnabled,
     upcomingDays: upcomingDays ?? this.upcomingDays,
     expireAfterDays: expireAfterDays ?? this.expireAfterDays,
+    dailyExpenseEnabled: dailyExpenseEnabled ?? this.dailyExpenseEnabled,
+    dailyExpenseMinutes: dailyExpenseMinutes ?? this.dailyExpenseMinutes,
   );
 
   static NotificationSettings load(SharedPreferences prefs) {
     final hour = prefs.getInt(hourKey) ?? defaultReminderHour;
+    final daily =
+        prefs.getInt(dailyExpenseTimeKey) ?? defaultDailyExpenseMinutes;
     return NotificationSettings(
       remindersEnabled: prefs.getBool(remindersKey) ?? false,
       budgetAlertsEnabled: prefs.getBool(budgetKey) ?? false,
@@ -68,6 +88,10 @@ class NotificationSettings {
       todayEnabled: prefs.getBool(todayKey) ?? true,
       upcomingDays: _lead(prefs.getInt(upcomingKey), defaultUpcomingDays),
       expireAfterDays: _lead(prefs.getInt(expireKey), defaultExpireAfterDays),
+      dailyExpenseEnabled: prefs.getBool(dailyExpenseKey) ?? false,
+      dailyExpenseMinutes: daily < 0 || daily >= 24 * 60
+          ? defaultDailyExpenseMinutes
+          : daily,
     );
   }
 
@@ -96,6 +120,8 @@ class NotificationSettings {
     await prefs.setBool(todayKey, todayEnabled);
     await prefs.setInt(upcomingKey, upcomingDays);
     await prefs.setInt(expireKey, expireAfterDays);
+    await prefs.setBool(dailyExpenseKey, dailyExpenseEnabled);
+    await prefs.setInt(dailyExpenseTimeKey, dailyExpenseMinutes);
   }
 
   @override
@@ -106,7 +132,9 @@ class NotificationSettings {
       other.reminderHour == reminderHour &&
       other.todayEnabled == todayEnabled &&
       other.upcomingDays == upcomingDays &&
-      other.expireAfterDays == expireAfterDays;
+      other.expireAfterDays == expireAfterDays &&
+      other.dailyExpenseEnabled == dailyExpenseEnabled &&
+      other.dailyExpenseMinutes == dailyExpenseMinutes;
 
   @override
   int get hashCode => Object.hash(
@@ -116,5 +144,7 @@ class NotificationSettings {
     todayEnabled,
     upcomingDays,
     expireAfterDays,
+    dailyExpenseEnabled,
+    dailyExpenseMinutes,
   );
 }

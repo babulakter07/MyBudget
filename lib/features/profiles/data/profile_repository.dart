@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../domain/profile.dart';
 
 class ProfileRepository {
@@ -12,6 +13,7 @@ class ProfileRepository {
     id: r.id,
     name: r.name,
     currencyCode: r.currencyCode,
+    currentBudgetMonth: r.currentBudgetMonth,
     isActive: r.isActive,
     createdAt: r.createdAt,
     updatedAt: r.updatedAt,
@@ -76,6 +78,24 @@ class ProfileRepository {
         )..where((t) => t.id.equals(id))).write(
           FinancialProfilesCompanion(
             name: Value(n),
+            updatedAt: Value(DateTime.now()),
+          ),
+        );
+    if (count == 0) throw NotFoundException('Profile not found');
+  }
+
+  /// Sets the budget month new entries go to (null = follow their dates).
+  /// Saved transactions keep their own budget month.
+  Future<void> setCurrentBudgetMonth(int id, String? month) async {
+    if (month != null && !BudgetMonth.isValid(month)) {
+      throw ValidationException('Invalid budget month.');
+    }
+    final count =
+        await (_db.update(
+          _db.financialProfiles,
+        )..where((t) => t.id.equals(id))).write(
+          FinancialProfilesCompanion(
+            currentBudgetMonth: Value(month),
             updatedAt: Value(DateTime.now()),
           ),
         );

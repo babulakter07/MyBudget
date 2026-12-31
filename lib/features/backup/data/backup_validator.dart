@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/currency.dart';
 import '../../../core/utils/date_keys.dart';
 import '../domain/backup_models.dart';
@@ -7,7 +8,7 @@ import 'backup_paths.dart';
 import 'backup_schema.dart';
 
 /// Highest database schema version this build can restore.
-const int maxSupportedSchemaVersion = 8;
+const int maxSupportedSchemaVersion = 10;
 
 /// Pure validation of a backup file (no database access). Mirrors every
 /// constraint the database enforces so a bad file is rejected *before* any
@@ -226,6 +227,10 @@ class BackupValidator {
     var seen = <String>{};
     for (final r in rows['financial_profiles']!) {
       name('financial_profiles', r);
+      final current = r['current_budget_month'];
+      if (current is String && !BudgetMonth.isValid(current)) {
+        err('financial_profiles id ${r['id']}: invalid current budget month.');
+      }
       unique(
         'financial_profiles',
         seen,
@@ -448,6 +453,10 @@ class BackupValidator {
       }
       if (type == 'expense' && r['category_id'] == null) {
         err('financial_transactions id $id: an expense needs a category.');
+      }
+      final budgetMonth = r['budget_month'];
+      if (budgetMonth is String && !BudgetMonth.isValid(budgetMonth)) {
+        err('financial_transactions id $id: invalid budget month.');
       }
       _checkOriginal(r, type, byId['financial_profiles']!, err);
       final key = r['idempotency_key'];

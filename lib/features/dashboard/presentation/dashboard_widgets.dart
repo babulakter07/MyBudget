@@ -46,11 +46,13 @@ class StatCard extends StatelessWidget {
     required this.value,
     this.color,
     this.footer,
+    this.icon,
   });
   final String label;
   final String value;
   final Color? color;
   final Widget? footer;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -58,19 +60,38 @@ class StatCard extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label, style: theme.textTheme.labelMedium),
+            if (icon != null) ...[
+              CircleAvatar(
+                radius: 16,
+                backgroundColor: (color ?? theme.colorScheme.primary)
+                    .withValues(alpha: 0.14),
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: color ?? theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Text(
+              label,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Text(
                 value,
-                style: theme.textTheme.titleMedium?.copyWith(color: color),
+                maxLines: 1,
+                style: theme.textTheme.titleLarge?.copyWith(color: color),
               ),
             ),
             if (footer != null) ...[const SizedBox(height: 8), footer!],
@@ -81,22 +102,34 @@ class StatCard extends StatelessWidget {
   }
 }
 
-/// Two-column responsive grid of stat cards.
+/// Two-column grid of stat cards; the cards in a row share one height.
 class StatGrid extends StatelessWidget {
   const StatGrid({super.key, required this.children});
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = (c.maxWidth - 8) / 2;
-        return Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [for (final ch in children) SizedBox(width: w, child: ch)],
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < children.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 8),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: children[i]),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: i + 1 < children.length
+                      ? children[i + 1]
+                      : const SizedBox(),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

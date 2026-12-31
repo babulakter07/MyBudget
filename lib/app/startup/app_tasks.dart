@@ -10,6 +10,8 @@ import '../../features/backup/data/backup_providers.dart';
 import '../../features/backup/data/folder_backup_service.dart';
 import '../../features/onboarding/data/backup_reminder.dart';
 import '../../features/notifications/data/notification_providers.dart';
+import '../../features/notifications/domain/notification_models.dart';
+import '../../features/preferences/data/locale_provider.dart';
 import '../../features/recurring/providers/recurring_providers.dart';
 import '../../features/upcoming/providers/upcoming_providers.dart';
 import '../../shared/providers/core_providers.dart';
@@ -84,18 +86,29 @@ class _AppTasksState extends ConsumerState<AppTasks>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _runAll();
       _initShortcuts();
+      _listenForNotificationTaps();
     });
   }
+
+  void _openAddScreen() {
+    if (!mounted) return;
+    ref.read(homeTabProvider.notifier).select(HomeTab.add);
+    ref.read(appRouterProvider).go('/home');
+  }
+
+  /// Tapping the daily expense reminder jumps straight to the Add tab.
+  Future<void> _listenForNotificationTaps() => _guard(
+    'notificationTaps',
+    () => ref.read(notificationGatewayProvider).listenForTaps((payload) {
+      if (payload == addExpensePayload) _openAddScreen();
+    }),
+  );
 
   /// Launcher long-press shortcuts: jump straight to the Add tab.
   Future<void> _initShortcuts() async {
     await _guard('shortcuts', () async {
       const qa = QuickActions();
-      await qa.initialize((type) {
-        if (!mounted) return;
-        ref.read(homeTabProvider.notifier).select(HomeTab.add);
-        ref.read(appRouterProvider).go('/home');
-      });
+      await qa.initialize((type) => _openAddScreen());
       await qa.setShortcutItems(const [
         ShortcutItem(
           type: 'add_expense',
@@ -184,6 +197,8 @@ class _AppTasksState extends ConsumerState<AppTasks>
   @override
   Widget build(BuildContext context) {
     ref.listen<int?>(activeProfileIdProvider, (_, _) => _runAll());
+    // Scheduled notification text is fixed, so rebuild it in the new language.
+    ref.listen<Locale?>(localeProvider, (_, _) => _resync());
     ref.listen<AsyncValue<String>>(dataChangeFingerprintProvider, (prev, next) {
       // Skip the very first emission (covered by _runAll on start).
       if (prev == null || !prev.hasValue || !next.hasValue) return;

@@ -84,7 +84,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appShellAbout => 'সম্পর্কে';
 
   @override
-  String get appShellAboutContact => 'যোগাযোগ';
+  String get appShellAboutContact => 'মতামত ও সহায়তা';
 
   @override
   String appShellAboutCopied(String label) {
@@ -92,28 +92,26 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get appShellAboutCurrentWork => 'বর্তমান কাজ';
-
-  @override
   String get appShellAboutEmail => 'ইমেইল';
 
   @override
-  String get appShellAboutJob =>
-      'সফটওয়্যার ইঞ্জিনিয়ার - জানুয়ারি ২০২৪ থেকে বর্তমান';
+  String get appShellAboutFeedback =>
+      'কোনো সমস্যায় পড়েছেন, বা অ্যাপটি আরও ভালো করার কোনো পরামর্শ আছে? নির্দ্বিধায় আমাকে ইমেইল করুন। আপনার মতামত সবসময় স্বাগত।';
 
   @override
-  String get appShellAboutPortfolio => 'পোর্টফোলিও';
-
-  @override
-  String get appShellAboutRole =>
-      'সফটওয়্যার ইঞ্জিনিয়ার | ফুল স্ট্যাক .NET ডেভেলপার';
+  String get appShellAboutRole => 'সফটওয়্যার ইঞ্জিনিয়ার';
 
   @override
   String get appShellAboutTagline =>
       'অফলাইন-ফার্স্ট ব্যক্তিগত ও পারিবারিক বাজেট ম্যানেজার। আপনার ডেটা আপনার ডিভাইসেই থাকে।';
 
   @override
-  String get appShellAboutTapToCopy => 'কপি করতে একটি যোগাযোগে ট্যাপ করুন';
+  String get appShellAboutTapToCopy => 'কপি করতে ইমেইল ঠিকানায় ট্যাপ করুন';
+
+  @override
+  String appShellAboutVersion(String version, int build) {
+    return 'সংস্করণ $version (বিল্ড $build)';
+  }
 
   @override
   String get appShellAccounts => 'হিসাব';
@@ -608,6 +606,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get budgetsCarryOverNote =>
+      'আগের মাস থেকে আসা টাকা মাসিক মোট বাজেট বাড়ায় না।';
+
+  @override
   String get budgetsCarryOverUnspent => 'অব্যয়িত টাকা পরের মাসে নিন';
 
   @override
@@ -615,6 +617,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get budgetsCategoryAllocations => 'ক্যাটাগরি বরাদ্দ';
+
+  @override
+  String get budgetsCopyLastMonth => 'আগের মাস কপি করুন';
+
+  @override
+  String get budgetsCurrentMonthAutomatic => 'স্বয়ংক্রিয় (তারিখের মাস)';
+
+  @override
+  String get budgetsCurrentMonthHelp =>
+      'নতুন এন্ট্রির ডিফল্ট বাজেট মাস। পরের মাসের বেতন আগে পেলে পরের মাস বেছে নিন: তখন এই মাসের তারিখের এন্ট্রি সেখানে যাবে।';
+
+  @override
+  String get budgetsCurrentMonthTitle => 'চলতি বাজেট মাস';
 
   @override
   String get budgetsEditAllocation => 'বরাদ্দ সম্পাদনা';
@@ -648,6 +663,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get budgetsMonthFebruary => 'ফেব্রুয়ারি';
 
   @override
+  String get budgetsMonthField => 'বাজেট মাস';
+
+  @override
   String get budgetsMonthJanuary => 'জানুয়ারি';
 
   @override
@@ -678,6 +696,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get budgetsMonthlyBudget => 'মাসিক বাজেট';
+
+  @override
+  String get budgetsNewEntriesHere => 'আজকের তারিখের এন্ট্রি এই বাজেটে যাবে।';
 
   @override
   String get budgetsNextMonth => 'পরের মাস';
@@ -735,7 +756,24 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String budgetsTargetCategories(String names) {
+    return 'ক্যাটাগরি বরাদ্দ: $names';
+  }
+
+  @override
+  String budgetsTargetMonth(String month) {
+    return 'যে বাজেটে যাবে: $month';
+  }
+
+  @override
+  String get budgetsTargetNoBudget =>
+      'এই মাসের বাজেট এখনও ঠিক করা হয়নি। খরচটি তবুও সংরক্ষণ হবে।';
+
+  @override
   String get budgetsTotalBudget => 'মোট বাজেট';
+
+  @override
+  String get budgetsUseForNewEntries => 'নতুন এন্ট্রিতে ব্যবহার করুন';
 
   @override
   String categoriesActivateMessage(String name) {
@@ -2810,6 +2848,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get ledgerColTransferOut => 'ট্রান্সফার আউট';
 
   @override
+  String get ledgerLeft => 'বাকি';
+
+  @override
+  String get ledgerMoneyIn => 'জমা';
+
+  @override
+  String get ledgerMoneyOut => 'খরচ';
+
+  @override
   String ledgerMonthlyBudget(String amount) {
     return 'মাসিক বাজেট: $amount';
   }
@@ -2849,7 +2896,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get ledgerSearchHint => 'শিরোনাম, মন্তব্য, ক্যাটাগরি, আইটেম খুঁজুন';
 
   @override
+  String get ledgerSearchTotalsNote =>
+      'জমা ও খরচে শুধু অনুসন্ধানের সাথে মেলা এন্ট্রিগুলো ধরা হয়েছে।';
+
+  @override
   String get ledgerSelect => 'নির্বাচন';
+
+  @override
+  String get ledgerShowList => 'তালিকা আকারে দেখুন';
+
+  @override
+  String get ledgerShowTable => 'টেবিল আকারে দেখুন';
 
   @override
   String get ledgerTotal => 'মোট';
@@ -3258,6 +3315,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notificationsCollectTitle => 'আদায়যোগ্য টাকা';
+
+  @override
+  String get notificationsDailyExpense => 'দৈনিক খরচের রিমাইন্ডার';
+
+  @override
+  String get notificationsDailyExpenseBody =>
+      'অনুগ্রহ করে আজকের খরচ যোগ করুন। এখনই যোগ করতে ট্যাপ করুন।';
+
+  @override
+  String get notificationsDailyExpenseSubtitle =>
+      'খরচ যোগ করতে প্রতিদিন মনে করিয়ে দিন';
+
+  @override
+  String get notificationsDailyExpenseTime => 'দৈনিক রিমাইন্ডারের সময়';
+
+  @override
+  String get notificationsDailyExpenseTitle => 'আজকের খরচ যোগ করুন';
 
   @override
   String notificationsDaysAfter(int days) {
@@ -3790,6 +3864,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportsAccountMovements => 'হিসাবের লেনদেন';
 
   @override
+  String get reportsAccountMovementsByDate =>
+      'অ্যাকাউন্টের হিসাব লেনদেনের তারিখ অনুযায়ী, তাই উপরের বাজেট মাসের হিসাবের সাথে পার্থক্য থাকতে পারে।';
+
+  @override
   String get reportsAmount => 'পরিমাণ';
 
   @override
@@ -3800,6 +3878,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportsCategory => 'ক্যাটাগরি';
+
+  @override
+  String get reportsCategoryBudgets => 'ক্যাটাগরি বাজেট';
 
   @override
   String get reportsCategoryComparison => 'ক্যাটাগরি তুলনা';
@@ -3834,7 +3915,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get reportsExportMenu => 'এক্সপোর্ট বা প্রিন্ট';
+
+  @override
   String get reportsExportPdf => 'পিডিএফ এক্সপোর্ট';
+
+  @override
+  String get reportsFilterAll => 'সব';
 
   @override
   String get reportsHighestMonth => 'সর্বোচ্চ খরচের মাস';
@@ -3850,6 +3937,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportsItems => 'আইটেম';
+
+  @override
+  String get reportsLimit => 'সীমা';
 
   @override
   String get reportsLowestMonth => 'সর্বনিম্ন খরচের মাস';
@@ -3946,6 +4036,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportsNext => 'পরেরটি';
 
   @override
+  String get reportsNoBudgetOption => 'বাজেট নেই';
+
+  @override
+  String get reportsNoCategoryBudgets => 'এই বাজেটে কোনো ক্যাটাগরি বরাদ্দ নেই।';
+
+  @override
   String get reportsNoData => 'কোনো তথ্য নেই';
 
   @override
@@ -3973,6 +4069,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportsOverBudget => 'বাজেটের চেয়ে বেশি';
 
   @override
+  String get reportsPeriodCustom => 'নিজে বাছুন';
+
+  @override
+  String get reportsPeriodLast3Months => 'গত ৩ মাস';
+
+  @override
+  String get reportsPeriodLastMonth => 'গত মাস';
+
+  @override
+  String get reportsPeriodThisMonth => 'এই মাস';
+
+  @override
+  String get reportsPeriodThisYear => 'এই বছর';
+
+  @override
   String get reportsPrevious => 'আগেরটি';
 
   @override
@@ -3987,16 +4098,39 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportsRemaining => 'অবশিষ্ট';
 
   @override
+  String get reportsSectionLedgers => 'লেজার';
+
+  @override
+  String get reportsSectionReports => 'রিপোর্ট';
+
+  @override
+  String get reportsSelectBudget => 'বাজেট';
+
+  @override
   String get reportsSelectDayHelp => 'মাসের যেকোনো একটি দিন বেছে নিন';
 
   @override
+  String get reportsSelectProfile => 'রিপোর্ট দেখতে একটি প্রোফাইল বেছে নিন।';
+
+  @override
   String get reportsSelectYear => 'বছর বেছে নিন';
+
+  @override
+  String get reportsSpent => 'খরচ';
+
+  @override
+  String reportsSpentOfLimit(String spent, String limit) {
+    return '$limit-এর মধ্যে $spent';
+  }
 
   @override
   String get reportsSubCategories => 'উপ-ক্যাটাগরি';
 
   @override
   String get reportsSubCategory => 'উপ-ক্যাটাগরি';
+
+  @override
+  String get reportsTapMonthHint => 'পুরো রিপোর্ট দেখতে কোনো মাসে ট্যাপ করুন।';
 
   @override
   String get reportsTotal => 'মোট';

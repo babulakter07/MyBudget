@@ -41,5 +41,11 @@
   "ledgerNoExpenses": "No expenses in this month.",
   "ledgerPreviousYear": "Previous year",
   "ledgerNextYear": "Next year",
-  "ledgerSelect": "Select"
+  "ledgerSelect": "Select",
+  "ledgerShowTable": "Table view",
+  "ledgerShowList": "List view",
+  "ledgerMoneyIn": "Money in",
+  "ledgerMoneyOut": "Money out",
+  "ledgerLeft": "Left",
+  "ledgerSearchTotalsNote": "Money in and out include only the entries that match your search."
 }

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/budget_month.dart';
 import '../../../shared/providers/core_providers.dart';
+import '../../profiles/data/profile_providers.dart';
 import '../data/insights_repository.dart';
 import '../domain/insights_models.dart';
 
@@ -19,16 +21,20 @@ class InsightsMonthNotifier extends Notifier<DateTime> {
   @override
   DateTime build() {
     ref.watch(activeProfileIdProvider);
-    final now = ref.read(insightsClockProvider)();
-    return DateTime(now.year, now.month);
+    return BudgetMonth.currentFor(
+      ref.read(insightsClockProvider)(),
+      ref.watch(currentBudgetMonthSettingProvider),
+    );
   }
 
   void previous() => state = DateTime(state.year, state.month - 1);
 
   /// No-op once the current month is reached.
   void next() {
-    final now = ref.read(insightsClockProvider)();
-    final cap = DateTime(now.year, now.month);
+    final cap = BudgetMonth.currentFor(
+      ref.read(insightsClockProvider)(),
+      ref.read(currentBudgetMonthSettingProvider),
+    );
     final n = DateTime(state.year, state.month + 1);
     if (!n.isAfter(cap)) state = n;
   }
@@ -49,6 +55,7 @@ final insightsForMonthProvider = StreamProvider.family<Insights?, InsightsKey>((
 ) {
   final profileId = ref.watch(activeProfileIdProvider);
   if (profileId == null) return Stream.value(null);
+  ref.watch(currentBudgetMonthSettingProvider);
   final now = ref.read(insightsClockProvider)();
   return ref
       .watch(insightsRepositoryProvider)
@@ -63,8 +70,11 @@ final selectedInsightsProvider = Provider<AsyncValue<Insights?>>((ref) {
 
 /// Insights for the current month (dashboard card).
 final currentInsightsProvider = Provider<AsyncValue<Insights?>>((ref) {
-  final now = ref.watch(insightsClockProvider)();
+  final month = BudgetMonth.currentFor(
+    ref.watch(insightsClockProvider)(),
+    ref.watch(currentBudgetMonthSettingProvider),
+  );
   return ref.watch(
-    insightsForMonthProvider((year: now.year, month: now.month)),
+    insightsForMonthProvider((year: month.year, month: month.month)),
   );
 });

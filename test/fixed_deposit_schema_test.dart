@@ -42,6 +42,10 @@ CREATE TABLE loans (
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 )''');
+        // Exists in every database since v2; the v10 step adds a column to it.
+        raw.execute(
+          'CREATE TABLE financial_transactions (id INTEGER PRIMARY KEY)',
+        );
         raw.execute('PRAGMA user_version = 6');
       },
     ),
@@ -161,7 +165,7 @@ void main() {
 
     test('export carries the deposit chain', () async {
       final j = await export();
-      expect(j['schemaVersion'], 8);
+      expect(j['schemaVersion'], 10);
       expect(table(j, 'fixed_deposits'), hasLength(1));
       expect(table(j, 'fixed_deposit_terms'), hasLength(2));
       expect(service.validate(jsonEncode(j)).isValid, isTrue);

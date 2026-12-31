@@ -151,11 +151,15 @@ const manualTopics = <ManualTopic>[
         'Plan how much you will spend in a month, and optionally per category.',
     steps: [
       'Open the Budget tab, choose the month, and enter the total budget.',
+      'Or tap Copy last month to reuse its total, category amounts and carry-over switches.',
+      'Every expense and income has a Budget month. Keep the real date; the budget, dashboard and monthly and yearly reports count it in its Budget month.',
+      'Salary arrived early? Open next month in the Budget tab and tap Use for new entries (or Settings > Preferences > Current budget month). Entries dated this month then go to next month. You can change the Budget month on any entry.',
       'Optionally split it across categories. Category amounts are parts of the total, not added to it.',
       'Remaining = budget - expenses. Utilization = expenses / budget. Overspending is allowed and shown as negative.',
     ],
     tips: [
-      'Each month is independent: unused or negative amounts do not carry forward. Set up each new month yourself.',
+      'Each month is independent: unused or negative amounts do not carry forward, unless you turn on Carry over unspent for a category. Carried money does not raise the monthly total.',
+      'Account balances, ledgers, wallets and the custom range report always use the transaction date.',
       'Turn on Notifications > Budget alerts to be warned at 80% and when you go over.',
     ],
   ),
@@ -177,9 +181,10 @@ const manualTopics = <ManualTopic>[
     icon: Icons.receipt_long_outlined,
     summary: 'A running statement, like a bank passbook.',
     steps: [
-      'Account ledger: date, description, income, expense, transfers in/out and the running balance.',
-      'Budget ledger: each expense with the budget remaining after it.',
-      'Filter by date and search by text. Tap a row for details.',
+      'Account ledger: money in, money out, opening and closing balance, then each entry by day with the balance after it.',
+      'Budget ledger: budget, spent and remaining, then each expense with what is left after it.',
+      'Use the table button for the full table with all columns.',
+      'Pick This month, Last month, Last 3 months, This year or your own dates, and search by text. Tap an entry for details.',
     ],
   ),
   ManualTopic(
@@ -188,10 +193,13 @@ const manualTopics = <ManualTopic>[
     icon: Icons.bar_chart_outlined,
     summary: 'Monthly, yearly and custom-range reports.',
     steps: [
-      'Reports tab: choose Monthly, Yearly or Custom range.',
+      'Reports tab: tap a tile to open the Monthly, Yearly or Custom range report, or the Account or Budget ledger.',
+      'Tap a section title to open or close it.',
       'Monthly covers income, expense, budget, category and item breakdowns and daily spending.',
+      'Choose a Budget at the top of the Reports tab to see its whole report on one screen, with category limits and PDF / CSV export.',
       'Yearly always shows all 12 months and compares them.',
-      'Export a report as PDF or CSV and share it from the screen.',
+      'Use the share button to export PDF or CSV, or to print.',
+      'In the Yearly report, tap a month to open its full report.',
     ],
     tips: [
       'PDFs print money as "BDT 12,000.50" because the default PDF fonts lack the taka sign.',
@@ -428,6 +436,7 @@ const manualTopics = <ManualTopic>[
     steps: [
       'Settings > Preferences: choose Light, Dark or System theme.',
       'Settings > Notifications: budget alerts and debt due reminders. Allow notifications when Android asks.',
+      'Turn on Daily expense reminder and pick a time to be asked every day to add your costs. Tapping the notification opens the Add tab. It can arrive a few minutes late if the phone is saving battery.',
     ],
   ),
   ManualTopic(

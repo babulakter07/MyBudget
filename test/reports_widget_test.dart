@@ -4,9 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:my_budget/core/database/app_database.dart';
 import 'package:my_budget/features/reports/presentation/custom_range_report_screen.dart';
 import 'package:my_budget/features/reports/presentation/monthly_report_screen.dart';
+import 'package:my_budget/features/reports/presentation/period_presets.dart';
 import 'package:my_budget/features/reports/presentation/reports_view.dart';
 import 'package:my_budget/features/reports/presentation/yearly_report_screen.dart';
 import 'package:my_budget/shared/providers/core_providers.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'reports_helpers.dart';
 
@@ -37,15 +40,21 @@ Future<void> _mount(WidgetTester tester, AppDatabase db, Widget child) async {
 }
 
 void main() {
-  testWidgets('ReportsView shows the three report cards', (tester) async {
+  testWidgets('ReportsView links to the other reports', (tester) async {
     await tester.binding.setSurfaceSize(const Size(420, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: ReportsView())),
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const MaterialApp(home: Scaffold(body: ReportsView())),
+      ),
     );
     expect(find.text('Monthly report'), findsOneWidget);
     expect(find.text('Yearly report'), findsOneWidget);
     expect(find.text('Custom range'), findsOneWidget);
+    expect(find.text('Select a profile to see its reports.'), findsOneWidget);
   });
 
   testWidgets('MonthlyReportScreen empty month', (tester) async {
@@ -87,8 +96,44 @@ void main() {
     expect(find.text('৳5,000.00'), findsWidgets); // income
     expect(find.text('25.0%'), findsOneWidget); // utilization
     expect(find.text('Food'), findsWidgets);
-    expect(find.byTooltip('Export PDF'), findsOneWidget);
-    expect(find.byTooltip('Export CSV'), findsOneWidget);
+
+    // Details stay closed until asked for.
+    expect(find.text('Food / Rice'), findsNothing);
+    await tester.tap(find.text('Transactions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Food / Rice'), findsOneWidget);
+    expect(find.text('5 Mar 2026'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Income'));
+    await tester.pumpAndSettle();
+    expect(find.text('Food / Rice'), findsNothing);
+    expect(find.text('+৳5,000.00'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Export or print'));
+    await tester.pumpAndSettle();
+    expect(find.text('Export PDF'), findsOneWidget);
+    expect(find.text('Export CSV'), findsOneWidget);
+    expect(find.text('Print'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('period presets cover whole months, across a year boundary', () {
+    final jan = DateTime(2026, 1, 15);
+    expect(periodRange(PeriodPreset.thisMonth, jan), (
+      '2026-01-01',
+      '2026-01-31',
+    ));
+    expect(periodRange(PeriodPreset.lastMonth, jan), (
+      '2025-12-01',
+      '2025-12-31',
+    ));
+    expect(periodRange(PeriodPreset.last3Months, jan), (
+      '2025-11-01',
+      '2026-01-31',
+    ));
+    expect(periodRange(PeriodPreset.thisYear, jan), (
+      '2026-01-01',
+      '2026-12-31',
+    ));
   });
 
   testWidgets('YearlyReportScreen empty and CustomRange empty', (tester) async {

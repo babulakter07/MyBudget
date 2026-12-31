@@ -26,3 +26,8 @@ final activeProfileProvider = Provider<AsyncValue<Profile?>>((ref) {
               ),
       );
 });
+
+/// The active profile's "current budget month" setting ('yyyy-MM' or null).
+final currentBudgetMonthSettingProvider = Provider<String?>(
+  (ref) => ref.watch(activeProfileProvider).value?.currentBudgetMonth,
+);

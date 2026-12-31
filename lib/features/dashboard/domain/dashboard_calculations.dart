@@ -19,12 +19,32 @@ class DashboardCalculations {
   /// Days used as the divisor for the average daily expense: the whole month
   /// for past/future months, and the days elapsed so far (today's day-of-month,
   /// today included) for the current month.
-  static int daysForAverage(int year, int month, DateTime today) {
-    final total = daysInMonth(year, month);
-    if (today.year == year && today.month == month) {
-      return today.day.clamp(1, total);
-    }
-    return total;
+  ///
+  /// Entries can be dated outside the budget month they count in, so the span
+  /// stretches to [firstDate] / [lastDate] (the earliest and latest spending
+  /// day counted in the month).
+  static int daysForAverage(
+    int year,
+    int month,
+    DateTime today, {
+    String? firstDate,
+    String? lastDate,
+  }) {
+    var start = DateTime.utc(year, month);
+    var end = DateTime.utc(year, month + 1, 0);
+    final now = DateTime.utc(today.year, today.month, today.day);
+    final first = firstDate == null ? null : _utc(firstDate);
+    final last = lastDate == null ? null : _utc(lastDate);
+    if (first != null && first.isBefore(start)) start = first;
+    if (last != null && last.isAfter(end)) end = last;
+    // Still running: only the days elapsed so far.
+    if (!now.isBefore(start) && now.isBefore(end)) end = now;
+    return end.difference(start).inDays + 1;
+  }
+
+  static DateTime _utc(String key) {
+    final d = parseDateKey(key);
+    return DateTime.utc(d.year, d.month, d.day);
   }
 
   /// Average daily expense in minor units, rounded half up.
@@ -32,9 +52,17 @@ class DashboardCalculations {
     int expenseMinor,
     int year,
     int month,
-    DateTime today,
-  ) {
-    final days = daysForAverage(year, month, today);
+    DateTime today, {
+    String? firstDate,
+    String? lastDate,
+  }) {
+    final days = daysForAverage(
+      year,
+      month,
+      today,
+      firstDate: firstDate,
+      lastDate: lastDate,
+    );
     return (expenseMinor + days ~/ 2) ~/ days;
   }
 

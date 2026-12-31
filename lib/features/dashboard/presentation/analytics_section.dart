@@ -37,6 +37,8 @@ class AnalyticsSection extends ConsumerWidget {
                 month.year,
                 month.month,
                 now,
+                firstDate: d.isEmpty ? null : d.first.date,
+                lastDate: d.isEmpty ? null : d.last.date,
               );
               return StatGrid(
                 children: [

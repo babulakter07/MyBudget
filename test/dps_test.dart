@@ -462,6 +462,13 @@ void main() {
     // Turn the file back into a version 7 database.
     await db.customStatement('DROP TABLE dps_payments');
     await db.customStatement('DROP TABLE dps_accounts');
+    // Columns added after version 7.
+    await db.customStatement(
+      'ALTER TABLE financial_profiles DROP COLUMN current_budget_month',
+    );
+    await db.customStatement(
+      'ALTER TABLE financial_transactions DROP COLUMN budget_month',
+    );
     await db.customStatement('PRAGMA user_version = 7');
     await db.close();
 

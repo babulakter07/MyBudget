@@ -1,5 +1,10 @@
 {
   "notificationsTitle": "Notifications",
+  "notificationsDailyExpense": "Daily expense reminder",
+  "notificationsDailyExpenseSubtitle": "Remind me every day to add my expenses",
+  "notificationsDailyExpenseTime": "Daily reminder time",
+  "notificationsDailyExpenseTitle": "Add today's expenses",
+  "notificationsDailyExpenseBody": "Please add your costs for today. Tap to add them now.",
   "notificationsPermissionDenied": "Notification permission was denied. Allow notifications for MyBudget in the system settings, then turn this on again.",
   "notificationsReminders": "Bill & debt reminders",
   "notificationsRemindersSubtitle": "Remind me before recurring bills and debt due dates",

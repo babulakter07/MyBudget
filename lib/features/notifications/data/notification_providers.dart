@@ -125,6 +125,21 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
     await _apply(cur.copyWith(budgetAlertsEnabled: on));
   }
 
+  Future<void> setDailyExpenseEnabled(bool on) async {
+    final cur = state.settings;
+    if (on && !await _permitted()) {
+      state = NotificationSettingsState(settings: cur, permissionDenied: true);
+      return;
+    }
+    await _apply(cur.copyWith(dailyExpenseEnabled: on));
+  }
+
+  /// Time of the daily expense reminder, in minutes after midnight.
+  Future<void> setDailyExpenseTime(int minutes) async {
+    if (minutes < 0 || minutes >= 24 * 60) return;
+    await _apply(state.settings.copyWith(dailyExpenseMinutes: minutes));
+  }
+
   Future<void> setTodayEnabled(bool on) =>
       _apply(state.settings.copyWith(todayEnabled: on));
 

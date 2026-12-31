@@ -1,5 +1,10 @@
 {
   "notificationsTitle": "নোটিফিকেশন",
+  "notificationsDailyExpense": "দৈনিক খরচের রিমাইন্ডার",
+  "notificationsDailyExpenseSubtitle": "খরচ যোগ করতে প্রতিদিন মনে করিয়ে দিন",
+  "notificationsDailyExpenseTime": "দৈনিক রিমাইন্ডারের সময়",
+  "notificationsDailyExpenseTitle": "আজকের খরচ যোগ করুন",
+  "notificationsDailyExpenseBody": "অনুগ্রহ করে আজকের খরচ যোগ করুন। এখনই যোগ করতে ট্যাপ করুন।",
   "notificationsPermissionDenied": "নোটিফিকেশনের অনুমতি দেওয়া হয়নি। সিস্টেম সেটিংসে MyBudget-এর নোটিফিকেশন অনুমতি দিন, তারপর এটি আবার চালু করুন।",
   "notificationsReminders": "বিল ও ঋণের রিমাইন্ডার",
   "notificationsRemindersSubtitle": "পুনরাবৃত্ত বিল ও ঋণের শেষ তারিখের আগে মনে করিয়ে দিন",

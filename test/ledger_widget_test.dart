@@ -106,13 +106,45 @@ void main() {
     expect(find.text('Salary'), findsWidgets);
     expect(find.text('Lunch'), findsOneWidget);
     expect(find.text('৳1,500.00'), findsOneWidget); // after income
-    expect(find.text('৳1,299.50'), findsWidgets); // after expense + footer
+    expect(find.text('৳1,299.50'), findsWidgets); // after expense + closing
+    expect(find.text('+৳500.00'), findsOneWidget);
+    expect(find.text('-৳200.50'), findsOneWidget);
+    expect(find.text('Money in'), findsOneWidget);
+
+    // The full table is one tap away, and back again.
+    await tester.tap(find.byTooltip('Table view'));
+    await _settle(tester);
     expect(find.text('Total'), findsOneWidget);
+    expect(find.text('Transfer In'), findsOneWidget);
+    await tester.tap(find.byTooltip('List view'));
+    await _settle(tester);
+    expect(find.text('Total'), findsNothing);
+
+    // A date chip changes the period.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Last month'));
+    await _settle(tester);
+    expect(find.text('Lunch'), findsNothing);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'This month'));
+    await _settle(tester);
 
     await tester.tap(find.text('Lunch'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('detail 2'), findsOneWidget);
+  });
+
+  testWidgets('account ledger fits when the keyboard leaves little room', (
+    tester,
+  ) async {
+    await _pump(tester, (db) async {
+      await addAccount(db, 1, 'Cash', opening: 1000);
+    });
+    expect(find.widgetWithText(ChoiceChip, 'This month'), findsOneWidget);
+    tester.view.physicalSize = const Size(360, 260);
+    await _settle(tester);
+    expect(find.widgetWithText(ChoiceChip, 'This month'), findsNothing);
+    expect(find.byType(TextField), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('account ledger search narrows rows', (tester) async {

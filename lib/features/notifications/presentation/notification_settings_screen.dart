@@ -32,6 +32,21 @@ class NotificationSettingsScreen extends ConsumerWidget {
       if (picked != null) await notifier.setReminderHour(picked.hour);
     }
 
+    final dailyTime = TimeOfDay(
+      hour: s.dailyExpenseMinutes ~/ 60,
+      minute: s.dailyExpenseMinutes % 60,
+    );
+
+    Future<void> pickDailyTime() async {
+      final picked = await showTimePicker(
+        context: context,
+        initialTime: dailyTime,
+      );
+      if (picked != null) {
+        await notifier.setDailyExpenseTime(picked.hour * 60 + picked.minute);
+      }
+    }
+
     String daysText(int days, {required bool before}) => days == 0
         ? l10n.notificationsOff
         : before
@@ -80,6 +95,20 @@ class NotificationSettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
+          SwitchListTile(
+            title: Text(l10n.notificationsDailyExpense),
+            subtitle: Text(l10n.notificationsDailyExpenseSubtitle),
+            value: s.dailyExpenseEnabled,
+            onChanged: notifier.setDailyExpenseEnabled,
+          ),
+          ListTile(
+            title: Text(l10n.notificationsDailyExpenseTime),
+            subtitle: Text(dailyTime.format(context)),
+            trailing: const Icon(Icons.alarm),
+            enabled: s.dailyExpenseEnabled,
+            onTap: s.dailyExpenseEnabled ? pickDailyTime : null,
+          ),
+          const Divider(),
           SwitchListTile(
             title: Text(l10n.notificationsReminders),
             subtitle: Text(l10n.notificationsRemindersSubtitle),

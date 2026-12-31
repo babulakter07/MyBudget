@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../domain/budget.dart';
 
@@ -262,21 +263,17 @@ class BudgetRepository {
 
   Future<MonthBudget> loadMonth(int profileId, int year, int month) async {
     _validMonth(year, month);
-    final start = monthStartKey(year, month);
-    final end = monthEndKey(year, month);
+    final key = monthKey(year, month);
     final budget = await _row(profileId, year, month);
+    final previous = DateTime(year, month - 1);
 
     final spentRows = await _db
         .customSelect(
           'SELECT category_id AS cid, COALESCE(SUM(amount_minor), 0) AS s '
           'FROM financial_transactions '
           "WHERE profile_id = ? AND type = 'expense' AND is_deleted = 0 "
-          'AND txn_date BETWEEN ? AND ? GROUP BY category_id',
-          variables: [
-            Variable.withInt(profileId),
-            Variable.withString(start),
-            Variable.withString(end),
-          ],
+          'AND ${BudgetMonth.sql} = ? GROUP BY category_id',
+          variables: [Variable.withInt(profileId), Variable.withString(key)],
         )
         .get();
     final spentBy = <int, int>{};
@@ -329,6 +326,8 @@ class BudgetRepository {
       year: year,
       month: month,
       hasBudget: budget != null,
+      previousHasBudget:
+          await _row(profileId, previous.year, previous.month) != null,
       summary: BudgetSummary(
         budgetMinor: budget?.totalBudgetMinor ?? 0,
         expenseMinor: totalSpent,
@@ -345,8 +344,8 @@ class BudgetRepository {
   Future<Map<int, int>> _carryOvers(int profileId, int year, int month) async {
     final target = year * 12 + (month - 1);
     final first = target - _rolloverLookbackMonths;
-    final from = monthStartKey(first ~/ 12, first % 12 + 1);
-    final to = monthEndKey((target - 1) ~/ 12, (target - 1) % 12 + 1);
+    final from = monthKey(first ~/ 12, first % 12 + 1);
+    final to = monthKey((target - 1) ~/ 12, (target - 1) % 12 + 1);
 
     final budgetRows = await _db
         .customSelect(
@@ -366,11 +365,12 @@ class BudgetRepository {
     final spentRows = await _db
         .customSelect(
           'SELECT category_id AS cid, '
-          'CAST(substr(txn_date, 1, 4) AS INTEGER) * 12 + '
-          'CAST(substr(txn_date, 6, 2) AS INTEGER) - 1 AS idx, '
+          'CAST(substr(${BudgetMonth.sql}, 1, 4) AS INTEGER) * 12 + '
+          'CAST(substr(${BudgetMonth.sql}, 6, 2) AS INTEGER) - 1 AS idx, '
           'COALESCE(SUM(amount_minor), 0) AS s FROM financial_transactions '
           "WHERE profile_id = ? AND type = 'expense' AND is_deleted = 0 "
-          'AND category_id IS NOT NULL AND txn_date BETWEEN ? AND ? '
+          'AND category_id IS NOT NULL '
+          'AND ${BudgetMonth.sql} BETWEEN ? AND ? '
           'GROUP BY category_id, idx',
           variables: [
             Variable.withInt(profileId),
@@ -456,6 +456,7 @@ class BudgetRepository {
             _db.monthlyBudgets,
             _db.categoryBudgets,
             _db.categories,
+            _db.financialProfiles,
           },
         )
         .watch()

@@ -47,6 +47,17 @@ class $FinancialProfilesTable extends FinancialProfiles
     requiredDuringInsert: false,
     defaultValue: const Constant('BDT'),
   );
+  static const VerificationMeta _currentBudgetMonthMeta =
+      const VerificationMeta('currentBudgetMonth');
+  @override
+  late final GeneratedColumn<String> currentBudgetMonth =
+      GeneratedColumn<String>(
+        'current_budget_month',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _isActiveMeta = const VerificationMeta(
     'isActive',
   );
@@ -89,6 +100,7 @@ class $FinancialProfilesTable extends FinancialProfiles
     id,
     name,
     currencyCode,
+    currentBudgetMonth,
     isActive,
     createdAt,
     updatedAt,
@@ -122,6 +134,15 @@ class $FinancialProfilesTable extends FinancialProfiles
         currencyCode.isAcceptableOrUnknown(
           data['currency_code']!,
           _currencyCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('current_budget_month')) {
+      context.handle(
+        _currentBudgetMonthMeta,
+        currentBudgetMonth.isAcceptableOrUnknown(
+          data['current_budget_month']!,
+          _currentBudgetMonthMeta,
         ),
       );
     }
@@ -168,6 +189,10 @@ class $FinancialProfilesTable extends FinancialProfiles
         DriftSqlType.string,
         data['${effectivePrefix}currency_code'],
       )!,
+      currentBudgetMonth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_budget_month'],
+      ),
       isActive: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_active'],
@@ -193,6 +218,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
   final int id;
   final String name;
   final String currencyCode;
+
+  /// v10: 'yyyy-MM' the user is budgeting in now, or null to follow dates.
+  /// See `core/utils/budget_month.dart`.
+  final String? currentBudgetMonth;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -200,6 +229,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     required this.id,
     required this.name,
     required this.currencyCode,
+    this.currentBudgetMonth,
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
@@ -210,6 +240,9 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     map['id'] = Variable<int>(id);
     map['name'] = Variable<String>(name);
     map['currency_code'] = Variable<String>(currencyCode);
+    if (!nullToAbsent || currentBudgetMonth != null) {
+      map['current_budget_month'] = Variable<String>(currentBudgetMonth);
+    }
     map['is_active'] = Variable<bool>(isActive);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -221,6 +254,9 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       id: Value(id),
       name: Value(name),
       currencyCode: Value(currencyCode),
+      currentBudgetMonth: currentBudgetMonth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentBudgetMonth),
       isActive: Value(isActive),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -236,6 +272,9 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       currencyCode: serializer.fromJson<String>(json['currencyCode']),
+      currentBudgetMonth: serializer.fromJson<String?>(
+        json['currentBudgetMonth'],
+      ),
       isActive: serializer.fromJson<bool>(json['isActive']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -248,6 +287,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
       'currencyCode': serializer.toJson<String>(currencyCode),
+      'currentBudgetMonth': serializer.toJson<String?>(currentBudgetMonth),
       'isActive': serializer.toJson<bool>(isActive),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -258,6 +298,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     int? id,
     String? name,
     String? currencyCode,
+    Value<String?> currentBudgetMonth = const Value.absent(),
     bool? isActive,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -265,6 +306,9 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     id: id ?? this.id,
     name: name ?? this.name,
     currencyCode: currencyCode ?? this.currencyCode,
+    currentBudgetMonth: currentBudgetMonth.present
+        ? currentBudgetMonth.value
+        : this.currentBudgetMonth,
     isActive: isActive ?? this.isActive,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -276,6 +320,9 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       currencyCode: data.currencyCode.present
           ? data.currencyCode.value
           : this.currencyCode,
+      currentBudgetMonth: data.currentBudgetMonth.present
+          ? data.currentBudgetMonth.value
+          : this.currentBudgetMonth,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -288,6 +335,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('currencyCode: $currencyCode, ')
+          ..write('currentBudgetMonth: $currentBudgetMonth, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
@@ -296,8 +344,15 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, currencyCode, isActive, createdAt, updatedAt);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    currencyCode,
+    currentBudgetMonth,
+    isActive,
+    createdAt,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -305,6 +360,7 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           other.id == this.id &&
           other.name == this.name &&
           other.currencyCode == this.currencyCode &&
+          other.currentBudgetMonth == this.currentBudgetMonth &&
           other.isActive == this.isActive &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
@@ -314,6 +370,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
   final Value<int> id;
   final Value<String> name;
   final Value<String> currencyCode;
+  final Value<String?> currentBudgetMonth;
   final Value<bool> isActive;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -321,6 +378,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.currencyCode = const Value.absent(),
+    this.currentBudgetMonth = const Value.absent(),
     this.isActive = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -329,6 +387,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
     this.id = const Value.absent(),
     required String name,
     this.currencyCode = const Value.absent(),
+    this.currentBudgetMonth = const Value.absent(),
     this.isActive = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -339,6 +398,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? currencyCode,
+    Expression<String>? currentBudgetMonth,
     Expression<bool>? isActive,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -347,6 +407,8 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (currencyCode != null) 'currency_code': currencyCode,
+      if (currentBudgetMonth != null)
+        'current_budget_month': currentBudgetMonth,
       if (isActive != null) 'is_active': isActive,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -357,6 +419,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Value<int>? id,
     Value<String>? name,
     Value<String>? currencyCode,
+    Value<String?>? currentBudgetMonth,
     Value<bool>? isActive,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -365,6 +428,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
       id: id ?? this.id,
       name: name ?? this.name,
       currencyCode: currencyCode ?? this.currencyCode,
+      currentBudgetMonth: currentBudgetMonth ?? this.currentBudgetMonth,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -382,6 +446,9 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
     }
     if (currencyCode.present) {
       map['currency_code'] = Variable<String>(currencyCode.value);
+    }
+    if (currentBudgetMonth.present) {
+      map['current_budget_month'] = Variable<String>(currentBudgetMonth.value);
     }
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
@@ -401,6 +468,7 @@ class FinancialProfilesCompanion extends UpdateCompanion<ProfileRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('currencyCode: $currencyCode, ')
+          ..write('currentBudgetMonth: $currentBudgetMonth, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
@@ -4056,6 +4124,17 @@ class $FinancialTransactionsTable extends FinancialTransactions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _budgetMonthMeta = const VerificationMeta(
+    'budgetMonth',
+  );
+  @override
+  late final GeneratedColumn<String> budgetMonth = GeneratedColumn<String>(
+    'budget_month',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _originalAmountMinorMeta =
       const VerificationMeta('originalAmountMinor');
   @override
@@ -4169,6 +4248,7 @@ class $FinancialTransactionsTable extends FinancialTransactions
     remarks,
     paidBy,
     forWhom,
+    budgetMonth,
     originalAmountMinor,
     originalCurrency,
     rateMicro,
@@ -4349,6 +4429,15 @@ class $FinancialTransactionsTable extends FinancialTransactions
         forWhom.isAcceptableOrUnknown(data['for_whom']!, _forWhomMeta),
       );
     }
+    if (data.containsKey('budget_month')) {
+      context.handle(
+        _budgetMonthMeta,
+        budgetMonth.isAcceptableOrUnknown(
+          data['budget_month']!,
+          _budgetMonthMeta,
+        ),
+      );
+    }
     if (data.containsKey('original_amount_minor')) {
       context.handle(
         _originalAmountMinorMeta,
@@ -4504,6 +4593,10 @@ class $FinancialTransactionsTable extends FinancialTransactions
         DriftSqlType.string,
         data['${effectivePrefix}for_whom'],
       ),
+      budgetMonth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}budget_month'],
+      ),
       originalAmountMinor: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}original_amount_minor'],
@@ -4578,6 +4671,10 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
   final String? paidBy;
   final String? forWhom;
 
+  /// v10: 'yyyy-MM' whose budget and reports an expense or income counts
+  /// in. Null = the month of [txnDate] (and always null for transfers).
+  final String? budgetMonth;
+
   /// v5 multi-currency. When a transaction was entered in a foreign
   /// currency, [amountMinor] is ALREADY the converted base-currency amount
   /// (so every balance/budget/report stays in base currency) and these three
@@ -4616,6 +4713,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     this.remarks,
     this.paidBy,
     this.forWhom,
+    this.budgetMonth,
     this.originalAmountMinor,
     this.originalCurrency,
     this.rateMicro,
@@ -4675,6 +4773,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     }
     if (!nullToAbsent || forWhom != null) {
       map['for_whom'] = Variable<String>(forWhom);
+    }
+    if (!nullToAbsent || budgetMonth != null) {
+      map['budget_month'] = Variable<String>(budgetMonth);
     }
     if (!nullToAbsent || originalAmountMinor != null) {
       map['original_amount_minor'] = Variable<int>(originalAmountMinor);
@@ -4745,6 +4846,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       forWhom: forWhom == null && nullToAbsent
           ? const Value.absent()
           : Value(forWhom),
+      budgetMonth: budgetMonth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(budgetMonth),
       originalAmountMinor: originalAmountMinor == null && nullToAbsent
           ? const Value.absent()
           : Value(originalAmountMinor),
@@ -4802,6 +4906,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       remarks: serializer.fromJson<String?>(json['remarks']),
       paidBy: serializer.fromJson<String?>(json['paidBy']),
       forWhom: serializer.fromJson<String?>(json['forWhom']),
+      budgetMonth: serializer.fromJson<String?>(json['budgetMonth']),
       originalAmountMinor: serializer.fromJson<int?>(
         json['originalAmountMinor'],
       ),
@@ -4842,6 +4947,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       'remarks': serializer.toJson<String?>(remarks),
       'paidBy': serializer.toJson<String?>(paidBy),
       'forWhom': serializer.toJson<String?>(forWhom),
+      'budgetMonth': serializer.toJson<String?>(budgetMonth),
       'originalAmountMinor': serializer.toJson<int?>(originalAmountMinor),
       'originalCurrency': serializer.toJson<String?>(originalCurrency),
       'rateMicro': serializer.toJson<int?>(rateMicro),
@@ -4874,6 +4980,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     Value<String?> remarks = const Value.absent(),
     Value<String?> paidBy = const Value.absent(),
     Value<String?> forWhom = const Value.absent(),
+    Value<String?> budgetMonth = const Value.absent(),
     Value<int?> originalAmountMinor = const Value.absent(),
     Value<String?> originalCurrency = const Value.absent(),
     Value<int?> rateMicro = const Value.absent(),
@@ -4913,6 +5020,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     remarks: remarks.present ? remarks.value : this.remarks,
     paidBy: paidBy.present ? paidBy.value : this.paidBy,
     forWhom: forWhom.present ? forWhom.value : this.forWhom,
+    budgetMonth: budgetMonth.present ? budgetMonth.value : this.budgetMonth,
     originalAmountMinor: originalAmountMinor.present
         ? originalAmountMinor.value
         : this.originalAmountMinor,
@@ -4972,6 +5080,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       remarks: data.remarks.present ? data.remarks.value : this.remarks,
       paidBy: data.paidBy.present ? data.paidBy.value : this.paidBy,
       forWhom: data.forWhom.present ? data.forWhom.value : this.forWhom,
+      budgetMonth: data.budgetMonth.present
+          ? data.budgetMonth.value
+          : this.budgetMonth,
       originalAmountMinor: data.originalAmountMinor.present
           ? data.originalAmountMinor.value
           : this.originalAmountMinor,
@@ -5012,6 +5123,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           ..write('remarks: $remarks, ')
           ..write('paidBy: $paidBy, ')
           ..write('forWhom: $forWhom, ')
+          ..write('budgetMonth: $budgetMonth, ')
           ..write('originalAmountMinor: $originalAmountMinor, ')
           ..write('originalCurrency: $originalCurrency, ')
           ..write('rateMicro: $rateMicro, ')
@@ -5046,6 +5158,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     remarks,
     paidBy,
     forWhom,
+    budgetMonth,
     originalAmountMinor,
     originalCurrency,
     rateMicro,
@@ -5079,6 +5192,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           other.remarks == this.remarks &&
           other.paidBy == this.paidBy &&
           other.forWhom == this.forWhom &&
+          other.budgetMonth == this.budgetMonth &&
           other.originalAmountMinor == this.originalAmountMinor &&
           other.originalCurrency == this.originalCurrency &&
           other.rateMicro == this.rateMicro &&
@@ -5110,6 +5224,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
   final Value<String?> remarks;
   final Value<String?> paidBy;
   final Value<String?> forWhom;
+  final Value<String?> budgetMonth;
   final Value<int?> originalAmountMinor;
   final Value<String?> originalCurrency;
   final Value<int?> rateMicro;
@@ -5139,6 +5254,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.remarks = const Value.absent(),
     this.paidBy = const Value.absent(),
     this.forWhom = const Value.absent(),
+    this.budgetMonth = const Value.absent(),
     this.originalAmountMinor = const Value.absent(),
     this.originalCurrency = const Value.absent(),
     this.rateMicro = const Value.absent(),
@@ -5169,6 +5285,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.remarks = const Value.absent(),
     this.paidBy = const Value.absent(),
     this.forWhom = const Value.absent(),
+    this.budgetMonth = const Value.absent(),
     this.originalAmountMinor = const Value.absent(),
     this.originalCurrency = const Value.absent(),
     this.rateMicro = const Value.absent(),
@@ -5206,6 +5323,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Expression<String>? remarks,
     Expression<String>? paidBy,
     Expression<String>? forWhom,
+    Expression<String>? budgetMonth,
     Expression<int>? originalAmountMinor,
     Expression<String>? originalCurrency,
     Expression<int>? rateMicro,
@@ -5241,6 +5359,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
       if (remarks != null) 'remarks': remarks,
       if (paidBy != null) 'paid_by': paidBy,
       if (forWhom != null) 'for_whom': forWhom,
+      if (budgetMonth != null) 'budget_month': budgetMonth,
       if (originalAmountMinor != null)
         'original_amount_minor': originalAmountMinor,
       if (originalCurrency != null) 'original_currency': originalCurrency,
@@ -5274,6 +5393,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Value<String?>? remarks,
     Value<String?>? paidBy,
     Value<String?>? forWhom,
+    Value<String?>? budgetMonth,
     Value<int?>? originalAmountMinor,
     Value<String?>? originalCurrency,
     Value<int?>? rateMicro,
@@ -5306,6 +5426,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
       remarks: remarks ?? this.remarks,
       paidBy: paidBy ?? this.paidBy,
       forWhom: forWhom ?? this.forWhom,
+      budgetMonth: budgetMonth ?? this.budgetMonth,
       originalAmountMinor: originalAmountMinor ?? this.originalAmountMinor,
       originalCurrency: originalCurrency ?? this.originalCurrency,
       rateMicro: rateMicro ?? this.rateMicro,
@@ -5390,6 +5511,9 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
     if (forWhom.present) {
       map['for_whom'] = Variable<String>(forWhom.value);
     }
+    if (budgetMonth.present) {
+      map['budget_month'] = Variable<String>(budgetMonth.value);
+    }
     if (originalAmountMinor.present) {
       map['original_amount_minor'] = Variable<int>(originalAmountMinor.value);
     }
@@ -5440,6 +5564,7 @@ class FinancialTransactionsCompanion extends UpdateCompanion<TransactionRow> {
           ..write('remarks: $remarks, ')
           ..write('paidBy: $paidBy, ')
           ..write('forWhom: $forWhom, ')
+          ..write('budgetMonth: $budgetMonth, ')
           ..write('originalAmountMinor: $originalAmountMinor, ')
           ..write('originalCurrency: $originalCurrency, ')
           ..write('rateMicro: $rateMicro, ')
@@ -18298,6 +18423,7 @@ typedef $$FinancialProfilesTableCreateCompanionBuilder =
       Value<int> id,
       required String name,
       Value<String> currencyCode,
+      Value<String?> currentBudgetMonth,
       Value<bool> isActive,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -18307,6 +18433,7 @@ typedef $$FinancialProfilesTableUpdateCompanionBuilder =
       Value<int> id,
       Value<String> name,
       Value<String> currencyCode,
+      Value<String?> currentBudgetMonth,
       Value<bool> isActive,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -18360,6 +18487,11 @@ class $$FinancialProfilesTableFilterComposer
 
   ColumnFilters<String> get currencyCode => $composableBuilder(
     column: $table.currencyCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currentBudgetMonth => $composableBuilder(
+    column: $table.currentBudgetMonth,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -18428,6 +18560,11 @@ class $$FinancialProfilesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get currentBudgetMonth => $composableBuilder(
+    column: $table.currentBudgetMonth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isActive => $composableBuilder(
     column: $table.isActive,
     builder: (column) => ColumnOrderings(column),
@@ -18461,6 +18598,11 @@ class $$FinancialProfilesTableAnnotationComposer
 
   GeneratedColumn<String> get currencyCode => $composableBuilder(
     column: $table.currencyCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currentBudgetMonth => $composableBuilder(
+    column: $table.currentBudgetMonth,
     builder: (column) => column,
   );
 
@@ -18535,6 +18677,7 @@ class $$FinancialProfilesTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> currencyCode = const Value.absent(),
+                Value<String?> currentBudgetMonth = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -18542,6 +18685,7 @@ class $$FinancialProfilesTableTableManager
                 id: id,
                 name: name,
                 currencyCode: currencyCode,
+                currentBudgetMonth: currentBudgetMonth,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -18551,6 +18695,7 @@ class $$FinancialProfilesTableTableManager
                 Value<int> id = const Value.absent(),
                 required String name,
                 Value<String> currencyCode = const Value.absent(),
+                Value<String?> currentBudgetMonth = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -18558,6 +18703,7 @@ class $$FinancialProfilesTableTableManager
                 id: id,
                 name: name,
                 currencyCode: currencyCode,
+                currentBudgetMonth: currentBudgetMonth,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -20540,6 +20686,7 @@ typedef $$FinancialTransactionsTableCreateCompanionBuilder =
       Value<String?> remarks,
       Value<String?> paidBy,
       Value<String?> forWhom,
+      Value<String?> budgetMonth,
       Value<int?> originalAmountMinor,
       Value<String?> originalCurrency,
       Value<int?> rateMicro,
@@ -20571,6 +20718,7 @@ typedef $$FinancialTransactionsTableUpdateCompanionBuilder =
       Value<String?> remarks,
       Value<String?> paidBy,
       Value<String?> forWhom,
+      Value<String?> budgetMonth,
       Value<int?> originalAmountMinor,
       Value<String?> originalCurrency,
       Value<int?> rateMicro,
@@ -20687,6 +20835,11 @@ class $$FinancialTransactionsTableFilterComposer
 
   ColumnFilters<String> get forWhom => $composableBuilder(
     column: $table.forWhom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get budgetMonth => $composableBuilder(
+    column: $table.budgetMonth,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -20840,6 +20993,11 @@ class $$FinancialTransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get budgetMonth => $composableBuilder(
+    column: $table.budgetMonth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get originalAmountMinor => $composableBuilder(
     column: $table.originalAmountMinor,
     builder: (column) => ColumnOrderings(column),
@@ -20972,6 +21130,11 @@ class $$FinancialTransactionsTableAnnotationComposer
   GeneratedColumn<String> get forWhom =>
       $composableBuilder(column: $table.forWhom, builder: (column) => column);
 
+  GeneratedColumn<String> get budgetMonth => $composableBuilder(
+    column: $table.budgetMonth,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get originalAmountMinor => $composableBuilder(
     column: $table.originalAmountMinor,
     builder: (column) => column,
@@ -21069,6 +21232,7 @@ class $$FinancialTransactionsTableTableManager
                 Value<String?> remarks = const Value.absent(),
                 Value<String?> paidBy = const Value.absent(),
                 Value<String?> forWhom = const Value.absent(),
+                Value<String?> budgetMonth = const Value.absent(),
                 Value<int?> originalAmountMinor = const Value.absent(),
                 Value<String?> originalCurrency = const Value.absent(),
                 Value<int?> rateMicro = const Value.absent(),
@@ -21098,6 +21262,7 @@ class $$FinancialTransactionsTableTableManager
                 remarks: remarks,
                 paidBy: paidBy,
                 forWhom: forWhom,
+                budgetMonth: budgetMonth,
                 originalAmountMinor: originalAmountMinor,
                 originalCurrency: originalCurrency,
                 rateMicro: rateMicro,
@@ -21129,6 +21294,7 @@ class $$FinancialTransactionsTableTableManager
                 Value<String?> remarks = const Value.absent(),
                 Value<String?> paidBy = const Value.absent(),
                 Value<String?> forWhom = const Value.absent(),
+                Value<String?> budgetMonth = const Value.absent(),
                 Value<int?> originalAmountMinor = const Value.absent(),
                 Value<String?> originalCurrency = const Value.absent(),
                 Value<int?> rateMicro = const Value.absent(),
@@ -21158,6 +21324,7 @@ class $$FinancialTransactionsTableTableManager
                 remarks: remarks,
                 paidBy: paidBy,
                 forWhom: forWhom,
+                budgetMonth: budgetMonth,
                 originalAmountMinor: originalAmountMinor,
                 originalCurrency: originalCurrency,
                 rateMicro: rateMicro,

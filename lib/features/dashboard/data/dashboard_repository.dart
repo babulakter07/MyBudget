@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/date_keys.dart';
 import '../domain/dashboard_calculations.dart';
 import '../domain/dashboard_models.dart';
@@ -17,23 +18,22 @@ class DashboardRepository {
   Stream<MonthOverview> watchMonthOverview(int profileId, int year, int month) {
     return _db
         .customSelect(
-          r'''
+          '''
 SELECT
   COALESCE((SELECT total_budget_minor FROM monthly_budgets
             WHERE profile_id = ?1 AND year = ?2 AND month = ?3), 0) AS budget,
   COALESCE((SELECT SUM(amount_minor) FROM financial_transactions
             WHERE profile_id = ?1 AND is_deleted = 0 AND type = 'expense'
-              AND txn_date >= ?4 AND txn_date <= ?5), 0) AS expense,
+              AND ${BudgetMonth.sql} = ?4), 0) AS expense,
   COALESCE((SELECT SUM(amount_minor) FROM financial_transactions
             WHERE profile_id = ?1 AND is_deleted = 0 AND type = 'income'
-              AND txn_date >= ?4 AND txn_date <= ?5), 0) AS income
+              AND ${BudgetMonth.sql} = ?4), 0) AS income
 ''',
           variables: [
             Variable<int>(profileId),
             Variable<int>(year),
             Variable<int>(month),
-            Variable<String>(monthStartKey(year, month)),
-            Variable<String>(monthEndKey(year, month)),
+            Variable<String>(monthKey(year, month)),
           ],
           readsFrom: {..._txnTables, _db.monthlyBudgets},
         )
@@ -90,13 +90,12 @@ SELECT $idCol AS gid, $nameCol AS gname, SUM(amount_minor) AS total,
        MAX(id) AS last_id
 FROM financial_transactions
 WHERE profile_id = ?1 AND is_deleted = 0 AND type = 'expense'
-  AND $idCol IS NOT NULL AND txn_date >= ?2 AND txn_date <= ?3
+  AND $idCol IS NOT NULL AND ${BudgetMonth.sql} = ?2
 GROUP BY $idCol
 ''',
           variables: [
             Variable<int>(profileId),
-            Variable<String>(monthStartKey(year, month)),
-            Variable<String>(monthEndKey(year, month)),
+            Variable<String>(monthKey(year, month)),
           ],
           readsFrom: _txnTables,
         )
@@ -160,17 +159,16 @@ GROUP BY $idCol
   ) {
     return _db
         .customSelect(
-          r'''
+          '''
 SELECT txn_date, SUM(amount_minor) AS total
 FROM financial_transactions
 WHERE profile_id = ?1 AND is_deleted = 0 AND type = 'expense'
-  AND txn_date >= ?2 AND txn_date <= ?3
+  AND ${BudgetMonth.sql} = ?2
 GROUP BY txn_date ORDER BY txn_date
 ''',
           variables: [
             Variable<int>(profileId),
-            Variable<String>(monthStartKey(year, month)),
-            Variable<String>(monthEndKey(year, month)),
+            Variable<String>(monthKey(year, month)),
           ],
           readsFrom: _txnTables,
         )
@@ -187,18 +185,18 @@ GROUP BY txn_date ORDER BY txn_date
   Stream<YearlyTotals> watchYearlyTotals(int profileId, int year) {
     return _db
         .customSelect(
-          r'''
-SELECT CAST(substr(txn_date, 6, 2) AS INTEGER) AS m, type,
+          '''
+SELECT CAST(substr(${BudgetMonth.sql}, 6, 2) AS INTEGER) AS m, type,
        SUM(amount_minor) AS total
 FROM financial_transactions
 WHERE profile_id = ?1 AND is_deleted = 0 AND type IN ('expense', 'income')
-  AND txn_date >= ?2 AND txn_date <= ?3
+  AND ${BudgetMonth.sql} BETWEEN ?2 AND ?3
 GROUP BY m, type
 ''',
           variables: [
             Variable<int>(profileId),
-            Variable<String>(monthStartKey(year, 1)),
-            Variable<String>(monthEndKey(year, 12)),
+            Variable<String>(monthKey(year, 1)),
+            Variable<String>(monthKey(year, 12)),
           ],
           readsFrom: _txnTables,
         )

@@ -64,6 +64,7 @@ class MonthBudget {
     required this.hasBudget,
     required this.summary,
     required this.categories,
+    this.previousHasBudget = false,
   });
 
   final int year;
@@ -71,6 +72,9 @@ class MonthBudget {
 
   /// false when no monthly budget row exists (new months start empty).
   final bool hasBudget;
+
+  /// true when the month before has a budget that can be copied.
+  final bool previousHasBudget;
   final BudgetSummary summary;
   final List<CategoryBudgetSummary> categories;
 

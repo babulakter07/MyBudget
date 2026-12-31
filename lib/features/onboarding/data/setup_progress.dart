@@ -1,7 +1,10 @@
 import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/budget_month.dart';
+
 import '../../../shared/providers/core_providers.dart';
+import '../../profiles/data/profile_providers.dart';
 
 /// Which first-run steps the active profile has completed.
 class SetupProgress {
@@ -35,7 +38,10 @@ final setupProgressProvider = StreamProvider<SetupProgress?>((ref) {
   final profileId = ref.watch(activeProfileIdProvider);
   if (profileId == null) return Stream.value(null);
   final db = ref.watch(appDatabaseProvider);
-  final now = DateTime.now();
+  final now = BudgetMonth.currentFor(
+    DateTime.now(),
+    ref.watch(currentBudgetMonthSettingProvider),
+  );
   return db
       .customSelect(
         'SELECT '

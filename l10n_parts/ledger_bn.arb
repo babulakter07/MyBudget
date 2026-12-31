@@ -27,5 +27,11 @@
   "ledgerNoExpenses": "এই মাসে কোনো খরচ নেই।",
   "ledgerPreviousYear": "আগের বছর",
   "ledgerNextYear": "পরের বছর",
-  "ledgerSelect": "নির্বাচন"
+  "ledgerSelect": "নির্বাচন",
+  "ledgerShowTable": "টেবিল আকারে দেখুন",
+  "ledgerShowList": "তালিকা আকারে দেখুন",
+  "ledgerMoneyIn": "জমা",
+  "ledgerMoneyOut": "খরচ",
+  "ledgerLeft": "বাকি",
+  "ledgerSearchTotalsNote": "জমা ও খরচে শুধু অনুসন্ধানের সাথে মেলা এন্ট্রিগুলো ধরা হয়েছে।"
 }

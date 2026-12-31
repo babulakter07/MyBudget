@@ -41,5 +41,16 @@
   "budgetsCarryOverUnspent": "অব্যয়িত টাকা পরের মাসে নিন",
   "budgetsNoCategoriesLeft": "বরাদ্দ দেওয়ার মতো কোনো সক্রিয় ক্যাটাগরি বাকি নেই।",
   "budgetsCategory": "ক্যাটাগরি",
-  "budgetsAllocation": "বরাদ্দ"
+  "budgetsAllocation": "বরাদ্দ",
+  "budgetsCopyLastMonth": "আগের মাস কপি করুন",
+  "budgetsCarryOverNote": "আগের মাস থেকে আসা টাকা মাসিক মোট বাজেট বাড়ায় না।",
+  "budgetsMonthField": "বাজেট মাস",
+  "budgetsTargetMonth": "যে বাজেটে যাবে: {month}",
+  "budgetsTargetNoBudget": "এই মাসের বাজেট এখনও ঠিক করা হয়নি। খরচটি তবুও সংরক্ষণ হবে।",
+  "budgetsTargetCategories": "ক্যাটাগরি বরাদ্দ: {names}",
+  "budgetsNewEntriesHere": "আজকের তারিখের এন্ট্রি এই বাজেটে যাবে।",
+  "budgetsUseForNewEntries": "নতুন এন্ট্রিতে ব্যবহার করুন",
+  "budgetsCurrentMonthTitle": "চলতি বাজেট মাস",
+  "budgetsCurrentMonthHelp": "নতুন এন্ট্রির ডিফল্ট বাজেট মাস। পরের মাসের বেতন আগে পেলে পরের মাস বেছে নিন: তখন এই মাসের তারিখের এন্ট্রি সেখানে যাবে।",
+  "budgetsCurrentMonthAutomatic": "স্বয়ংক্রিয় (তারিখের মাস)"
 }

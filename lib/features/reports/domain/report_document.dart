@@ -163,7 +163,7 @@ class ReportDocumentBuilder {
           ],
         ),
         ReportSection(
-          title: 'Account movements',
+          title: 'Account movements (by transaction date)',
           headers: const [
             'Account',
             'Opening',

@@ -62,6 +62,44 @@ void main() {
     await _teardown(tester, db);
   });
 
+  testWidgets('daily expense reminder: switch it on and pick a time', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(800, 2400);
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase.memory();
+    final gateway = FakeNotificationGateway();
+    await _pump(tester, db, prefs, gateway);
+
+    // Off at first, with the time locked.
+    ListTile timeTile() => tester.widget<ListTile>(
+      find.widgetWithText(ListTile, 'Daily reminder time'),
+    );
+    expect(timeTile().enabled, isFalse);
+    expect(find.text('9:00 PM'), findsOneWidget);
+
+    await tester.tap(find.text('Daily expense reminder'));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+    expect(gateway.permissionRequests, 1);
+    expect(NotificationSettings.load(prefs).dailyExpenseEnabled, isTrue);
+    expect(timeTile().enabled, isTrue);
+
+    await tester.tap(find.text('Daily reminder time'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(NotificationSettings.load(prefs).dailyExpenseMinutes, 21 * 60);
+    expect(tester.takeException(), isNull);
+
+    await _teardown(tester, db);
+  });
+
   testWidgets('denied permission keeps toggle off and explains', (
     tester,
   ) async {

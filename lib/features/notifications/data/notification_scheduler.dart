@@ -268,6 +268,9 @@ class NotificationScheduler {
     await _prefs.remove(trackedIdsKey);
 
     final settings = NotificationSettings.load(_prefs);
+    if (settings.dailyExpenseEnabled) {
+      await _scheduleDailyExpense(settings.dailyExpenseMinutes);
+    }
     final pid = profileId ?? _activeProfileId();
     if (!settings.remindersEnabled || pid == null) return;
 
@@ -297,8 +300,24 @@ class NotificationScheduler {
     }
     await NotificationSettings.saveCatchUpDone(_prefs, shownNow);
     await _prefs.setStringList(trackedIdsKey, [
+      if (settings.dailyExpenseEnabled) '$dailyExpenseNotificationId',
       for (final n in plan)
         if (!n.catchUp) n.id.toString(),
     ]);
+  }
+
+  Future<void> _scheduleDailyExpense(int minutes) async {
+    final l10n = _l10n();
+    await _gateway.schedule(
+      id: dailyExpenseNotificationId,
+      when: nextDailyTime(_clock(), minutes),
+      title: l10n.notificationsDailyExpenseTitle,
+      body: l10n.notificationsDailyExpenseBody,
+      kind: NotificationKind.dailyExpense,
+      repeatDaily: true,
+      payload: addExpensePayload,
+    );
+    // Tracked at once: the reminders part may be off and return early.
+    await _prefs.setStringList(trackedIdsKey, ['$dailyExpenseNotificationId']);
   }
 }

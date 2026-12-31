@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/utils/budget_month.dart';
 import '../../../core/utils/currency.dart';
 import '../../../core/utils/date_keys.dart';
 import '../../../core/utils/money.dart';
@@ -15,6 +16,7 @@ import '../../../shared/providers/core_providers.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachments_section.dart';
 import '../../attachments/providers/attachment_providers.dart';
+import '../../budgets/presentation/budget_month_widgets.dart';
 import '../../currency/domain/exchange_rate.dart';
 import '../../currency/providers/currency_providers.dart';
 import '../../profiles/data/profile_providers.dart';
@@ -53,6 +55,9 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   int? _subId;
   int? _itemId;
   late DateTime _date;
+
+  /// Budget month picked by hand; null = the default for the date.
+  String? _chosenBudgetMonth;
   String _idempotencyKey = _newIdempotencyKey();
   bool _saving = false;
 
@@ -67,6 +72,24 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   final PendingAttachments _pending = PendingAttachments();
 
   bool get _editing => widget.existing != null;
+
+  /// The budget month that will be saved. An edit keeps the stored one until
+  /// the date changes; then one that matched the old date follows the new one.
+  String get _budgetMonth {
+    final chosen = _chosenBudgetMonth;
+    if (chosen != null) return chosen;
+    final e = widget.existing;
+    if (e == null) {
+      return BudgetMonth.resolve(
+        _date,
+        ref.read(currentBudgetMonthSettingProvider),
+      );
+    }
+    final oldOwn = e.date.substring(0, 7);
+    return dateKey(_date) == e.date || e.budgetMonthKey != oldOwn
+        ? e.budgetMonthKey
+        : BudgetMonth.of(_date);
+  }
 
   @override
   void initState() {
@@ -158,6 +181,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     });
     final repo = ref.read(transactionRepositoryProvider);
     final date = dateKey(_date);
+    final budgetMonth = _budgetMonth;
     try {
       final e = widget.existing;
       int? newId;
@@ -175,6 +199,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               originalCurrency: fxCode,
               rateMicro: fxRate,
               date: date,
+              budgetMonth: budgetMonth,
               title: _title.text,
               remarks: _remarks.text,
               idempotencyKey: _idempotencyKey,
@@ -189,6 +214,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               originalCurrency: fxCode,
               rateMicro: fxRate,
               date: date,
+              budgetMonth: budgetMonth,
               remarks: _remarks.text,
               idempotencyKey: _idempotencyKey,
             )).id;
@@ -218,6 +244,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               originalCurrency: fxCode,
               rateMicro: fxRate,
               date: date,
+              budgetMonth: budgetMonth,
               title: _title.text,
               remarks: _remarks.text,
             );
@@ -232,6 +259,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               originalCurrency: fxCode,
               rateMicro: fxRate,
               date: date,
+              budgetMonth: budgetMonth,
               title: _title.text,
               remarks: _remarks.text,
             );
@@ -276,6 +304,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         _fxCode = null;
         _fxRate = null;
         _date = DateTime.now();
+        _chosenBudgetMonth = null;
         _tagIds = <int>{};
         _gen++;
       });
@@ -375,6 +404,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       if (title != null) _title.text = title;
       if (source != null) _source.text = source;
       _date = DateTime.now();
+      _chosenBudgetMonth = null;
       _idempotencyKey = _newIdempotencyKey();
       _gen++;
     });
@@ -455,6 +485,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(currentBudgetMonthSettingProvider);
     final accountsAsync = ref.watch(txnActiveAccountsProvider);
     final catsAsync = ref.watch(txnActiveCategoriesProvider);
     if (accountsAsync.isLoading || catsAsync.isLoading) {
@@ -587,6 +618,16 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               child: Text(dateKey(_date)),
             ),
           ),
+          if (_type != TransactionType.transfer) ...[
+            const SizedBox(height: 12),
+            BudgetMonthField(
+              date: _date,
+              value: _budgetMonth,
+              isExpense: _type == TransactionType.expense,
+              categoryIds: {?_categoryId},
+              onChanged: (v) => setState(() => _chosenBudgetMonth = v),
+            ),
+          ],
           if (_type != TransactionType.income) ...[
             const SizedBox(height: 12),
             TextFormField(

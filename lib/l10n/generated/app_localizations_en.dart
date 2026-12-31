@@ -83,7 +83,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appShellAbout => 'About';
 
   @override
-  String get appShellAboutContact => 'Contact';
+  String get appShellAboutContact => 'Feedback and support';
 
   @override
   String appShellAboutCopied(String label) {
@@ -91,27 +91,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appShellAboutCurrentWork => 'Current work';
-
-  @override
   String get appShellAboutEmail => 'Email';
 
   @override
-  String get appShellAboutJob => 'Software Engineer - Jan 2024 to present';
+  String get appShellAboutFeedback =>
+      'Are you facing a problem, or do you have an idea to improve the app? Please feel free to email me. Your feedback is always welcome.';
 
   @override
-  String get appShellAboutPortfolio => 'Portfolio';
-
-  @override
-  String get appShellAboutRole =>
-      'Software Engineer | Full Stack .NET Developer';
+  String get appShellAboutRole => 'Software Engineer';
 
   @override
   String get appShellAboutTagline =>
       'Offline-first personal and family budget manager. Your data stays on your device.';
 
   @override
-  String get appShellAboutTapToCopy => 'Tap a contact to copy it';
+  String get appShellAboutTapToCopy => 'Tap the email address to copy it';
+
+  @override
+  String appShellAboutVersion(String version, int build) {
+    return 'Version $version (build $build)';
+  }
 
   @override
   String get appShellAccounts => 'Accounts';
@@ -604,6 +603,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get budgetsCarryOverNote =>
+      'Carried-over money does not increase your monthly total.';
+
+  @override
   String get budgetsCarryOverUnspent => 'Carry over unspent';
 
   @override
@@ -611,6 +614,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetsCategoryAllocations => 'Category allocations';
+
+  @override
+  String get budgetsCopyLastMonth => 'Copy last month';
+
+  @override
+  String get budgetsCurrentMonthAutomatic => 'Automatic (month of the date)';
+
+  @override
+  String get budgetsCurrentMonthHelp =>
+      'The default Budget month for new entries. Choose next month when its salary arrives early: entries dated this month then go there.';
+
+  @override
+  String get budgetsCurrentMonthTitle => 'Current budget month';
 
   @override
   String get budgetsEditAllocation => 'Edit allocation';
@@ -643,6 +659,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetsMonthFebruary => 'February';
 
   @override
+  String get budgetsMonthField => 'Budget month';
+
+  @override
   String get budgetsMonthJanuary => 'January';
 
   @override
@@ -673,6 +692,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetsMonthlyBudget => 'Monthly budget';
+
+  @override
+  String get budgetsNewEntriesHere => 'Entries dated today go to this budget.';
 
   @override
   String get budgetsNextMonth => 'Next month';
@@ -729,7 +751,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String budgetsTargetCategories(String names) {
+    return 'Category limit: $names';
+  }
+
+  @override
+  String budgetsTargetMonth(String month) {
+    return 'Counts in: $month budget';
+  }
+
+  @override
+  String get budgetsTargetNoBudget =>
+      'No budget set for this month yet. The expense is still saved.';
+
+  @override
   String get budgetsTotalBudget => 'Total budget';
+
+  @override
+  String get budgetsUseForNewEntries => 'Use for new entries';
 
   @override
   String categoriesActivateMessage(String name) {
@@ -2797,6 +2836,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ledgerColTransferOut => 'Transfer Out';
 
   @override
+  String get ledgerLeft => 'Left';
+
+  @override
+  String get ledgerMoneyIn => 'Money in';
+
+  @override
+  String get ledgerMoneyOut => 'Money out';
+
+  @override
   String ledgerMonthlyBudget(String amount) {
     return 'Monthly budget: $amount';
   }
@@ -2836,7 +2884,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ledgerSearchHint => 'Search title, remarks, category, item';
 
   @override
+  String get ledgerSearchTotalsNote =>
+      'Money in and out include only the entries that match your search.';
+
+  @override
   String get ledgerSelect => 'Select';
+
+  @override
+  String get ledgerShowList => 'List view';
+
+  @override
+  String get ledgerShowTable => 'Table view';
 
   @override
   String get ledgerTotal => 'Total';
@@ -3245,6 +3303,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsCollectTitle => 'Money to collect';
+
+  @override
+  String get notificationsDailyExpense => 'Daily expense reminder';
+
+  @override
+  String get notificationsDailyExpenseBody =>
+      'Please add your costs for today. Tap to add them now.';
+
+  @override
+  String get notificationsDailyExpenseSubtitle =>
+      'Remind me every day to add my expenses';
+
+  @override
+  String get notificationsDailyExpenseTime => 'Daily reminder time';
+
+  @override
+  String get notificationsDailyExpenseTitle => 'Add today\'s expenses';
 
   @override
   String notificationsDaysAfter(int days) {
@@ -3775,6 +3850,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsAccountMovements => 'Account movements';
 
   @override
+  String get reportsAccountMovementsByDate =>
+      'Account movements follow transaction dates, so they can differ from the budget month totals above.';
+
+  @override
   String get reportsAmount => 'Amount';
 
   @override
@@ -3785,6 +3864,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsCategory => 'Category';
+
+  @override
+  String get reportsCategoryBudgets => 'Category budgets';
 
   @override
   String get reportsCategoryComparison => 'Category comparison';
@@ -3819,7 +3901,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get reportsExportMenu => 'Export or print';
+
+  @override
   String get reportsExportPdf => 'Export PDF';
+
+  @override
+  String get reportsFilterAll => 'All';
 
   @override
   String get reportsHighestMonth => 'Highest month';
@@ -3835,6 +3923,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsItems => 'Items';
+
+  @override
+  String get reportsLimit => 'Limit';
 
   @override
   String get reportsLowestMonth => 'Lowest month';
@@ -3931,6 +4022,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsNext => 'Next';
 
   @override
+  String get reportsNoBudgetOption => 'no budget';
+
+  @override
+  String get reportsNoCategoryBudgets => 'No category limits for this budget.';
+
+  @override
   String get reportsNoData => 'No data';
 
   @override
@@ -3958,6 +4055,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsOverBudget => 'Over budget';
 
   @override
+  String get reportsPeriodCustom => 'Custom';
+
+  @override
+  String get reportsPeriodLast3Months => 'Last 3 months';
+
+  @override
+  String get reportsPeriodLastMonth => 'Last month';
+
+  @override
+  String get reportsPeriodThisMonth => 'This month';
+
+  @override
+  String get reportsPeriodThisYear => 'This year';
+
+  @override
   String get reportsPrevious => 'Previous';
 
   @override
@@ -3972,16 +4084,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsRemaining => 'Remaining';
 
   @override
+  String get reportsSectionLedgers => 'Ledgers';
+
+  @override
+  String get reportsSectionReports => 'Reports';
+
+  @override
+  String get reportsSelectBudget => 'Budget';
+
+  @override
   String get reportsSelectDayHelp => 'Select any day in the month';
 
   @override
+  String get reportsSelectProfile => 'Select a profile to see its reports.';
+
+  @override
   String get reportsSelectYear => 'Select year';
+
+  @override
+  String get reportsSpent => 'Spent';
+
+  @override
+  String reportsSpentOfLimit(String spent, String limit) {
+    return '$spent of $limit';
+  }
 
   @override
   String get reportsSubCategories => 'Sub-categories';
 
   @override
   String get reportsSubCategory => 'Sub-category';
+
+  @override
+  String get reportsTapMonthHint => 'Tap a month to open its full report.';
 
   @override
   String get reportsTotal => 'Total';

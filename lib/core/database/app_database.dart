@@ -49,7 +49,7 @@ class AppDatabase extends _$AppDatabase {
   /// In-memory database for tests.
   AppDatabase.memory() : super(NativeDatabase.memory());
 
-  static const int currentSchemaVersion = 8;
+  static const int currentSchemaVersion = 10;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -147,6 +147,21 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(dpsAccounts);
         await m.createTable(dpsPayments);
         await _createV8Indexes();
+      }
+      // v9 was an unreleased test build (a month start day, since dropped).
+      // Its unused column may remain in such a database.
+      if (from < 10) {
+        await m.addColumn(
+          financialProfiles,
+          financialProfiles.currentBudgetMonth,
+        );
+        // Databases from before v2 got the column with the new table above.
+        if (from >= 2) {
+          await m.addColumn(
+            financialTransactions,
+            financialTransactions.budgetMonth,
+          );
+        }
       }
     },
     beforeOpen: (details) async {

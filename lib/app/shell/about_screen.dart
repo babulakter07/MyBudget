@@ -4,14 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/l10n.dart';
 import '../app_constants.dart';
 
-/// About the app and its developer: name, profession, current work, contact.
+/// About the app and its developer: name, profession and an email address
+/// for feedback.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  static const _portfolio = 'https://babulakter07.github.io/portfolio/';
-  static const _github = 'https://github.com/babulakter07';
-  static const _linkedin = 'https://www.linkedin.com/in/rjbabul/';
-  static const _email = 'babul.170126@s.pust.ac.bd';
+  static const _email = 'babul.pust@gmail.com';
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +40,15 @@ class AboutScreen extends StatelessWidget {
                         Text(
                           AppConstants.appName,
                           style: theme.textTheme.titleLarge?.copyWith(
+                            color: scheme.onPrimaryContainer,
+                          ),
+                        ),
+                        Text(
+                          l10n.appShellAboutVersion(
+                            AppConstants.version,
+                            AppConstants.buildNumber,
+                          ),
+                          style: theme.textTheme.bodySmall?.copyWith(
                             color: scheme.onPrimaryContainer,
                           ),
                         ),
@@ -88,30 +95,13 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          _SectionTitle(l10n.appShellAboutCurrentWork, theme),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.business_outlined),
-            title: const Text('TechnoNext Software Ltd'),
-            subtitle: Text(l10n.appShellAboutJob),
-          ),
-          const SizedBox(height: 8),
           _SectionTitle(l10n.appShellAboutContact, theme),
+          Text(l10n.appShellAboutFeedback),
+          const SizedBox(height: 8),
           _CopyTile(
             icon: Icons.email_outlined,
             label: l10n.appShellAboutEmail,
             value: _email,
-          ),
-          _CopyTile(
-            icon: Icons.language,
-            label: l10n.appShellAboutPortfolio,
-            value: _portfolio,
-          ),
-          const _CopyTile(icon: Icons.code, label: 'GitHub', value: _github),
-          const _CopyTile(
-            icon: Icons.work_outline,
-            label: 'LinkedIn',
-            value: _linkedin,
           ),
           const SizedBox(height: 8),
           Center(

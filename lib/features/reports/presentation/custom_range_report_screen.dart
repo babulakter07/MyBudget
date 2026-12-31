@@ -1,13 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../core/utils/date_keys.dart';
+import '../../../core/widgets/report_ui.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/report_document.dart';
 import '../domain/report_models.dart';
 import '../providers/report_providers.dart';
+import 'period_presets.dart';
 import 'report_widgets.dart';
 
 /// Route: /reports/range
@@ -31,9 +32,9 @@ class _CustomRangeReportScreenState
   @override
   void initState() {
     super.initState();
-    final now = DateTime.now();
-    _from = widget.from ?? monthStartKey(now.year, now.month);
-    _to = widget.to ?? dateKey(now);
+    final month = periodRange(PeriodPreset.thisMonth, DateTime.now());
+    _from = widget.from ?? month.$1;
+    _to = widget.to ?? month.$2;
   }
 
   Future<void> _pick() async {
@@ -72,13 +73,16 @@ class _CustomRangeReportScreenState
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(8),
-            child: Center(
-              child: OutlinedButton.icon(
-                onPressed: _pick,
-                icon: const Icon(Icons.date_range),
-                label: Text(context.l10n.reportsRangeFromTo(_from, _to)),
-              ),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: PeriodChips(
+              from: _from,
+              to: _to,
+              today: DateTime.now(),
+              onSelected: (from, to) => setState(() {
+                _from = from;
+                _to = to;
+              }),
+              onCustom: _pick,
             ),
           ),
           Expanded(
@@ -111,43 +115,61 @@ class _RangeBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: [
-        SummaryGrid(
-          cards: [
-            SummaryCard(
-              label: l.reportsIncome,
-              value: m(r.incomeMinor),
-              color: AppColors.income,
-            ),
-            SummaryCard(
-              label: l.reportsExpense,
-              value: m(r.expenseMinor),
-              color: AppColors.expense,
-            ),
-            SummaryCard(label: l.reportsNet, value: m(r.netMinor)),
-          ],
-        ),
-        SectionTitle(l.reportsCategoryWiseExpense),
-        if (r.categories.isEmpty)
-          Text(l.reportsNoExpensesRange)
-        else
-          CategoryPie(categories: r.categories, currencyCode: r.currencyCode),
-        SectionTitle(l.reportsDailyExpenditure),
-        DailyBarChart(daily: r.daily),
-        SectionTitle(l.reportsItems),
-        SimpleTable(
-          headers: [l.reportsItem, l.reportsAmount],
-          rows: [
-            for (final i in r.items)
-              [
-                '${i.name}\n${i.categoryName} / ${i.subCategoryName}',
-                m(i.amountMinor),
-              ],
-          ],
-        ),
-        SectionTitle(l.reportsTransactions),
-        TransactionLines(
-          transactions: r.transactions,
+        ReportSummary(
           currencyCode: r.currencyCode,
+          incomeMinor: r.incomeMinor,
+          expenseMinor: r.expenseMinor,
+          netMinor: r.netMinor,
+          showBudget: false,
+        ),
+        SectionCard(
+          id: 'range-categories',
+          title: l.reportsCategoryWiseExpense,
+          icon: Icons.donut_large,
+          initiallyExpanded: true,
+          children: [
+            if (r.categories.isEmpty)
+              Text(l.reportsNoExpensesRange)
+            else
+              CategoryPie(
+                categories: r.categories,
+                currencyCode: r.currencyCode,
+              ),
+          ],
+        ),
+        SectionCard(
+          id: 'range-transactions',
+          title: l.reportsTransactions,
+          icon: Icons.receipt_long_outlined,
+          children: [
+            TransactionLines(
+              transactions: r.transactions,
+              currencyCode: r.currencyCode,
+            ),
+          ],
+        ),
+        SectionCard(
+          id: 'range-daily',
+          title: l.reportsDailyExpenditure,
+          icon: Icons.bar_chart,
+          children: [DailyBarChart(daily: r.daily)],
+        ),
+        SectionCard(
+          id: 'range-items',
+          title: l.reportsItems,
+          icon: Icons.list_alt,
+          children: [
+            SimpleTable(
+              headers: [l.reportsItem, l.reportsAmount],
+              rows: [
+                for (final i in r.items)
+                  [
+                    '${i.name}\n${i.categoryName} / ${i.subCategoryName}',
+                    m(i.amountMinor),
+                  ],
+              ],
+            ),
+          ],
         ),
       ],
     );
