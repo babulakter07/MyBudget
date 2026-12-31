@@ -9,6 +9,7 @@ import 'database_tables.dart';
 import 'database_tables_v6.dart';
 import 'database_tables_v7.dart';
 import 'database_tables_v8.dart';
+import 'database_tables_v11.dart';
 
 part 'app_database.g.dart';
 
@@ -41,6 +42,9 @@ part 'app_database.g.dart';
     FixedDepositTerms,
     DpsAccounts,
     DpsPayments,
+    FlowPurposes,
+    FlowTrackers,
+    FlowEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -49,7 +53,7 @@ class AppDatabase extends _$AppDatabase {
   /// In-memory database for tests.
   AppDatabase.memory() : super(NativeDatabase.memory());
 
-  static const int currentSchemaVersion = 10;
+  static const int currentSchemaVersion = 11;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -65,6 +69,7 @@ class AppDatabase extends _$AppDatabase {
       await _createV6Indexes();
       await _createV7Indexes();
       await _createV8Indexes();
+      await _createV11Indexes();
     },
     onUpgrade: (m, from, to) async {
       // Stepwise migrations. Never rewrite earlier steps.
@@ -163,6 +168,12 @@ class AppDatabase extends _$AppDatabase {
           );
         }
       }
+      if (from < 11) {
+        await m.createTable(flowPurposes);
+        await m.createTable(flowTrackers);
+        await m.createTable(flowEntries);
+        await _createV11Indexes();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -229,6 +240,16 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_card_payments_bill ON credit_card_payments (profile_id, bill_id)',
+    );
+  }
+
+  /// v11 indexes (salary tracker).
+  Future<void> _createV11Indexes() async {
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS uq_flow_purpose_name ON flow_purposes (profile_id, name COLLATE NOCASE)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_flow_entries_tracker ON flow_entries (profile_id, tracker_id)',
     );
   }
 

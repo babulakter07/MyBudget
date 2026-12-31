@@ -8,7 +8,7 @@ import 'backup_paths.dart';
 import 'backup_schema.dart';
 
 /// Highest database schema version this build can restore.
-const int maxSupportedSchemaVersion = 10;
+const int maxSupportedSchemaVersion = 11;
 
 /// Pure validation of a backup file (no database access). Mirrors every
 /// constraint the database enforces so a bad file is rejected *before* any
@@ -941,6 +941,65 @@ class BackupValidator {
       final account = dpsById[e.key];
       if (account != null && e.value > (account['tenure_months'] as int)) {
         err('dps_accounts id ${e.key}: more installments paid than its term.');
+      }
+    }
+
+    seen = {};
+    for (final r in rows['flow_purposes']!) {
+      profileRef('flow_purposes', r);
+      final n = r['name'] as String;
+      if (n.isEmpty || n.length > 40) {
+        err('flow_purposes id ${r['id']}: name must be 1-40 characters.');
+      }
+      unique(
+        'flow_purposes',
+        seen,
+        '${r['profile_id']}|${_nocase(n)}',
+        r['id']!,
+      );
+    }
+
+    seen = {};
+    for (final r in rows['flow_trackers']!) {
+      profileRef('flow_trackers', r);
+      final income = ref(
+        'flow_trackers',
+        r,
+        'income_transaction_id',
+        'financial_transactions',
+      );
+      if (income != null && income['type'] != 'income') {
+        err('flow_trackers id ${r['id']}: only an income can be tracked.');
+      }
+      unique(
+        'flow_trackers',
+        seen,
+        '${r['profile_id']}|${r['income_transaction_id']}',
+        r['id']!,
+      );
+    }
+
+    for (final r in rows['flow_entries']!) {
+      profileRef('flow_entries', r);
+      ref('flow_entries', r, 'tracker_id', 'flow_trackers');
+      ref('flow_entries', r, 'purpose_id', 'flow_purposes');
+      final linked = ref(
+        'flow_entries',
+        r,
+        'transaction_id',
+        'financial_transactions',
+      );
+      final label = 'flow_entries id ${r['id']}';
+      final amount = r['amount_minor'] as int?;
+      final date = r['entry_date'] as String?;
+      if (r['transaction_id'] == null) {
+        if (amount == null || amount <= 0 || date == null || !dateRe(date)) {
+          err('$label: a set-aside entry needs an amount and a date.');
+        }
+      } else if (amount != null || date != null) {
+        err('$label: a linked entry cannot carry its own amount or date.');
+      } else if (linked != null && linked['type'] == 'income') {
+        err('$label: an entry cannot link to an income.');
       }
     }
 

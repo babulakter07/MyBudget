@@ -13,8 +13,11 @@ const String backupFormatName = 'mybudget-backup';
 /// 5 = adds schema v7 (`fixed_deposits`, `fixed_deposit_terms`; older files
 /// restore with empty tables);
 /// 6 = adds schema v8 (`dps_accounts`, `dps_payments`; older files restore
-/// with empty tables).
-const int backupFormatVersion = 8;
+/// with empty tables);
+/// 7, 8 = budget month columns;
+/// 9 = adds schema v11 (`flow_purposes`, `flow_trackers`, `flow_entries`;
+/// older files restore with empty tables).
+const int backupFormatVersion = 9;
 
 /// Origin of a backup file. Encoded in the file name prefix.
 enum BackupKind {

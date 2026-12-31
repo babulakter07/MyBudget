@@ -29,6 +29,9 @@ import '../../features/goals/presentation/goal_list_screen.dart';
 import '../../features/import/presentation/csv_import_screen.dart';
 import '../../features/dps/presentation/dps_detail_screen.dart';
 import '../../features/dps/presentation/dps_list_screen.dart';
+import '../../features/tracker/presentation/purpose_list_screen.dart';
+import '../../features/tracker/presentation/tracker_detail_screen.dart';
+import '../../features/tracker/presentation/tracker_list_screen.dart';
 import '../../features/fixed_deposits/presentation/fd_detail_screen.dart';
 import '../../features/fixed_deposits/presentation/fd_list_screen.dart';
 import '../../features/loans/presentation/loan_detail_screen.dart';
@@ -174,6 +177,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: ':id',
             builder: (_, state) => LoanDetailScreen(
               loanId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/tracker',
+        builder: (_, _) => const TrackerListScreen(),
+        routes: [
+          GoRoute(
+            path: 'purposes',
+            builder: (_, _) => const PurposeListScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => TrackerDetailScreen(
+              trackerId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
             ),
           ),
         ],

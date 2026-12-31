@@ -4657,6 +4657,144 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get trackerAdd => 'একটি আয় ট্র্যাক করুন';
+
+  @override
+  String get trackerAddEntry => 'এন্ট্রি যোগ করুন';
+
+  @override
+  String get trackerAmount => 'পরিমাণ';
+
+  @override
+  String get trackerByPurpose => 'উদ্দেশ্য অনুযায়ী';
+
+  @override
+  String get trackerCategory => 'ক্যাটাগরি';
+
+  @override
+  String get trackerChooseAll => 'সবগুলো ঘর পূরণ করুন।';
+
+  @override
+  String get trackerChooseIncome => 'একটি আয় বেছে নিন';
+
+  @override
+  String get trackerCommonBudget => 'বাজেট';
+
+  @override
+  String get trackerCommonMother => 'মা';
+
+  @override
+  String get trackerCommonRent => 'ভাড়া';
+
+  @override
+  String get trackerCommonWife => 'স্ত্রী';
+
+  @override
+  String get trackerDate => 'তারিখ';
+
+  @override
+  String get trackerEditEntry => 'এন্ট্রি সম্পাদনা';
+
+  @override
+  String get trackerEmpty =>
+      'এখনও কিছু ট্র্যাক করা হয়নি। বেতন আয় হিসেবে যোগ করুন, তারপর \"একটি আয় ট্র্যাক করুন\" চাপুন।';
+
+  @override
+  String get trackerEntries => 'কোথায় গেল';
+
+  @override
+  String get trackerFromAccount => 'যে অ্যাকাউন্ট থেকে';
+
+  @override
+  String get trackerHidden => 'লুকানো';
+
+  @override
+  String get trackerHide => 'লুকান';
+
+  @override
+  String get trackerIncome => 'আয়';
+
+  @override
+  String get trackerInvalidAmount => 'সঠিক পরিমাণ লিখুন।';
+
+  @override
+  String get trackerMoved => 'অ্যাকাউন্টে সরানো';
+
+  @override
+  String get trackerNewPurpose => 'নতুন উদ্দেশ্য';
+
+  @override
+  String get trackerNoEntries =>
+      'এখনও কোনো এন্ট্রি নেই। \"এন্ট্রি যোগ করুন\" চাপুন।';
+
+  @override
+  String get trackerNoIncome =>
+      'ট্র্যাক করার মতো কোনো আয় নেই। আগে \"যোগ\" ট্যাবে আয় যোগ করুন।';
+
+  @override
+  String get trackerNoPurposes =>
+      'মা, স্ত্রী, ভাড়া বা বাজেটের মতো উদ্দেশ্য যোগ করুন।';
+
+  @override
+  String get trackerNotFound => 'এই ট্র্যাকারটি পাওয়া যায়নি।';
+
+  @override
+  String get trackerNote => 'নোট';
+
+  @override
+  String get trackerPurpose => 'উদ্দেশ্য';
+
+  @override
+  String get trackerPurposes => 'উদ্দেশ্যসমূহ';
+
+  @override
+  String get trackerReceived => 'প্রাপ্ত';
+
+  @override
+  String get trackerRemaining => 'বাকি';
+
+  @override
+  String get trackerRemoveLinked =>
+      'এর সাথে যুক্ত খরচ বা ট্রান্সফারও মুছে যাবে, ফলে ব্যালেন্স ও বাজেট আগের অবস্থায় ফিরবে।';
+
+  @override
+  String get trackerRemoveSetAside => 'এই এন্ট্রিটি সরাবেন?';
+
+  @override
+  String get trackerRemoveTitle => 'এন্ট্রি সরান';
+
+  @override
+  String get trackerRenamePurpose => 'উদ্দেশ্যের নাম বদলান';
+
+  @override
+  String get trackerSetAside => 'আলাদা রাখা';
+
+  @override
+  String get trackerSetAsideSwitch => 'শুধু আলাদা করে রাখা (খরচ নয়)';
+
+  @override
+  String get trackerShow => 'দেখান';
+
+  @override
+  String get trackerSpent => 'খরচ';
+
+  @override
+  String get trackerStop => 'ট্র্যাকিং বন্ধ করুন';
+
+  @override
+  String get trackerStopMessage =>
+      'আয় ও খরচগুলো থেকে যাবে। শুধু এই তালিকাটি লুকানো হবে।';
+
+  @override
+  String get trackerTitle => 'বেতন ট্র্যাকার';
+
+  @override
+  String get trackerToAccount => 'যে অ্যাকাউন্টে';
+
+  @override
+  String get trackerUsed => 'খরচ হয়েছে';
+
+  @override
   String get transactionsAccount => 'হিসাব';
 
   @override

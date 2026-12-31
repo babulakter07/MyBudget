@@ -50,7 +50,7 @@ const _bill =
 
 void main() {
   test('schema version is 10', () {
-    expect(AppDatabase.currentSchemaVersion, 10);
+    expect(AppDatabase.currentSchemaVersion, 11);
   });
 
   test('v5 -> v6 creates loan and credit card tables, keeps data', () async {

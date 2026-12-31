@@ -278,6 +278,24 @@ const manualTopics = <ManualTopic>[
     ],
   ),
   ManualTopic(
+    id: 'tracker',
+    title: 'Salary tracker',
+    icon: Icons.route_outlined,
+    summary: 'Follow one income, such as your salary: who or what it went to, when, and how much is left.',
+    steps: [
+      'Add your salary as income on the Add tab.',
+      'More > Salary tracker > Track an income, then pick the salary.',
+      'Tap Add entry and choose a purpose such as Mother, Wife, Rent or Budget. Use + to create your own.',
+      'For spending, pick the account and category, or choose Moved to account for a transfer. The app saves a normal expense or transfer, so balances and budgets update.',
+      'A set aside purpose only marks money as kept for something. It changes no account or budget.',
+      'The screen shows received, used and remaining, totals by purpose, and what was left after each entry.',
+    ],
+    tips: [
+      'Do not add the same spending again on the Add tab, or it is counted twice.',
+      'Removing a spending entry also deletes its expense or transfer.',
+    ],
+  ),
+  ManualTopic(
     id: 'loans',
     title: 'Loan tracking',
     icon: Icons.account_balance_outlined,

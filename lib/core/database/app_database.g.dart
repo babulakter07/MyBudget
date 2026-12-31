@@ -18340,6 +18340,1408 @@ class DpsPaymentsCompanion extends UpdateCompanion<DpsPaymentRow> {
   }
 }
 
+class $FlowPurposesTable extends FlowPurposes
+    with TableInfo<$FlowPurposesTable, FlowPurposeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FlowPurposesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isSetAsideMeta = const VerificationMeta(
+    'isSetAside',
+  );
+  @override
+  late final GeneratedColumn<bool> isSetAside = GeneratedColumn<bool>(
+    'is_set_aside',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_set_aside" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    name,
+    isSetAside,
+    isActive,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'flow_purposes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FlowPurposeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('is_set_aside')) {
+      context.handle(
+        _isSetAsideMeta,
+        isSetAside.isAcceptableOrUnknown(
+          data['is_set_aside']!,
+          _isSetAsideMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+  ];
+  @override
+  FlowPurposeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FlowPurposeRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      isSetAside: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_set_aside'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FlowPurposesTable createAlias(String alias) {
+    return $FlowPurposesTable(attachedDatabase, alias);
+  }
+}
+
+class FlowPurposeRow extends DataClass implements Insertable<FlowPurposeRow> {
+  final int id;
+  final int profileId;
+  final String name;
+
+  /// True: only marks money as set aside. False: money that is spent or moved.
+  final bool isSetAside;
+  final bool isActive;
+  final DateTime createdAt;
+  const FlowPurposeRow({
+    required this.id,
+    required this.profileId,
+    required this.name,
+    required this.isSetAside,
+    required this.isActive,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['name'] = Variable<String>(name);
+    map['is_set_aside'] = Variable<bool>(isSetAside);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FlowPurposesCompanion toCompanion(bool nullToAbsent) {
+    return FlowPurposesCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      name: Value(name),
+      isSetAside: Value(isSetAside),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory FlowPurposeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FlowPurposeRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      name: serializer.fromJson<String>(json['name']),
+      isSetAside: serializer.fromJson<bool>(json['isSetAside']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'name': serializer.toJson<String>(name),
+      'isSetAside': serializer.toJson<bool>(isSetAside),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  FlowPurposeRow copyWith({
+    int? id,
+    int? profileId,
+    String? name,
+    bool? isSetAside,
+    bool? isActive,
+    DateTime? createdAt,
+  }) => FlowPurposeRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    name: name ?? this.name,
+    isSetAside: isSetAside ?? this.isSetAside,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  FlowPurposeRow copyWithCompanion(FlowPurposesCompanion data) {
+    return FlowPurposeRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      name: data.name.present ? data.name.value : this.name,
+      isSetAside: data.isSetAside.present
+          ? data.isSetAside.value
+          : this.isSetAside,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowPurposeRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isSetAside: $isSetAside, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, profileId, name, isSetAside, isActive, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FlowPurposeRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.name == this.name &&
+          other.isSetAside == this.isSetAside &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class FlowPurposesCompanion extends UpdateCompanion<FlowPurposeRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<String> name;
+  final Value<bool> isSetAside;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  const FlowPurposesCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.isSetAside = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  FlowPurposesCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required String name,
+    this.isSetAside = const Value.absent(),
+    this.isActive = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<FlowPurposeRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<String>? name,
+    Expression<bool>? isSetAside,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (name != null) 'name': name,
+      if (isSetAside != null) 'is_set_aside': isSetAside,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  FlowPurposesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<String>? name,
+    Value<bool>? isSetAside,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+  }) {
+    return FlowPurposesCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      name: name ?? this.name,
+      isSetAside: isSetAside ?? this.isSetAside,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (isSetAside.present) {
+      map['is_set_aside'] = Variable<bool>(isSetAside.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowPurposesCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isSetAside: $isSetAside, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FlowTrackersTable extends FlowTrackers
+    with TableInfo<$FlowTrackersTable, FlowTrackerRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FlowTrackersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _incomeTransactionIdMeta =
+      const VerificationMeta('incomeTransactionId');
+  @override
+  late final GeneratedColumn<int> incomeTransactionId = GeneratedColumn<int>(
+    'income_transaction_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    incomeTransactionId,
+    isActive,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'flow_trackers';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FlowTrackerRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('income_transaction_id')) {
+      context.handle(
+        _incomeTransactionIdMeta,
+        incomeTransactionId.isAcceptableOrUnknown(
+          data['income_transaction_id']!,
+          _incomeTransactionIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_incomeTransactionIdMeta);
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+    {profileId, incomeTransactionId},
+  ];
+  @override
+  FlowTrackerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FlowTrackerRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      incomeTransactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}income_transaction_id'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FlowTrackersTable createAlias(String alias) {
+    return $FlowTrackersTable(attachedDatabase, alias);
+  }
+}
+
+class FlowTrackerRow extends DataClass implements Insertable<FlowTrackerRow> {
+  final int id;
+  final int profileId;
+  final int incomeTransactionId;
+
+  /// False once the user stops tracking it (the lines are kept).
+  final bool isActive;
+  final DateTime createdAt;
+  const FlowTrackerRow({
+    required this.id,
+    required this.profileId,
+    required this.incomeTransactionId,
+    required this.isActive,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['income_transaction_id'] = Variable<int>(incomeTransactionId);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FlowTrackersCompanion toCompanion(bool nullToAbsent) {
+    return FlowTrackersCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      incomeTransactionId: Value(incomeTransactionId),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory FlowTrackerRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FlowTrackerRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      incomeTransactionId: serializer.fromJson<int>(
+        json['incomeTransactionId'],
+      ),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'incomeTransactionId': serializer.toJson<int>(incomeTransactionId),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  FlowTrackerRow copyWith({
+    int? id,
+    int? profileId,
+    int? incomeTransactionId,
+    bool? isActive,
+    DateTime? createdAt,
+  }) => FlowTrackerRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    incomeTransactionId: incomeTransactionId ?? this.incomeTransactionId,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  FlowTrackerRow copyWithCompanion(FlowTrackersCompanion data) {
+    return FlowTrackerRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      incomeTransactionId: data.incomeTransactionId.present
+          ? data.incomeTransactionId.value
+          : this.incomeTransactionId,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowTrackerRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('incomeTransactionId: $incomeTransactionId, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, profileId, incomeTransactionId, isActive, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FlowTrackerRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.incomeTransactionId == this.incomeTransactionId &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class FlowTrackersCompanion extends UpdateCompanion<FlowTrackerRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<int> incomeTransactionId;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  const FlowTrackersCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.incomeTransactionId = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  FlowTrackersCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required int incomeTransactionId,
+    this.isActive = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       incomeTransactionId = Value(incomeTransactionId),
+       createdAt = Value(createdAt);
+  static Insertable<FlowTrackerRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<int>? incomeTransactionId,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (incomeTransactionId != null)
+        'income_transaction_id': incomeTransactionId,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  FlowTrackersCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<int>? incomeTransactionId,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+  }) {
+    return FlowTrackersCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      incomeTransactionId: incomeTransactionId ?? this.incomeTransactionId,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (incomeTransactionId.present) {
+      map['income_transaction_id'] = Variable<int>(incomeTransactionId.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowTrackersCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('incomeTransactionId: $incomeTransactionId, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FlowEntriesTable extends FlowEntries
+    with TableInfo<$FlowEntriesTable, FlowEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FlowEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _trackerIdMeta = const VerificationMeta(
+    'trackerId',
+  );
+  @override
+  late final GeneratedColumn<int> trackerId = GeneratedColumn<int>(
+    'tracker_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purposeIdMeta = const VerificationMeta(
+    'purposeId',
+  );
+  @override
+  late final GeneratedColumn<int> purposeId = GeneratedColumn<int>(
+    'purpose_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta(
+    'transactionId',
+  );
+  @override
+  late final GeneratedColumn<int> transactionId = GeneratedColumn<int>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _entryDateMeta = const VerificationMeta(
+    'entryDate',
+  );
+  @override
+  late final GeneratedColumn<String> entryDate = GeneratedColumn<String>(
+    'entry_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    trackerId,
+    purposeId,
+    transactionId,
+    amountMinor,
+    entryDate,
+    note,
+    isDeleted,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'flow_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FlowEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('tracker_id')) {
+      context.handle(
+        _trackerIdMeta,
+        trackerId.isAcceptableOrUnknown(data['tracker_id']!, _trackerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trackerIdMeta);
+    }
+    if (data.containsKey('purpose_id')) {
+      context.handle(
+        _purposeIdMeta,
+        purposeId.isAcceptableOrUnknown(data['purpose_id']!, _purposeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_purposeIdMeta);
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(
+          data['transaction_id']!,
+          _transactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('entry_date')) {
+      context.handle(
+        _entryDateMeta,
+        entryDate.isAcceptableOrUnknown(data['entry_date']!, _entryDateMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+  ];
+  @override
+  FlowEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FlowEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      trackerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tracker_id'],
+      )!,
+      purposeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}purpose_id'],
+      )!,
+      transactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}transaction_id'],
+      ),
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      ),
+      entryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_date'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FlowEntriesTable createAlias(String alias) {
+    return $FlowEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class FlowEntryRow extends DataClass implements Insertable<FlowEntryRow> {
+  final int id;
+  final int profileId;
+  final int trackerId;
+  final int purposeId;
+
+  /// The real expense or transfer; null for a set-aside line.
+  final int? transactionId;
+
+  /// Set-aside lines only.
+  final int? amountMinor;
+  final String? entryDate;
+  final String? note;
+  final bool isDeleted;
+  final DateTime createdAt;
+  const FlowEntryRow({
+    required this.id,
+    required this.profileId,
+    required this.trackerId,
+    required this.purposeId,
+    this.transactionId,
+    this.amountMinor,
+    this.entryDate,
+    this.note,
+    required this.isDeleted,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['tracker_id'] = Variable<int>(trackerId);
+    map['purpose_id'] = Variable<int>(purposeId);
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<int>(transactionId);
+    }
+    if (!nullToAbsent || amountMinor != null) {
+      map['amount_minor'] = Variable<int>(amountMinor);
+    }
+    if (!nullToAbsent || entryDate != null) {
+      map['entry_date'] = Variable<String>(entryDate);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FlowEntriesCompanion toCompanion(bool nullToAbsent) {
+    return FlowEntriesCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      trackerId: Value(trackerId),
+      purposeId: Value(purposeId),
+      transactionId: transactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionId),
+      amountMinor: amountMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amountMinor),
+      entryDate: entryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(entryDate),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      isDeleted: Value(isDeleted),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory FlowEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FlowEntryRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      trackerId: serializer.fromJson<int>(json['trackerId']),
+      purposeId: serializer.fromJson<int>(json['purposeId']),
+      transactionId: serializer.fromJson<int?>(json['transactionId']),
+      amountMinor: serializer.fromJson<int?>(json['amountMinor']),
+      entryDate: serializer.fromJson<String?>(json['entryDate']),
+      note: serializer.fromJson<String?>(json['note']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'trackerId': serializer.toJson<int>(trackerId),
+      'purposeId': serializer.toJson<int>(purposeId),
+      'transactionId': serializer.toJson<int?>(transactionId),
+      'amountMinor': serializer.toJson<int?>(amountMinor),
+      'entryDate': serializer.toJson<String?>(entryDate),
+      'note': serializer.toJson<String?>(note),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  FlowEntryRow copyWith({
+    int? id,
+    int? profileId,
+    int? trackerId,
+    int? purposeId,
+    Value<int?> transactionId = const Value.absent(),
+    Value<int?> amountMinor = const Value.absent(),
+    Value<String?> entryDate = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    bool? isDeleted,
+    DateTime? createdAt,
+  }) => FlowEntryRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    trackerId: trackerId ?? this.trackerId,
+    purposeId: purposeId ?? this.purposeId,
+    transactionId: transactionId.present
+        ? transactionId.value
+        : this.transactionId,
+    amountMinor: amountMinor.present ? amountMinor.value : this.amountMinor,
+    entryDate: entryDate.present ? entryDate.value : this.entryDate,
+    note: note.present ? note.value : this.note,
+    isDeleted: isDeleted ?? this.isDeleted,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  FlowEntryRow copyWithCompanion(FlowEntriesCompanion data) {
+    return FlowEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      trackerId: data.trackerId.present ? data.trackerId.value : this.trackerId,
+      purposeId: data.purposeId.present ? data.purposeId.value : this.purposeId,
+      transactionId: data.transactionId.present
+          ? data.transactionId.value
+          : this.transactionId,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      entryDate: data.entryDate.present ? data.entryDate.value : this.entryDate,
+      note: data.note.present ? data.note.value : this.note,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowEntryRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('trackerId: $trackerId, ')
+          ..write('purposeId: $purposeId, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    trackerId,
+    purposeId,
+    transactionId,
+    amountMinor,
+    entryDate,
+    note,
+    isDeleted,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FlowEntryRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.trackerId == this.trackerId &&
+          other.purposeId == this.purposeId &&
+          other.transactionId == this.transactionId &&
+          other.amountMinor == this.amountMinor &&
+          other.entryDate == this.entryDate &&
+          other.note == this.note &&
+          other.isDeleted == this.isDeleted &&
+          other.createdAt == this.createdAt);
+}
+
+class FlowEntriesCompanion extends UpdateCompanion<FlowEntryRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<int> trackerId;
+  final Value<int> purposeId;
+  final Value<int?> transactionId;
+  final Value<int?> amountMinor;
+  final Value<String?> entryDate;
+  final Value<String?> note;
+  final Value<bool> isDeleted;
+  final Value<DateTime> createdAt;
+  const FlowEntriesCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.trackerId = const Value.absent(),
+    this.purposeId = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  FlowEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required int trackerId,
+    required int purposeId,
+    this.transactionId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       trackerId = Value(trackerId),
+       purposeId = Value(purposeId),
+       createdAt = Value(createdAt);
+  static Insertable<FlowEntryRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<int>? trackerId,
+    Expression<int>? purposeId,
+    Expression<int>? transactionId,
+    Expression<int>? amountMinor,
+    Expression<String>? entryDate,
+    Expression<String>? note,
+    Expression<bool>? isDeleted,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (trackerId != null) 'tracker_id': trackerId,
+      if (purposeId != null) 'purpose_id': purposeId,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (entryDate != null) 'entry_date': entryDate,
+      if (note != null) 'note': note,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  FlowEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<int>? trackerId,
+    Value<int>? purposeId,
+    Value<int?>? transactionId,
+    Value<int?>? amountMinor,
+    Value<String?>? entryDate,
+    Value<String?>? note,
+    Value<bool>? isDeleted,
+    Value<DateTime>? createdAt,
+  }) {
+    return FlowEntriesCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      trackerId: trackerId ?? this.trackerId,
+      purposeId: purposeId ?? this.purposeId,
+      transactionId: transactionId ?? this.transactionId,
+      amountMinor: amountMinor ?? this.amountMinor,
+      entryDate: entryDate ?? this.entryDate,
+      note: note ?? this.note,
+      isDeleted: isDeleted ?? this.isDeleted,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (trackerId.present) {
+      map['tracker_id'] = Variable<int>(trackerId.value);
+    }
+    if (purposeId.present) {
+      map['purpose_id'] = Variable<int>(purposeId.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<int>(transactionId.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (entryDate.present) {
+      map['entry_date'] = Variable<String>(entryDate.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlowEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('trackerId: $trackerId, ')
+          ..write('purposeId: $purposeId, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -18383,6 +19785,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $FixedDepositTermsTable(this);
   late final $DpsAccountsTable dpsAccounts = $DpsAccountsTable(this);
   late final $DpsPaymentsTable dpsPayments = $DpsPaymentsTable(this);
+  late final $FlowPurposesTable flowPurposes = $FlowPurposesTable(this);
+  late final $FlowTrackersTable flowTrackers = $FlowTrackersTable(this);
+  late final $FlowEntriesTable flowEntries = $FlowEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -18415,6 +19820,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     fixedDepositTerms,
     dpsAccounts,
     dpsPayments,
+    flowPurposes,
+    flowTrackers,
+    flowEntries,
   ];
 }
 
@@ -27513,6 +28921,737 @@ typedef $$DpsPaymentsTableProcessedTableManager =
       DpsPaymentRow,
       PrefetchHooks Function()
     >;
+typedef $$FlowPurposesTableCreateCompanionBuilder =
+    FlowPurposesCompanion Function({
+      Value<int> id,
+      required int profileId,
+      required String name,
+      Value<bool> isSetAside,
+      Value<bool> isActive,
+      required DateTime createdAt,
+    });
+typedef $$FlowPurposesTableUpdateCompanionBuilder =
+    FlowPurposesCompanion Function({
+      Value<int> id,
+      Value<int> profileId,
+      Value<String> name,
+      Value<bool> isSetAside,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+    });
+
+class $$FlowPurposesTableFilterComposer
+    extends Composer<_$AppDatabase, $FlowPurposesTable> {
+  $$FlowPurposesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSetAside => $composableBuilder(
+    column: $table.isSetAside,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FlowPurposesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FlowPurposesTable> {
+  $$FlowPurposesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isSetAside => $composableBuilder(
+    column: $table.isSetAside,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FlowPurposesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FlowPurposesTable> {
+  $$FlowPurposesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSetAside => $composableBuilder(
+    column: $table.isSetAside,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$FlowPurposesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FlowPurposesTable,
+          FlowPurposeRow,
+          $$FlowPurposesTableFilterComposer,
+          $$FlowPurposesTableOrderingComposer,
+          $$FlowPurposesTableAnnotationComposer,
+          $$FlowPurposesTableCreateCompanionBuilder,
+          $$FlowPurposesTableUpdateCompanionBuilder,
+          (
+            FlowPurposeRow,
+            BaseReferences<_$AppDatabase, $FlowPurposesTable, FlowPurposeRow>,
+          ),
+          FlowPurposeRow,
+          PrefetchHooks Function()
+        > {
+  $$FlowPurposesTableTableManager(_$AppDatabase db, $FlowPurposesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FlowPurposesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FlowPurposesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FlowPurposesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<bool> isSetAside = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => FlowPurposesCompanion(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isSetAside: isSetAside,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required String name,
+                Value<bool> isSetAside = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                required DateTime createdAt,
+              }) => FlowPurposesCompanion.insert(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isSetAside: isSetAside,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FlowPurposesTable, FlowPurposeRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FlowPurposesTable,
+                    FlowPurposeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FlowPurposesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FlowPurposesTable,
+      FlowPurposeRow,
+      $$FlowPurposesTableFilterComposer,
+      $$FlowPurposesTableOrderingComposer,
+      $$FlowPurposesTableAnnotationComposer,
+      $$FlowPurposesTableCreateCompanionBuilder,
+      $$FlowPurposesTableUpdateCompanionBuilder,
+      (
+        FlowPurposeRow,
+        BaseReferences<_$AppDatabase, $FlowPurposesTable, FlowPurposeRow>,
+      ),
+      FlowPurposeRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FlowTrackersTableCreateCompanionBuilder =
+    FlowTrackersCompanion Function({
+      Value<int> id,
+      required int profileId,
+      required int incomeTransactionId,
+      Value<bool> isActive,
+      required DateTime createdAt,
+    });
+typedef $$FlowTrackersTableUpdateCompanionBuilder =
+    FlowTrackersCompanion Function({
+      Value<int> id,
+      Value<int> profileId,
+      Value<int> incomeTransactionId,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+    });
+
+class $$FlowTrackersTableFilterComposer
+    extends Composer<_$AppDatabase, $FlowTrackersTable> {
+  $$FlowTrackersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get incomeTransactionId => $composableBuilder(
+    column: $table.incomeTransactionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FlowTrackersTableOrderingComposer
+    extends Composer<_$AppDatabase, $FlowTrackersTable> {
+  $$FlowTrackersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get incomeTransactionId => $composableBuilder(
+    column: $table.incomeTransactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FlowTrackersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FlowTrackersTable> {
+  $$FlowTrackersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<int> get incomeTransactionId => $composableBuilder(
+    column: $table.incomeTransactionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$FlowTrackersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FlowTrackersTable,
+          FlowTrackerRow,
+          $$FlowTrackersTableFilterComposer,
+          $$FlowTrackersTableOrderingComposer,
+          $$FlowTrackersTableAnnotationComposer,
+          $$FlowTrackersTableCreateCompanionBuilder,
+          $$FlowTrackersTableUpdateCompanionBuilder,
+          (
+            FlowTrackerRow,
+            BaseReferences<_$AppDatabase, $FlowTrackersTable, FlowTrackerRow>,
+          ),
+          FlowTrackerRow,
+          PrefetchHooks Function()
+        > {
+  $$FlowTrackersTableTableManager(_$AppDatabase db, $FlowTrackersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FlowTrackersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FlowTrackersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FlowTrackersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<int> incomeTransactionId = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => FlowTrackersCompanion(
+                id: id,
+                profileId: profileId,
+                incomeTransactionId: incomeTransactionId,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required int incomeTransactionId,
+                Value<bool> isActive = const Value.absent(),
+                required DateTime createdAt,
+              }) => FlowTrackersCompanion.insert(
+                id: id,
+                profileId: profileId,
+                incomeTransactionId: incomeTransactionId,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FlowTrackersTable, FlowTrackerRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FlowTrackersTable,
+                    FlowTrackerRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FlowTrackersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FlowTrackersTable,
+      FlowTrackerRow,
+      $$FlowTrackersTableFilterComposer,
+      $$FlowTrackersTableOrderingComposer,
+      $$FlowTrackersTableAnnotationComposer,
+      $$FlowTrackersTableCreateCompanionBuilder,
+      $$FlowTrackersTableUpdateCompanionBuilder,
+      (
+        FlowTrackerRow,
+        BaseReferences<_$AppDatabase, $FlowTrackersTable, FlowTrackerRow>,
+      ),
+      FlowTrackerRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FlowEntriesTableCreateCompanionBuilder =
+    FlowEntriesCompanion Function({
+      Value<int> id,
+      required int profileId,
+      required int trackerId,
+      required int purposeId,
+      Value<int?> transactionId,
+      Value<int?> amountMinor,
+      Value<String?> entryDate,
+      Value<String?> note,
+      Value<bool> isDeleted,
+      required DateTime createdAt,
+    });
+typedef $$FlowEntriesTableUpdateCompanionBuilder =
+    FlowEntriesCompanion Function({
+      Value<int> id,
+      Value<int> profileId,
+      Value<int> trackerId,
+      Value<int> purposeId,
+      Value<int?> transactionId,
+      Value<int?> amountMinor,
+      Value<String?> entryDate,
+      Value<String?> note,
+      Value<bool> isDeleted,
+      Value<DateTime> createdAt,
+    });
+
+class $$FlowEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $FlowEntriesTable> {
+  $$FlowEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get trackerId => $composableBuilder(
+    column: $table.trackerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get purposeId => $composableBuilder(
+    column: $table.purposeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FlowEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FlowEntriesTable> {
+  $$FlowEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get trackerId => $composableBuilder(
+    column: $table.trackerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get purposeId => $composableBuilder(
+    column: $table.purposeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FlowEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FlowEntriesTable> {
+  $$FlowEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<int> get trackerId =>
+      $composableBuilder(column: $table.trackerId, builder: (column) => column);
+
+  GeneratedColumn<int> get purposeId =>
+      $composableBuilder(column: $table.purposeId, builder: (column) => column);
+
+  GeneratedColumn<int> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entryDate =>
+      $composableBuilder(column: $table.entryDate, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$FlowEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FlowEntriesTable,
+          FlowEntryRow,
+          $$FlowEntriesTableFilterComposer,
+          $$FlowEntriesTableOrderingComposer,
+          $$FlowEntriesTableAnnotationComposer,
+          $$FlowEntriesTableCreateCompanionBuilder,
+          $$FlowEntriesTableUpdateCompanionBuilder,
+          (
+            FlowEntryRow,
+            BaseReferences<_$AppDatabase, $FlowEntriesTable, FlowEntryRow>,
+          ),
+          FlowEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$FlowEntriesTableTableManager(_$AppDatabase db, $FlowEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FlowEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FlowEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FlowEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<int> trackerId = const Value.absent(),
+                Value<int> purposeId = const Value.absent(),
+                Value<int?> transactionId = const Value.absent(),
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> entryDate = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => FlowEntriesCompanion(
+                id: id,
+                profileId: profileId,
+                trackerId: trackerId,
+                purposeId: purposeId,
+                transactionId: transactionId,
+                amountMinor: amountMinor,
+                entryDate: entryDate,
+                note: note,
+                isDeleted: isDeleted,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required int trackerId,
+                required int purposeId,
+                Value<int?> transactionId = const Value.absent(),
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> entryDate = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required DateTime createdAt,
+              }) => FlowEntriesCompanion.insert(
+                id: id,
+                profileId: profileId,
+                trackerId: trackerId,
+                purposeId: purposeId,
+                transactionId: transactionId,
+                amountMinor: amountMinor,
+                entryDate: entryDate,
+                note: note,
+                isDeleted: isDeleted,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FlowEntriesTable, FlowEntryRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FlowEntriesTable,
+                    FlowEntryRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FlowEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FlowEntriesTable,
+      FlowEntryRow,
+      $$FlowEntriesTableFilterComposer,
+      $$FlowEntriesTableOrderingComposer,
+      $$FlowEntriesTableAnnotationComposer,
+      $$FlowEntriesTableCreateCompanionBuilder,
+      $$FlowEntriesTableUpdateCompanionBuilder,
+      (
+        FlowEntryRow,
+        BaseReferences<_$AppDatabase, $FlowEntriesTable, FlowEntryRow>,
+      ),
+      FlowEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -27573,4 +29712,10 @@ class $AppDatabaseManager {
       $$DpsAccountsTableTableManager(_db, _db.dpsAccounts);
   $$DpsPaymentsTableTableManager get dpsPayments =>
       $$DpsPaymentsTableTableManager(_db, _db.dpsPayments);
+  $$FlowPurposesTableTableManager get flowPurposes =>
+      $$FlowPurposesTableTableManager(_db, _db.flowPurposes);
+  $$FlowTrackersTableTableManager get flowTrackers =>
+      $$FlowTrackersTableTableManager(_db, _db.flowTrackers);
+  $$FlowEntriesTableTableManager get flowEntries =>
+      $$FlowEntriesTableTableManager(_db, _db.flowEntries);
 }

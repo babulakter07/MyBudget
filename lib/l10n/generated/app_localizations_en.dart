@@ -4640,6 +4640,143 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get trackerAdd => 'Track an income';
+
+  @override
+  String get trackerAddEntry => 'Add entry';
+
+  @override
+  String get trackerAmount => 'Amount';
+
+  @override
+  String get trackerByPurpose => 'By purpose';
+
+  @override
+  String get trackerCategory => 'Category';
+
+  @override
+  String get trackerChooseAll => 'Fill in every field.';
+
+  @override
+  String get trackerChooseIncome => 'Choose an income';
+
+  @override
+  String get trackerCommonBudget => 'Budget';
+
+  @override
+  String get trackerCommonMother => 'Mother';
+
+  @override
+  String get trackerCommonRent => 'Rent';
+
+  @override
+  String get trackerCommonWife => 'Wife';
+
+  @override
+  String get trackerDate => 'Date';
+
+  @override
+  String get trackerEditEntry => 'Edit entry';
+
+  @override
+  String get trackerEmpty =>
+      'Nothing tracked yet. Add your salary as income, then tap Track an income.';
+
+  @override
+  String get trackerEntries => 'Where it went';
+
+  @override
+  String get trackerFromAccount => 'From account';
+
+  @override
+  String get trackerHidden => 'Hidden';
+
+  @override
+  String get trackerHide => 'Hide';
+
+  @override
+  String get trackerIncome => 'Income';
+
+  @override
+  String get trackerInvalidAmount => 'Enter a valid amount.';
+
+  @override
+  String get trackerMoved => 'Moved to account';
+
+  @override
+  String get trackerNewPurpose => 'New purpose';
+
+  @override
+  String get trackerNoEntries => 'No entries yet. Tap Add entry.';
+
+  @override
+  String get trackerNoIncome =>
+      'No income to track. Add it first on the Add tab.';
+
+  @override
+  String get trackerNoPurposes =>
+      'Add purposes such as Mother, Wife, Rent or Budget.';
+
+  @override
+  String get trackerNotFound => 'This tracker was not found.';
+
+  @override
+  String get trackerNote => 'Note';
+
+  @override
+  String get trackerPurpose => 'Purpose';
+
+  @override
+  String get trackerPurposes => 'Purposes';
+
+  @override
+  String get trackerReceived => 'Received';
+
+  @override
+  String get trackerRemaining => 'Remaining';
+
+  @override
+  String get trackerRemoveLinked =>
+      'This also deletes the expense or transfer behind it, so your balance and budget change back.';
+
+  @override
+  String get trackerRemoveSetAside => 'Remove this entry?';
+
+  @override
+  String get trackerRemoveTitle => 'Remove entry';
+
+  @override
+  String get trackerRenamePurpose => 'Rename purpose';
+
+  @override
+  String get trackerSetAside => 'Set aside';
+
+  @override
+  String get trackerSetAsideSwitch => 'Only set aside (nothing is spent)';
+
+  @override
+  String get trackerShow => 'Show';
+
+  @override
+  String get trackerSpent => 'Spent';
+
+  @override
+  String get trackerStop => 'Stop tracking';
+
+  @override
+  String get trackerStopMessage =>
+      'The income and its expenses stay. Only this list is hidden.';
+
+  @override
+  String get trackerTitle => 'Salary tracker';
+
+  @override
+  String get trackerToAccount => 'To account';
+
+  @override
+  String get trackerUsed => 'Used';
+
+  @override
   String get transactionsAccount => 'Account';
 
   @override
