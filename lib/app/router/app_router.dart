@@ -29,9 +29,9 @@ import '../../features/goals/presentation/goal_list_screen.dart';
 import '../../features/import/presentation/csv_import_screen.dart';
 import '../../features/dps/presentation/dps_detail_screen.dart';
 import '../../features/dps/presentation/dps_list_screen.dart';
-import '../../features/tracker/presentation/purpose_list_screen.dart';
-import '../../features/tracker/presentation/tracker_detail_screen.dart';
-import '../../features/tracker/presentation/tracker_list_screen.dart';
+import '../../features/tracker/presentation/head_list_screen.dart';
+import '../../features/tracker/presentation/pay_screen.dart';
+import '../../features/tracker/presentation/pay_sheet_screen.dart';
 import '../../features/fixed_deposits/presentation/fd_detail_screen.dart';
 import '../../features/fixed_deposits/presentation/fd_list_screen.dart';
 import '../../features/loans/presentation/loan_detail_screen.dart';
@@ -183,16 +183,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/tracker',
-        builder: (_, _) => const TrackerListScreen(),
+        builder: (_, _) => const PayScreen(),
         routes: [
+          GoRoute(path: 'heads', builder: (_, _) => const HeadListScreen()),
+          GoRoute(path: 'all', builder: (_, _) => const PaySheetScreen()),
           GoRoute(
-            path: 'purposes',
-            builder: (_, _) => const PurposeListScreen(),
-          ),
-          GoRoute(
-            path: ':id',
-            builder: (_, state) => TrackerDetailScreen(
-              trackerId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+            path: 'sheet/:id',
+            builder: (_, state) => PaySheetScreen(
+              sheetId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
             ),
           ),
         ],

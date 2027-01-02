@@ -94,8 +94,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appShellAboutEmail => 'Email';
 
   @override
+  String get appShellAboutFeature1 =>
+      'Works fully offline. No sign-in, no ads.';
+
+  @override
+  String get appShellAboutFeature2 =>
+      'Your data stays on your phone. The app has no internet access, so it cannot upload it.';
+
+  @override
+  String get appShellAboutFeature3 =>
+      'App lock with PIN or fingerprint. Screenshots are blocked.';
+
+  @override
+  String get appShellAboutFeature4 =>
+      'Your own categories, cost items, accounts and ledgers.';
+
+  @override
+  String get appShellAboutFeature5 =>
+      'Separate profiles for you and your family on one phone.';
+
+  @override
+  String get appShellAboutFeature6 =>
+      'Reminders for loans, DPS, fixed deposits, card bills, debts and budgets.';
+
+  @override
+  String get appShellAboutFeature7 =>
+      'Salary and other earnings in one sheet or many.';
+
+  @override
+  String get appShellAboutFeature8 =>
+      'Password-protected backups, and PDF or CSV reports.';
+
+  @override
+  String get appShellAboutFeatures => 'Key features';
+
+  @override
   String get appShellAboutFeedback =>
       'Are you facing a problem, or do you have an idea to improve the app? Please feel free to email me. Your feedback is always welcome.';
+
+  @override
+  String get appShellAboutHelp => 'Help';
+
+  @override
+  String get appShellAboutManual => 'User manual';
+
+  @override
+  String get appShellAboutPrivacy => 'Privacy policy';
 
   @override
   String get appShellAboutRole => 'Software Engineer';
@@ -4640,141 +4684,186 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trackerAdd => 'Track an income';
+  String get trackerActivate => 'Make active';
 
   @override
-  String get trackerAddEntry => 'Add entry';
+  String get trackerActive => 'Active';
+
+  @override
+  String get trackerAdd => 'Add';
+
+  @override
+  String get trackerAllSheets => 'All sheets together';
+
+  @override
+  String get trackerAllTime => 'All';
 
   @override
   String get trackerAmount => 'Amount';
 
   @override
-  String get trackerByPurpose => 'By purpose';
+  String get trackerBalance => 'Balance';
 
   @override
-  String get trackerCategory => 'Category';
+  String get trackerByHead => 'By type';
 
   @override
-  String get trackerChooseAll => 'Fill in every field.';
+  String get trackerByMonth => 'By month';
 
   @override
-  String get trackerChooseIncome => 'Choose an income';
+  String get trackerByPaidTo => 'By paid to';
 
   @override
-  String get trackerCommonBudget => 'Budget';
+  String get trackerBySheet => 'By sheet';
 
   @override
-  String get trackerCommonMother => 'Mother';
+  String get trackerBySource => 'By source';
+
+  @override
+  String get trackerChooseHead => 'Choose a type.';
+
+  @override
+  String get trackerChooseSheet => 'Choose a sheet.';
+
+  @override
+  String get trackerCommonBonus => 'Bonus';
+
+  @override
+  String get trackerCommonBusiness => 'Business';
+
+  @override
+  String get trackerCommonCompany => 'Company earning';
+
+  @override
+  String get trackerCommonInterest => 'Interest';
+
+  @override
+  String get trackerCommonLoan => 'Loan installment';
+
+  @override
+  String get trackerCommonPersonal => 'Personal earning';
+
+  @override
+  String get trackerCommonProvidentFund => 'Provident fund';
 
   @override
   String get trackerCommonRent => 'Rent';
 
   @override
-  String get trackerCommonWife => 'Wife';
+  String get trackerCommonRentIncome => 'Rent received';
+
+  @override
+  String get trackerCommonSalary => 'Salary';
+
+  @override
+  String get trackerCommonTax => 'Tax';
 
   @override
   String get trackerDate => 'Date';
 
   @override
+  String get trackerDeactivate => 'Make inactive';
+
+  @override
+  String get trackerDeduction => 'Deduction';
+
+  @override
   String get trackerEditEntry => 'Edit entry';
 
   @override
-  String get trackerEmpty =>
-      'Nothing tracked yet. Add your salary as income, then tap Track an income.';
+  String get trackerEntries => 'Entries';
 
   @override
-  String get trackerEntries => 'Where it went';
+  String get trackerHead => 'Type';
 
   @override
-  String get trackerFromAccount => 'From account';
+  String get trackerHeads => 'Types';
 
   @override
-  String get trackerHidden => 'Hidden';
+  String get trackerInactive => 'Inactive';
 
   @override
-  String get trackerHide => 'Hide';
-
-  @override
-  String get trackerIncome => 'Income';
+  String get trackerInactiveSheets => 'Inactive sheets';
 
   @override
   String get trackerInvalidAmount => 'Enter a valid amount.';
 
   @override
-  String get trackerMoved => 'Moved to account';
+  String get trackerMerge => 'Merge into another sheet';
 
   @override
-  String get trackerNewPurpose => 'New purpose';
+  String get trackerMergeMessage =>
+      'All entries of this sheet move to the one you choose, and this sheet becomes inactive. This cannot be undone automatically.';
 
   @override
-  String get trackerNoEntries => 'No entries yet. Tap Add entry.';
+  String get trackerMonth => 'Month';
 
   @override
-  String get trackerNoIncome =>
-      'No income to track. Add it first on the Add tab.';
+  String get trackerNewDeduction => 'New Deduction type';
 
   @override
-  String get trackerNoPurposes =>
-      'Add purposes such as Mother, Wife, Rent or Budget.';
+  String get trackerNewEarning => 'New Add type';
 
   @override
-  String get trackerNotFound => 'This tracker was not found.';
+  String get trackerNewHead => 'New type';
+
+  @override
+  String get trackerNewSheet => 'New sheet';
+
+  @override
+  String get trackerNext => 'Next';
+
+  @override
+  String get trackerNoEntries => 'Nothing here for this period.';
+
+  @override
+  String get trackerNoSheets =>
+      'Make a sheet first: one for everything, or one for each source.';
 
   @override
   String get trackerNote => 'Note';
 
   @override
-  String get trackerPurpose => 'Purpose';
+  String get trackerPaidTo => 'Paid to (optional)';
 
   @override
-  String get trackerPurposes => 'Purposes';
+  String get trackerPrevious => 'Previous';
 
   @override
-  String get trackerReceived => 'Received';
+  String get trackerReceivedFrom => 'Company or source (optional)';
 
   @override
-  String get trackerRemaining => 'Remaining';
+  String get trackerRemove => 'Remove entry';
 
   @override
-  String get trackerRemoveLinked =>
-      'This also deletes the expense or transfer behind it, so your balance and budget change back.';
+  String get trackerRemoved => 'Entry removed.';
 
   @override
-  String get trackerRemoveSetAside => 'Remove this entry?';
+  String get trackerRenameHead => 'Rename type';
 
   @override
-  String get trackerRemoveTitle => 'Remove entry';
+  String get trackerRenameSheet => 'Rename sheet';
 
   @override
-  String get trackerRenamePurpose => 'Rename purpose';
+  String get trackerSheet => 'Sheet';
 
   @override
-  String get trackerSetAside => 'Set aside';
+  String get trackerSheetName => 'Sheet name';
 
   @override
-  String get trackerSetAsideSwitch => 'Only set aside (nothing is spent)';
+  String get trackerSheetNotFound => 'This sheet was not found.';
 
   @override
-  String get trackerShow => 'Show';
+  String get trackerThisMonth => 'Earnings this month';
 
   @override
-  String get trackerSpent => 'Spent';
+  String get trackerTitle => 'Earnings & deductions';
 
   @override
-  String get trackerStop => 'Stop tracking';
+  String get trackerUndo => 'Undo';
 
   @override
-  String get trackerStopMessage =>
-      'The income and its expenses stay. Only this list is hidden.';
-
-  @override
-  String get trackerTitle => 'Salary tracker';
-
-  @override
-  String get trackerToAccount => 'To account';
-
-  @override
-  String get trackerUsed => 'Used';
+  String get trackerYear => 'Year';
 
   @override
   String get transactionsAccount => 'Account';

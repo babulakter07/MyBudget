@@ -269,6 +269,8 @@ class BackupService {
             ]);
           }
         }
+        // Files from before earnings/deductions existed.
+        if ((root['version'] as int) < 10) await db.copyLegacyTracker();
       });
     } catch (e) {
       throw AppException(

@@ -10,6 +10,7 @@ import 'database_tables_v6.dart';
 import 'database_tables_v7.dart';
 import 'database_tables_v8.dart';
 import 'database_tables_v11.dart';
+import 'database_tables_v12.dart';
 
 part 'app_database.g.dart';
 
@@ -45,6 +46,9 @@ part 'app_database.g.dart';
     FlowPurposes,
     FlowTrackers,
     FlowEntries,
+    PaySheets,
+    PayHeads,
+    PayEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -53,7 +57,7 @@ class AppDatabase extends _$AppDatabase {
   /// In-memory database for tests.
   AppDatabase.memory() : super(NativeDatabase.memory());
 
-  static const int currentSchemaVersion = 11;
+  static const int currentSchemaVersion = 12;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -70,6 +74,7 @@ class AppDatabase extends _$AppDatabase {
       await _createV7Indexes();
       await _createV8Indexes();
       await _createV11Indexes();
+      await _createV12Indexes();
     },
     onUpgrade: (m, from, to) async {
       // Stepwise migrations. Never rewrite earlier steps.
@@ -174,6 +179,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(flowEntries);
         await _createV11Indexes();
       }
+      if (from < 12) {
+        await m.createTable(paySheets);
+        await m.createTable(payHeads);
+        await m.createTable(payEntries);
+        await _createV12Indexes();
+        if (from >= 11) await copyLegacyTracker();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -240,6 +252,75 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_card_payments_bill ON credit_card_payments (profile_id, bill_id)',
+    );
+  }
+
+  /// v12 indexes (earnings and deductions).
+  Future<void> _createV12Indexes() async {
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS uq_pay_sheet_name ON pay_sheets (profile_id, name COLLATE NOCASE)',
+    );
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS uq_pay_head_name ON pay_heads (profile_id, is_deduction, name COLLATE NOCASE)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_pay_entries_date ON pay_entries (profile_id, is_deleted, entry_date)',
+    );
+  }
+
+  /// Copies the v11 salary tracker into pay sheets: each tracked income becomes
+  /// a sheet with one earning, and each of its lines a deduction on it. The old rows and
+  /// their transactions are left as they are. Only for an empty v12 ledger
+  /// (upgrade, or restore of an older backup).
+  Future<void> copyLegacyTracker() async {
+    const incomeHead =
+        "substr(COALESCE(NULLIF(trim(t.income_source), ''), 'Salary'), 1, 40)";
+    const sheetName =
+        "substr(COALESCE(NULLIF(trim(t.title), ''), $incomeHead), 1, 48) || ' ' || t.txn_date";
+    const incomes = '''
+FROM flow_trackers f
+JOIN financial_transactions t
+  ON t.id = f.income_transaction_id AND t.profile_id = f.profile_id
+WHERE f.is_active = 1 AND t.is_deleted = 0''';
+    const lines = '''
+FROM flow_entries e
+JOIN flow_trackers f ON f.id = e.tracker_id AND f.profile_id = e.profile_id
+JOIN financial_transactions t
+  ON t.id = f.income_transaction_id AND t.profile_id = f.profile_id
+JOIN flow_purposes p ON p.id = e.purpose_id AND p.profile_id = e.profile_id
+LEFT JOIN financial_transactions x
+  ON x.id = e.transaction_id AND x.profile_id = e.profile_id
+WHERE f.is_active = 1 AND t.is_deleted = 0
+  AND e.is_deleted = 0 AND COALESCE(x.is_deleted, 0) = 0''';
+    const now = "CAST(strftime('%s', 'now') AS INTEGER)";
+    String withJoins(String from, String joins) =>
+        from.replaceFirst('WHERE', '$joins WHERE');
+    String sheetJoin(String owner) =>
+        'JOIN pay_sheets s ON s.profile_id = $owner.profile_id '
+        'AND s.name = $sheetName COLLATE NOCASE';
+    await customStatement(
+      'INSERT OR IGNORE INTO pay_sheets (profile_id, name, created_at) '
+      'SELECT f.profile_id, $sheetName, $now $incomes',
+    );
+    await customStatement(
+      'INSERT OR IGNORE INTO pay_heads (profile_id, name, is_deduction, created_at) '
+      'SELECT f.profile_id, $incomeHead, 0, $now $incomes',
+    );
+    await customStatement(
+      'INSERT OR IGNORE INTO pay_heads (profile_id, name, is_deduction, created_at) '
+      'SELECT e.profile_id, p.name, 1, $now $lines',
+    );
+    await customStatement(
+      'INSERT INTO pay_entries (profile_id, sheet_id, head_id, amount_minor, entry_date, party, created_at) '
+      'SELECT f.profile_id, s.id, h.id, t.amount_minor, t.txn_date, t.title, $now '
+      '${withJoins(incomes, '${sheetJoin('f')} JOIN pay_heads h ON h.profile_id = f.profile_id AND h.is_deduction = 0 AND h.name = $incomeHead COLLATE NOCASE')}',
+    );
+    await customStatement(
+      'INSERT INTO pay_entries (profile_id, sheet_id, head_id, amount_minor, entry_date, note, created_at) '
+      'SELECT e.profile_id, s.id, h.id, COALESCE(x.amount_minor, e.amount_minor), '
+      'COALESCE(x.txn_date, e.entry_date), '
+      'CASE WHEN e.transaction_id IS NULL THEN e.note ELSE x.remarks END, $now '
+      '${withJoins(lines, '${sheetJoin('e')} JOIN pay_heads h ON h.profile_id = e.profile_id AND h.is_deduction = 1 AND h.name = p.name COLLATE NOCASE')}',
     );
   }
 

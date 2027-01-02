@@ -12,6 +12,9 @@ No backend, no Firebase, no REST, no cloud. All data local. Full requirements: `
 - **UI imports: `package:material_ui/material_ui.dart` ONLY.** `package:flutter/material.dart` is a separate Material copy; dialogs/bottom sheets from it crash under the app's `material_ui` MaterialApp (this was the dead "Add category" button). Widget tests must use `material_ui` too.
 - Windows release builds need `kotlin.incremental=false` in `android/gradle.properties` (project on D:, pub cache on C:). If the final APK copy fails with "file in use", run `android/gradlew --stop` and rebuild. See `/mybudget-release`.
 
+- Play application ID is `com.babulakter.mybudget` (Kotlin package/namespace stays `com.mybudget.my_budget`).
+- Store assets: `docs/STORE_LISTING.md`, `docs/store/`, manual in `docs/manual/` (rebuild with `flutter test tool/make_manual.dart`). Fictional screenshot data: `flutter test tool/make_sample_data.dart`; never use a user backup for public pictures.
+
 ## Architecture (feature-first clean architecture)
 ```
 lib/
@@ -57,7 +60,7 @@ Not yet done: real-device testing (biometrics, notifications, camera and photo p
 
 **Budget month (schema v10, backup format v8):** months are calendar months, but every expense and income has `financial_transactions.budget_month` ('yyyy-MM', null = month of the date; always null for transfers). Budgets, carry-over, alerts, dashboard, budget ledger, insights and monthly/yearly reports group by it: use `BudgetMonth.sql` / `budgetMonthKey` from `core/utils/budget_month.dart`, never a `txn_date` range, for those. Account balances, account movements, account ledger, wallets, search, tag and custom range reports use `txn_date`. `financial_profiles.current_budget_month` is the user's default: it only moves entries of the month just before it forward (`BudgetMonth.resolve`). CSV import uses each row's date month. Schema v9 was an unreleased test build (its `month_start_day` column is ignored).
 
-**Salary tracker (schema v11, backup format v9):** `features/tracker` (tables `flow_purposes`, `flow_trackers`, `flow_entries`, in `database_tables_v11.dart`). A tracker follows one income transaction. A spending entry only links to a real expense/transfer (created through `TransactionRepository`; amount, date and note live on the transaction, so edits and deletes there flow through). A set-aside entry holds its own amount/date/note and touches no account or budget. Remaining = income - non-deleted entries. Removing a linked entry soft deletes its transaction. Stopping a tracker only hides it.
+**Earnings and deductions (schema v12, backup format v10):** `features/tracker` (tables `pay_sheets`, `pay_heads`, `pay_entries`, in `database_tables_v12.dart`). Fully independent: it never touches accounts, budgets or transactions. Every entry is in a sheet (a source or a salary; one or many): the combined view only sums, `mergeSheets` moves entries and deactivates the source sheet. Sheets and heads are switched active/inactive, never deleted. UI labels the two kinds "Add" and "Deduction". Heads are user-configured, each either an earning or a deduction (fixed once created; unique per kind). An entry has amount, date, optional party (employer / source / paid to) and note; remove = soft delete with undo. Periods are calendar month / year / all by entry date (not `budget_month`). It replaced the v11 salary tracker: the `flow_*` tables stay only for old data and backups, and `AppDatabase.copyLegacyTracker()` copies them into the new tables on upgrade and when restoring a backup older than format 10.
 
 ### Data conventions (schema v4)
 - Transaction/opening dates are text `'yyyy-MM-dd'` (`core/utils/date_keys.dart`), not DateTime, so they sort and group without timezone drift.

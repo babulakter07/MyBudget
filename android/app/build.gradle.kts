@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // Permanent once published on Google Play.
-        applicationId = "com.mybudget.my_budget"
+        applicationId = "com.babulakter.mybudget"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBudget user manual</title>
+<style>
+body{font-family:'Segoe UI','Nirmala UI',sans-serif;max-width:760px;margin:auto;padding:16px;line-height:1.55;color:#1c2321}
+h1,h2{color:#0b6b57}h2{border-bottom:2px solid #cfe5df;padding-bottom:4px;margin-top:32px;break-after:avoid}
+.shots{display:flex;gap:12px;flex-wrap:wrap;break-inside:avoid}
+.shots img{width:240px;max-width:100%;border:1px solid #ccc;border-radius:12px}
+.tip{background:#eef7f4;border-left:4px solid #0b6b57;padding:6px 10px;margin:6px 0}
+</style></head><body>
+<h1>MyBudget user manual</h1>
+<p>All names and amounts in the pictures are made up.</p>
+<ol>
+<li><a href="#start">Getting started</a></li>
+<li><a href="#profiles">Profiles</a></li>
+<li><a href="#master">Categories, sub-categories and cost items</a></li>
+<li><a href="#accounts">Accounts</a></li>
+<li><a href="#add">Adding expenses, income and transfers</a></li>
+<li><a href="#split">Splitting a bill</a></li>
+<li><a href="#setup">Setup guide and reminders</a></li>
+<li><a href="#edit">Viewing, editing and deleting transactions</a></li>
+<li><a href="#budget">Monthly budgets</a></li>
+<li><a href="#dashboard">Home dashboard</a></li>
+<li><a href="#ledger">Ledger</a></li>
+<li><a href="#reports">Reports and export</a></li>
+<li><a href="#search">Search</a></li>
+<li><a href="#tags">Tags</a></li>
+<li><a href="#recurring">Recurring transactions</a></li>
+<li><a href="#goals">Savings goals</a></li>
+<li><a href="#debts">Debts and loans</a></li>
+<li><a href="#wallets">Cash, bank and wallet balances</a></li>
+<li><a href="#tracker">Earnings &amp; deductions</a></li>
+<li><a href="#loans">Loan tracking</a></li>
+<li><a href="#dps">DPS (monthly savings)</a></li>
+<li><a href="#fixed_deposits">Fixed deposits (FDR)</a></li>
+<li><a href="#cards">Credit card tracking</a></li>
+<li><a href="#insights">Insights</a></li>
+<li><a href="#currency">Exchange rates</a></li>
+<li><a href="#import">Import from CSV</a></li>
+<li><a href="#backup">Backup and restore</a></li>
+<li><a href="#security">App lock (PIN and biometrics)</a></li>
+<li><a href="#prefs">Preferences and notifications</a></li>
+<li><a href="#help">Troubleshooting</a></li>
+</ol>
+<h2 id="start">Getting started</h2>
+<p>MyBudget keeps your personal or family money records on your phone. Nothing is uploaded; there is no account or internet needed.</p><ol>
+<li>Create a profile (for example &quot;Personal&quot; or &quot;Family&quot;). Each profile has its own categories, accounts, budgets and transactions.</li>
+<li>Add at least one account (Cash, Bank or Mobile banking) with its opening balance. Every transaction belongs to an account.</li>
+<li>Create categories, then sub-categories, then cost items under them (Settings &gt; Master Configuration). Example: Food &gt; Groceries &gt; Rice.</li>
+<li>Set this month&#39;s budget in the Budget tab.</li>
+<li>Record your first expense or income in the Add tab.</li>
+</ol>
+<div class="tip">Bottom tabs: Home (dashboard), Budget, Add, Ledger and Reports.</div>
+<div class="tip">The magnifier at the top opens Search. The gear opens Settings, where everything else lives.</div>
+<div class="tip">Money is stored exactly (no rounding errors) and the default currency is BDT.</div>
+<div class="shots"><img src="images/home.png" alt="Getting started"><img src="images/more.png" alt="Getting started"></div>
+<h2 id="profiles">Profiles</h2>
+<p>Profiles keep different money worlds fully separate, such as you and your family.</p><ol>
+<li>Open Settings &gt; Profiles to create, switch or deactivate a profile.</li>
+<li>Switching profile refreshes every screen to that profile&#39;s data.</li>
+</ol>
+<div class="tip">Data never mixes between profiles; you cannot transfer between accounts of different profiles.</div>
+<div class="tip">Deactivating a profile keeps its history.</div>
+<h2 id="master">Categories, sub-categories and cost items</h2>
+<p>Your own spending structure: Category &gt; Sub-category &gt; Cost item. Nothing is preset.</p><ol>
+<li>Settings &gt; Categories: add a category such as &quot;Food&quot;. Pick an icon and colour if offered.</li>
+<li>Settings &gt; Sub-categories: add one under a category, such as &quot;Groceries&quot;.</li>
+<li>Settings &gt; Cost items: add the item you actually buy, such as &quot;Rice&quot;. You can set an optional default amount and mark favourites for quick add.</li>
+<li>Use the search box to find items quickly. Names must be unique within their parent (upper&#47;lower case is ignored).</li>
+</ol>
+<div class="tip">Items are never deleted, only made inactive, so old reports stay correct. Inactive items do not appear when adding new expenses.</div>
+<div class="tip">Renaming is safe: past transactions keep the name they were saved with.</div>
+<div class="shots"><img src="images/categories.png" alt="Categories, sub-categories and cost items"></div>
+<h2 id="accounts">Accounts</h2>
+<p>Where your money sits: cash, bank, mobile banking or other.</p><ol>
+<li>Settings &gt; Accounts &gt; add. Enter a name, type, opening balance and opening date.</li>
+<li>Balance = opening balance + income - expense + transfers in - transfers out.</li>
+</ol>
+<div class="tip">You cannot record a transaction dated before the account&#39;s opening date.</div>
+<div class="tip">Budget remaining is not the same as your cash balance: the budget is a spending plan, the balance is real money.</div>
+<h2 id="add">Adding expenses, income and transfers</h2>
+<p>The Add tab records every money movement.</p><ol>
+<li>Expense: choose account, then Category &gt; Sub-category &gt; Cost item (only active ones are shown), amount, date, title and remarks.</li>
+<li>Income: choose account, income source, amount and date. Income raises your balance but does not change the budget.</li>
+<li>Transfer: pick a source and a destination account of the same profile. It moves money without counting as income or expense.</li>
+<li>Amount must be greater than zero. The on-screen keypad can do simple arithmetic such as 120+80.</li>
+<li>Favourite cost items appear as chips for one-tap entry with their default amount, and &quot;repeat last&quot; refills your previous expense.</li>
+<li>Optionally add tags and attach receipt photos before saving.</li>
+<li>If you enter a foreign currency amount, the exchange rate you set in Exchange rates is used.</li>
+</ol>
+<div class="tip">Saving twice by accident will not create a duplicate row.</div>
+<div class="shots"><img src="images/add.png" alt="Adding expenses, income and transfers"></div>
+<h2 id="split">Splitting a bill</h2>
+<p>One shop bill can cover several categories. Split it so each part lands in the right category.</p><ol>
+<li>Open the Add tab and tap &quot;Split a bill&quot;.</li>
+<li>Choose the account and date, and optionally a title.</li>
+<li>For each line pick a category (sub-category and cost item are optional) and type its amount. Use &quot;Add line&quot; for more lines.</li>
+<li>The total of all lines is shown. Tap &quot;Save split&quot;.</li>
+</ol>
+<div class="tip">Each line is saved as its own expense, all together or not at all.</div>
+<div class="tip">Edit or delete each line separately afterwards, like any other expense.</div>
+<h2 id="setup">Setup guide and reminders</h2>
+<p>A short checklist for new users, plus a reminder to back up your data.</p><ol>
+<li>Settings &gt; Getting started shows four steps: add an account, create a category, set this month&#39;s budget and record your first transaction.</li>
+<li>Finished steps are ticked off. Tap Go on a step to open the right screen.</li>
+<li>While steps remain, a &quot;Finish setting up&quot; card also appears at the top of the Home tab. Tap the X to hide it; the guide stays in Settings.</li>
+<li>If your last backup is 30 or more days old (or you never made one), Home shows a backup reminder. Tap Back up, or Later to hide it for a week.</li>
+<li>Home also shows Upcoming payments: overdue items and those due in the next 7 or 30 days from loans, credit card bills, money you borrowed and recurring expenses. Tap a row to open it.</li>
+</ol>
+<h2 id="edit">Viewing, editing and deleting transactions</h2>
+<p>Tap any transaction in the Ledger or search results to open it.</p><ol>
+<li>Edit: change any field and save. Balances and budgets update everywhere, including when the date moves to another month.</li>
+<li>Delete: the transaction is removed from totals and reports. A transfer is reversed on both accounts together.</li>
+<li>Undo: right after deleting, use Undo in the message at the bottom to restore it.</li>
+<li>Details show the change history so you can see what was edited and when.</li>
+</ol>
+<div class="tip">Deleted items are kept in the audit history, never lost silently.</div>
+<h2 id="budget">Monthly budgets</h2>
+<p>Plan how much you will spend in a month, and optionally per category.</p><ol>
+<li>Open the Budget tab, choose the month, and enter the total budget.</li>
+<li>Or tap Copy last month to reuse its total, category amounts and carry-over switches.</li>
+<li>Every expense and income has a Budget month. Keep the real date; the budget, dashboard and monthly and yearly reports count it in its Budget month.</li>
+<li>Salary arrived early? Open next month in the Budget tab and tap Use for new entries (or Settings &gt; Preferences &gt; Current budget month). Entries dated this month then go to next month. You can change the Budget month on any entry.</li>
+<li>Optionally split it across categories. Category amounts are parts of the total, not added to it.</li>
+<li>Remaining = budget - expenses. Utilization = expenses &#47; budget. Overspending is allowed and shown as negative.</li>
+</ol>
+<div class="tip">Each month is independent: unused or negative amounts do not carry forward, unless you turn on Carry over unspent for a category. Carried money does not raise the monthly total.</div>
+<div class="tip">Account balances, ledgers, wallets and the custom range report always use the transaction date.</div>
+<div class="tip">Turn on Notifications &gt; Budget alerts to be warned at 80% and when you go over.</div>
+<div class="shots"><img src="images/budget.png" alt="Monthly budgets"></div>
+<h2 id="dashboard">Home dashboard</h2>
+<p>Your month at a glance.</p><ol>
+<li>See monthly budget, expense, remaining, utilization, cash balance and income.</li>
+<li>Analytics: top 5 items and categories, highest spending day, average daily expense and category chart.</li>
+<li>Yearly section: income, expense, average month, highest and lowest month and the trend.</li>
+<li>Change the month or year with the filters on the screen.</li>
+</ol>
+<div class="shots"><img src="images/home.png" alt="Home dashboard"></div>
+<h2 id="ledger">Ledger</h2>
+<p>A running statement, like a bank passbook.</p><ol>
+<li>Account ledger: money in, money out, opening and closing balance, then each entry by day with the balance after it.</li>
+<li>Budget ledger: budget, spent and remaining, then each expense with what is left after it.</li>
+<li>Use the table button for the full table with all columns.</li>
+<li>Pick This month, Last month, Last 3 months, This year or your own dates, and search by text. Tap an entry for details.</li>
+</ol>
+<div class="shots"><img src="images/ledger.png" alt="Ledger"></div>
+<h2 id="reports">Reports and export</h2>
+<p>Monthly, yearly and custom-range reports.</p><ol>
+<li>Reports tab: tap a tile to open the Monthly, Yearly or Custom range report, or the Account or Budget ledger.</li>
+<li>Tap a section title to open or close it.</li>
+<li>Monthly covers income, expense, budget, category and item breakdowns and daily spending.</li>
+<li>Choose a Budget at the top of the Reports tab to see its whole report on one screen, with category limits and PDF &#47; CSV export.</li>
+<li>Yearly always shows all 12 months and compares them.</li>
+<li>Use the share button to export PDF or CSV, or to print.</li>
+<li>In the Yearly report, tap a month to open its full report.</li>
+</ol>
+<div class="tip">PDFs print money as &quot;BDT 12,000.50&quot; because the default PDF fonts lack the taka sign.</div>
+<div class="shots"><img src="images/reports.png" alt="Reports and export"></div>
+<h2 id="search">Search</h2>
+<p>Find any transaction fast.</p><ol>
+<li>Tap the magnifier at the top of the Home screen.</li>
+<li>Type text and use the filter sheet to narrow by date, type, account, category, tag or amount.</li>
+</ol>
+<h2 id="tags">Tags</h2>
+<p>Free labels such as &quot;Trip&quot; or &quot;Eid&quot; that cut across categories.</p><ol>
+<li>Settings &gt; Tags: create tags.</li>
+<li>Attach tags when adding or editing a transaction.</li>
+<li>Settings &gt; Tag report shows totals per tag.</li>
+</ol>
+<h2 id="recurring">Recurring transactions</h2>
+<p>Rules for regular items such as rent, salary or subscriptions.</p><ol>
+<li>Settings &gt; Recurring transactions &gt; add a rule: what, amount, account and how often.</li>
+<li>Due items are created for you on schedule. You can pause or change a rule at any time.</li>
+</ol>
+<div class="tip">Android may run background work late; open the app to catch up.</div>
+<div class="shots"><img src="images/recurring.png" alt="Recurring transactions"></div>
+<h2 id="goals">Savings goals</h2>
+<p>Track progress toward something you are saving for.</p><ol>
+<li>Settings &gt; Savings goals &gt; add a goal with a target amount and optional date.</li>
+<li>Add contributions as you save and watch the progress bar.</li>
+</ol>
+<div class="shots"><img src="images/goals.png" alt="Savings goals"></div>
+<h2 id="debts">Debts and loans</h2>
+<p>Keep track of money you owe and money owed to you.</p><ol>
+<li>Settings &gt; Debts &amp; loans &gt; Add debt. Choose &quot;I borrowed&quot; or &quot;I lent&quot;, the person, amount and optional due date.</li>
+<li>Use Add payment as instalments are paid or received. Mark fully settled when done.</li>
+<li>Group by person to see the net amount for each one.</li>
+</ol>
+<div class="tip">Turn on Notifications to be reminded of due dates.</div>
+<div class="shots"><img src="images/debts.png" alt="Debts and loans"></div>
+<h2 id="wallets">Cash, bank and wallet balances</h2>
+<p>See how much money you hold in cash, bank accounts, mobile wallets and savings, and how every balance changed.</p><ol>
+<li>Settings &gt; Wallets &amp; balances. Your accounts are grouped by type (Cash, Bank, Mobile wallet, Savings) with a subtotal for each group and a total balance.</li>
+<li>Tap an account to open it. At the top you see the current balance and this month&#39;s money in and money out.</li>
+<li>Add money: choose Deposit, Salary, Interest, Gift or Other, enter the amount and date. The dialog shows the balance before and after, for example 10,000 + 2,000 = 12,000.</li>
+<li>Transfer &#47; Withdraw: move money to another account. Withdrawing cash from the bank is a transfer from the Bank account to the Cash account; both balances update.</li>
+<li>The ledger below lists every movement with a &quot;Balance after&quot; column. Pick This month, Last 3 months, This year or All. The Opening balance row is the starting point.</li>
+</ol>
+<div class="tip">Add accounts (name, type, opening balance) in Settings &gt; Accounts first.</div>
+<div class="tip">Credit-card accounts are shown separately and are not counted in the total balance. Track real card bills in Credit cards.</div>
+<div class="tip">Expenses are still recorded in the Add tab; they appear in the account ledger automatically.</div>
+<div class="shots"><img src="images/wallets.png" alt="Cash, bank and wallet balances"></div>
+<h2 id="tracker">Earnings &amp; deductions</h2>
+<p>Keep salary and other earnings in sheets: what was added, what was deducted or spent, and what is left.</p><ol>
+<li>More &gt; Earnings &amp; deductions &gt; New sheet. Use one sheet for everything, or one per source such as Personal or Company.</li>
+<li>Open the sheet. Tap Add for money earned and Deduction for money spent or cut. Pick a type or tap + to make one, then enter the amount and date.</li>
+<li>The sheet shows Add, Deduction and Balance, totals by type and source, and every entry. Filter by month or year when a sheet runs for a long time.</li>
+<li>All sheets together shows the combined totals without changing any sheet.</li>
+<li>The sheet menu renames it, makes it inactive, or merges it into another sheet.</li>
+<li>The label icon manages types. Switch a type or a sheet inactive to stop using it; its entries are kept.</li>
+</ol>
+<div class="tip">Merging moves the entries and cannot be undone automatically. Use All sheets together if you only want a combined total.</div>
+<div class="tip">This record is separate: it does not change accounts, budgets or transactions.</div>
+<div class="shots"><img src="images/salary-sheets.png" alt="Earnings &amp; deductions"><img src="images/salary-sheet.png" alt="Earnings &amp; deductions"></div>
+<h2 id="loans">Loan tracking</h2>
+<p>Track a loan from a bank or institution: installment schedule, interest, what you have paid and what remains.</p><ol>
+<li>Settings &gt; Bank loans &gt; add. Enter the bank name, loan type, loan account number (optional), loan (principal) amount, yearly interest rate, interest method, repayment frequency (weekly, monthly or yearly), number of installments, processing fee, disbursement date and the first installment date.</li>
+<li>The app calculates the installment, total interest and total payable. If your bank gives a different installment amount, type the bank&#39;s figure to override it.</li>
+<li>Open a loan to see: principal, rate, tenure, installment per period, total interest, total payable, paid so far, remaining and progress.</li>
+<li>Schedule tab: every installment with due date, principal and interest parts, balance after it and a status (Paid, Partly paid, Due, Overdue). On the next unpaid installment tap Mark paid and pick the date you actually paid (for example it is due on 8 November but you paid on 4 November). The installment then shows &quot;Paid on 4 November&quot; and the next settlement date moves to the following installment.</li>
+<li>Payments tab: tap Record payment each time you pay (the next installment is prefilled). Every settlement is listed with its date and note; a wrong entry can be voided.</li>
+<li>Close early: open a loan and tap Close early. You see what is still owed (remaining principal, interest and installments). Pick the closing date, optionally enter the amount you paid the bank and a remark. The rest of the schedule is waived and the loan moves to history: it can no longer be edited or paid.</li>
+<li>Adjust &#47; top-up: tap Adjust &#47; top-up when the bank replaces your loan with a new one (a top-up or a refinance). The old loan is closed as Adjusted and a new loan, linked to it, is created. Its amount is prefilled with the principal you still owed, so add any new money. Each loan shows a link to the other.</li>
+</ol>
+<div class="tip">Reducing balance: interest is charged on what you still owe, so interest falls as you pay. Flat: interest is charged on the original loan for the whole tenure.</div>
+<div class="tip">An extra payment simply covers the following installments. You cannot pay more than the remaining total.</div>
+<div class="tip">After the first payment you can still edit the interest rate and installment (for example when the bank revises a variable rate); other terms are locked, but notes and bank details can always be changed. Archive a loan instead of deleting it.</div>
+<div class="tip">Loans are a separate ledger: they do not change your account balances or budgets.</div>
+<div class="shots"><img src="images/loans.png" alt="Loan tracking"></div>
+<h2 id="dps">DPS (monthly savings)</h2>
+<p>Track a deposit pension scheme: monthly installments, missed payments, maturity value and closing.</p><ol>
+<li>More &gt; DPS (monthly savings) &gt; add. Enter the bank, monthly installment, term in months, opening date, first installment date and yearly profit rate.</li>
+<li>If your bank quoted a maturity amount, enter it. Otherwise the app shows an estimate with profit added monthly.</li>
+<li>Copy your bank&#39;s rules: tax on profit, late fee per installment, grace days, and how many missed installments in a row can close the DPS.</li>
+<li>For a DPS you already have, enter how many installments you have paid. They are recorded on their due dates without late fees.</li>
+<li>Open the DPS and tap Record deposit each time you pay. You can pay several installments together; the oldest unpaid ones are settled first. Change the suggested late fee if your bank charged something else. Check whether your bank accepts advance installments.</li>
+<li>When it ends, tap Close or encash. Choose matured, closed early or closed by bank, and enter the profit, tax and charges from the bank.</li>
+</ol>
+<div class="tip">The app warns you about missed installments but never closes a DPS by itself.</div>
+<div class="tip">DPS records are separate: they do not change account balances or budgets.</div>
+<div class="tip">Excise duty is not calculated. Enter what the bank deducted when you close.</div>
+<div class="tip">A DPS you added earlier under Fixed deposits stays there. If you add it here too, close or archive the old record to avoid two entries.</div>
+<div class="shots"><img src="images/dps.png" alt="DPS (monthly savings)"></div>
+<h2 id="fixed_deposits">Fixed deposits (FDR)</h2>
+<p>Track an FDR, DPS or savings certificate: maturity date, interest received, and what happens at maturity (encash or reissue).</p><ol>
+<li>More &gt; Fixed deposits &gt; add. Choose the scheme type (FDR, DPS, Sanchaypatra or your own text), bank, beneficiary name, instrument number, issue date, tenure in days, yearly interest rate and the principal. Maturity date = issue date + tenure days (30 days = 1 month).</li>
+<li>The list shows each deposit with its status: Active, Matured (maturity date reached) or Closed. The summary on top shows how many deposits are open, how much money is placed and the next maturity.</li>
+<li>Open a deposit to see the running instrument and the expected interest (an estimate: simple interest on 365 days). The real figures are entered when you close it.</li>
+<li>Encash: when the bank pays you, tap Encash. Enter the closing date, the interest received, tax deducted and bank charge. Net received = principal + interest - tax - charge; if the bank paid a different amount, type it in Final net received. The deposit is then closed.</li>
+<li>Reissue: when the bank renews the deposit, tap Reissue. Enter the same closing figures for the old instrument, then the new instrument number, reissue date, tenure in days and interest rate. The new principal is the net received amount of the old instrument. The old instrument becomes history and is linked to the new one.</li>
+<li>The Instrument history lists every instrument of the deposit (original and each reissue) with its dates, rate, principal and what was received when it was closed.</li>
+</ol>
+<div class="tip">The instrument number must be different for every instrument; the bank gives a new one on each reissue.</div>
+<div class="tip">A closed (encashed or reissued) instrument cannot be edited. Only the running instrument can be corrected with Edit instrument.</div>
+<div class="tip">Reminders arrive 7 days before, 1 day before and on the maturity date (see the reminder schedule).</div>
+<div class="tip">Deposits are a separate ledger: they do not change your account balances or budgets. Archive a deposit instead of deleting it.</div>
+<div class="shots"><img src="images/fd.png" alt="Fixed deposits (FDR)"></div>
+<h2 id="cards">Credit card tracking</h2>
+<p>Record each monthly card bill, see the minimum payment, what is still unpaid and how much interest and late fee is added.</p><ol>
+<li>Settings &gt; Credit cards &gt; add. Enter the card name, bank, last 4 digits (optional), credit limit, statement day, days to pay after the statement, yearly interest rate (APR), minimum payment % and minimum amount, late fee % and minimum fee. Copy these from your card agreement.</li>
+<li>Open the card and tap Add bill each month. Enter the NEW charges of that statement only (do not include the unpaid amount of an earlier bill). Dates and the minimum payment are filled from the card settings and can be edited.</li>
+<li>Open a bill to see: bill amount, minimum due, paid, interest, late fee, total payable and remaining. It also shows what percentage has been added to the bill.</li>
+<li>Tap Pay and choose Minimum due, Full remaining or your own amount. Each payment is recorded and can be voided.</li>
+</ol>
+<div class="tip">Pay the full bill by the due date: no interest and no late fee.</div>
+<div class="tip">If the minimum is not paid by the due date, a late fee is added (the larger of the minimum fee and the late-fee % of the unpaid minimum).</div>
+<div class="tip">Interest is simple daily interest (APR &#47; 365) on the unpaid bill. By default it starts after the due date. If your bank removes the interest-free period when you do not pay in full, turn on &quot;Interest from statement date&quot;.</div>
+<div class="tip">The bill screen shows what the bill would cost if you leave it unpaid for 30 more days.</div>
+<div class="tip">Available credit = credit limit minus everything still unpaid. Keep use under about 30% of the limit.</div>
+<div class="tip">These are estimates from the policy you entered; the bank statement is always the final word.</div>
+<h2 id="insights">Insights</h2>
+<p>Plain-language observations about your spending.</p><ol>
+<li>Settings &gt; Insights. Check it monthly to spot trends and unusual spending.</li>
+</ol>
+<h2 id="currency">Exchange rates</h2>
+<p>For spending or earning in a foreign currency.</p><ol>
+<li>Settings &gt; Exchange rates &gt; add a rate: 1 unit of the foreign currency = how much of your base currency.</li>
+<li>Rates are typed by you and never fetched online.</li>
+</ol>
+<div class="tip">Changing a rate never rewrites old transactions; they keep the rate they were saved with.</div>
+<h2 id="import">Import from CSV</h2>
+<p>Bring in transactions from a spreadsheet.</p><ol>
+<li>Settings &gt; Import from CSV &gt; Choose CSV file.</li>
+<li>Pick the target account and map the columns (Date and Amount are required).</li>
+<li>Choose the date format and a default category for rows without a matching one.</li>
+<li>Review the preview, then import. Invalid rows are reported and skipped.</li>
+</ol>
+<div class="tip">Categories are never created automatically; names must match existing ones exactly.</div>
+<h2 id="backup">Backup and restore</h2>
+<p>Protect your data. It exists only on this phone.</p><ol>
+<li>Settings &gt; Backup &amp; Restore &gt; Create backup to save a file, and share it to keep a copy off the phone.</li>
+<li>You can include receipt photos in a shared backup.</li>
+<li>Automatic backup: choose how often. Android may delay it by hours. These stay on the phone and are not password protected.</li>
+<li>Backup folder: choose a folder and a password to keep encrypted copies outside the app. A copy is saved when you open or leave the app after your data changes.</li>
+<li>Restore: choose a backup file. The app validates it, asks you to confirm, makes a safety backup first, and rolls back if anything fails.</li>
+</ol>
+<div class="tip">Make a manual backup before changing phones or reinstalling the app.</div>
+<div class="tip">A folder on the phone does not protect you if the phone is lost. Keep a copy somewhere else, and remember the password.</div>
+<div class="shots"><img src="images/backup.png" alt="Backup and restore"></div>
+<h2 id="security">App lock (PIN and biometrics)</h2>
+<p>Keep your financial data private.</p><ol>
+<li>Settings &gt; Security &gt; turn on App lock and choose a 4 to 6 digit PIN.</li>
+<li>Change PIN or turn the lock off from the same screen; both ask for your current PIN.</li>
+<li>Biometric unlock (fingerprint or face) can be turned on if your phone supports it.</li>
+<li>Auto-lock: choose to lock immediately, or after 30 seconds, 1 minute or 5 minutes in the background.</li>
+</ol>
+<div class="tip">After 5 wrong PINs you are locked out for 30 seconds, and the wait doubles with more failures.</div>
+<div class="tip">When you set a PIN you get a one-time recovery code. Write it down and keep it safe: on the lock screen, Forgot PIN? plus that code turns the lock off so you can set a new PIN. Create a fresh code any time in Settings &gt; Security &gt; New recovery code.</div>
+<h2 id="prefs">Preferences and notifications</h2>
+<p>Look and reminders.</p><ol>
+<li>Settings &gt; Preferences: choose Light, Dark or System theme.</li>
+<li>Settings &gt; Notifications: budget alerts and debt due reminders. Allow notifications when Android asks.</li>
+<li>Turn on Daily expense reminder and pick a time to be asked every day to add your costs. Tapping the notification opens the Add tab. It can arrive a few minutes late if the phone is saving battery.</li>
+</ol>
+<h2 id="help">Troubleshooting</h2>
+<p>Common questions.</p><ol>
+<li>A category does not show when adding an expense: it or its parent is inactive. Reactivate it in Settings.</li>
+<li>Balance looks different from budget remaining: they measure different things (real money vs plan).</li>
+<li>A transaction is missing: check it was not deleted, and that the right profile and month are selected.</li>
+<li>Something went wrong: Settings &gt; Share error log sends the log only if you choose to share it.</li>
+</ol>
+<div class="shots"><img src="images/settings.png" alt="Troubleshooting"></div>
+</body></html>
