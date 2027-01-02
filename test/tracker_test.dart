@@ -1,207 +1,356 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_budget/core/database/app_database.dart';
 import 'package:my_budget/core/errors/app_exception.dart';
 import 'package:my_budget/features/backup/data/backup_service.dart';
-import 'package:my_budget/features/tracker/data/tracker_repository.dart';
+import 'package:my_budget/features/tracker/data/pay_repository.dart';
+import 'package:my_budget/features/tracker/domain/pay_models.dart';
 import 'package:my_budget/features/transactions/data/transaction_repository.dart';
 
 import 'ledger_test_helpers.dart';
 
+/// A v11 salary tracker: one tracked salary, one expense and one set-aside.
+Future<void> _addLegacyTracker(AppDatabase db, int pid) async {
+  final bank = await addAccount(db, pid, 'Bank');
+  final family = await addCategory(db, pid, 'Family');
+  final txns = TransactionRepository(db);
+  final salary = await txns.createIncome(
+    profileId: pid,
+    accountId: bank,
+    incomeSource: 'Salary',
+    amountMinor: 9000000,
+    date: '2026-12-26',
+    title: 'Acme',
+  );
+  final given = await txns.createExpense(
+    profileId: pid,
+    accountId: bank,
+    categoryId: family,
+    amountMinor: 1000000,
+    date: '2026-12-28',
+  );
+  final now = DateTime(2026);
+  Future<int> purpose(String name) => db
+      .into(db.flowPurposes)
+      .insert(
+        FlowPurposesCompanion.insert(
+          profileId: pid,
+          name: name,
+          createdAt: now,
+        ),
+      );
+  final tracker = await db
+      .into(db.flowTrackers)
+      .insert(
+        FlowTrackersCompanion.insert(
+          profileId: pid,
+          incomeTransactionId: salary.id,
+          createdAt: now,
+        ),
+      );
+  await db
+      .into(db.flowEntries)
+      .insert(
+        FlowEntriesCompanion.insert(
+          profileId: pid,
+          trackerId: tracker,
+          purposeId: await purpose('Mother'),
+          transactionId: Value(given.id),
+          createdAt: now,
+        ),
+      );
+  await db
+      .into(db.flowEntries)
+      .insert(
+        FlowEntriesCompanion.insert(
+          profileId: pid,
+          trackerId: tracker,
+          purposeId: await purpose('Saving'),
+          amountMinor: const Value(500000),
+          entryDate: const Value('2026-12-27'),
+          createdAt: now,
+        ),
+      );
+}
+
 void main() {
   late AppDatabase db;
-  late TrackerRepository repo;
-  late TransactionRepository txns;
-  late int pid, bank, bkash, food, salary, tracker, mother, budget;
+  late PayRepository repo;
+  late int pid, salary, business, tax, sheet;
 
   setUp(() async {
     db = AppDatabase.memory();
-    repo = TrackerRepository(db);
-    txns = TransactionRepository(db);
+    repo = PayRepository(db);
     pid = await addProfile(db, 'Home');
-    bank = await addAccount(db, pid, 'Bank');
-    bkash = await addAccount(db, pid, 'bKash');
-    food = await addCategory(db, pid, 'Family');
-    salary = (await txns.createIncome(
-      profileId: pid,
-      accountId: bank,
-      incomeSource: 'Salary',
-      amountMinor: 9000000,
-      date: '2026-12-26',
-    )).id;
-    tracker = await repo.track(pid, salary);
-    mother = await repo.addPurpose(pid, 'Mother');
-    budget = await repo.addPurpose(pid, 'Budget', isSetAside: true);
+    sheet = await repo.addSheet(pid, 'Personal');
+    salary = await repo.addHead(pid, 'Salary', isDeduction: false);
+    business = await repo.addHead(pid, 'Business', isDeduction: false);
+    tax = await repo.addHead(pid, 'Tax', isDeduction: true);
   });
 
   tearDown(() => db.close());
 
-  Future<int> remaining() async =>
-      (await repo.watchTrackers(pid, id: tracker).first).single.remainingMinor;
-
-  Future<void> setAside([int amount = 500000]) => repo.addSetAside(
+  Future<int> add(
+    int head,
+    int amount, {
+    String date = '2027-01-05',
+    String? party,
+    int? into,
+  }) => repo.addEntry(
     profileId: pid,
-    trackerId: tracker,
-    purposeId: budget,
+    sheetId: into ?? sheet,
+    headId: head,
     amountMinor: amount,
-    date: '2026-12-27',
+    date: date,
+    party: party,
   );
 
-  Future<void> give({int? categoryId, int? to, int amount = 1000000}) =>
-      repo.addSpending(
-        profileId: pid,
-        trackerId: tracker,
-        purposeId: mother,
-        accountId: bank,
-        categoryId: categoryId,
-        toAccountId: to,
-        amountMinor: amount,
-        date: '2026-12-27',
-        note: 'monthly',
-      );
+  Future<List<PayEntry>> entries() => repo.watchEntries(pid).first;
 
-  test(
-    'salary flow: set aside, expense and transfer reduce remaining',
-    () async {
-      await setAside();
-      await give(categoryId: food);
-      await give(to: bkash, amount: 2000000);
+  test('two salaries in one month are both counted', () async {
+    await add(salary, 5000000, party: 'Acme');
+    await add(salary, 3000000, date: '2027-01-20', party: 'Globex');
+    await add(business, 100000, date: '2027-02-01');
+    await add(tax, 400000, party: 'acme');
 
-      expect(await remaining(), 5500000);
-      final entries = await repo.watchEntries(pid, tracker).first;
-      expect(entries.map((e) => e.amountMinor), [500000, 1000000, 2000000]);
-      expect(entries.map((e) => e.isSetAside), [true, false, false]);
-      expect(entries.last.isTransfer, isTrue);
-      expect(entries[1].note, 'monthly');
-      // Set aside created no transaction; the other two did.
-      final all = await db.select(db.financialTransactions).get();
-      expect(all.map((t) => t.type), ['income', 'expense', 'transfer']);
-      expect(await repo.lastCategoryFor(pid, mother), food);
-    },
-  );
-
-  test('editing or deleting the transaction flows through', () async {
-    await give(categoryId: food);
-    final txn = (await repo.watchEntries(pid, tracker).first).single;
-
-    await txns.updateExpense(
-      profileId: pid,
-      id: txn.transactionId!,
-      accountId: bank,
-      categoryId: food,
-      amountMinor: 1500000,
-      date: '2026-12-28',
+    final all = await entries();
+    final january = all.where(
+      (e) => PayPeriod.monthOf(DateTime(2027, 1)).contains(e.date),
     );
-    expect(await remaining(), 7500000);
-
-    await txns.softDelete(pid, txn.transactionId!);
-    expect(await remaining(), 9000000);
-    expect(await repo.watchEntries(pid, tracker).first, isEmpty);
+    final totals = PayTotals(january);
+    expect(totals.earningMinor, 8000000);
+    expect(totals.deductionMinor, 400000);
+    expect(totals.netMinor, 7600000);
+    expect(PayTotals(all).earningMinor, 8100000);
+    final bySource = sumBy(
+      january.where((e) => !e.isDeduction),
+      (e) => e.party,
+    );
+    expect(bySource.map((e) => '${e.key} ${e.value}'), [
+      'Acme 5000000',
+      'Globex 3000000',
+    ]);
+    // Nothing else in the app is touched.
+    expect(await db.select(db.financialTransactions).get(), isEmpty);
   });
 
-  test('removing an entry soft deletes its expense', () async {
-    await give(categoryId: food);
-    final entry = (await repo.watchEntries(pid, tracker).first).single;
-    await repo.removeEntry(pid, entry.id);
-
-    expect(await remaining(), 9000000);
-    final txn = await txns.getById(pid, entry.transactionId!);
-    expect(txn!.isDeleted, isTrue);
+  test('periods', () {
+    const jan = PayPeriod(PayRange.month, 2027, 1);
+    expect(jan.shift(-1).prefix, '2026-12');
+    expect(jan.withRange(PayRange.year).shift(1).prefix, '2028');
+    expect(jan.withRange(PayRange.all).contains('1999-01-01'), isTrue);
   });
 
-  test('a failed expense leaves no entry behind', () async {
-    await expectLater(give(categoryId: 999), throwsA(isA<AppException>()));
-    expect(await db.select(db.flowEntries).get(), isEmpty);
-    expect(await db.select(db.financialTransactions).get(), hasLength(1));
+  test('edit, remove and restore', () async {
+    final id = await add(salary, 100);
+    await repo.updateEntry(
+      profileId: pid,
+      entryId: id,
+      sheetId: sheet,
+      headId: business,
+      amountMinor: 200,
+      date: '2027-01-06',
+      party: '  ',
+    );
+    var e = (await entries()).single;
+    expect((e.headName, e.amountMinor, e.party), ('Business', 200, null));
+
+    await repo.removeEntry(pid, id);
+    expect(await entries(), isEmpty);
+    expect(await db.select(db.payEntries).get(), hasLength(1));
+    await repo.restoreEntry(pid, id);
+    e = (await entries()).single;
+    expect(e.id, id);
   });
 
-  test('rules: income only, matching kind, unique names', () async {
-    await give(categoryId: food);
-    final expense = (await repo.watchEntries(pid, tracker).first).single;
+  test('validation and unique names per kind', () async {
+    await expectLater(add(salary, 0), throwsA(isA<ValidationException>()));
     await expectLater(
-      repo.track(pid, expense.transactionId!),
+      add(salary, 1, date: 'x'),
       throwsA(isA<ValidationException>()),
     );
-    await expectLater(give(), throwsA(isA<ValidationException>()));
     await expectLater(
-      repo.addPurpose(pid, ' mother '),
+      repo.addHead(pid, ' salary ', isDeduction: false),
       throwsA(isA<DuplicateNameException>()),
     );
+    await repo.addHead(pid, 'Salary', isDeduction: true);
+    final id = await add(salary, 1);
+    await expectLater(
+      repo.updateEntry(
+        profileId: pid,
+        entryId: id,
+        sheetId: sheet,
+        headId: tax,
+        amountMinor: 1,
+        date: '2027-01-01',
+      ),
+      throwsA(isA<ValidationException>()),
+    );
   });
 
-  test('tracking twice reuses the tracker; stop hides it', () async {
-    expect(await repo.track(pid, salary), tracker);
-    expect(await repo.watchTrackableIncomes(pid).first, isEmpty);
-
-    await repo.stopTracking(pid, tracker);
-    expect(await repo.watchTrackers(pid).first, isEmpty);
-    expect(await repo.watchTrackableIncomes(pid).first, hasLength(1));
-    expect(await repo.track(pid, salary), tracker);
+  test('inactive types and sheets keep entries but take no new ones', () async {
+    final id = await add(salary, 100);
+    await repo.setHeadActive(pid, salary, false);
+    await repo.setSheetActive(pid, sheet, false);
+    expect((await entries()).single.headName, 'Salary');
+    final refused = throwsA(isA<ValidationException>());
+    await expectLater(add(business, 1), refused);
+    await expectLater(add(salary, 1), refused);
+    // The old entry can still be corrected.
+    await repo.updateEntry(
+      profileId: pid,
+      entryId: id,
+      sheetId: sheet,
+      headId: salary,
+      amountMinor: 200,
+      date: '2027-01-05',
+    );
+    await repo.setSheetActive(pid, sheet, true);
+    await add(business, 1);
   });
 
-  test('another profile cannot reach the tracker', () async {
+  test('sheets are separate until merged', () async {
+    final company = await repo.addSheet(pid, 'Company');
+    await expectLater(
+      repo.addSheet(pid, ' company '),
+      throwsA(isA<DuplicateNameException>()),
+    );
+    await add(salary, 100);
+    await add(salary, 300, into: company);
+    final removed = await add(tax, 50, into: company);
+    await repo.removeEntry(pid, removed);
+
+    await repo.mergeSheets(pid, company, sheet);
+    await repo.restoreEntry(pid, removed);
+    final all = await entries();
+    expect(all.map((e) => e.sheetId).toSet(), {sheet});
+    expect(PayTotals(all).netMinor, 350);
+    final sheets = await repo.watchSheets(pid).first;
+    expect(sheets.map((s) => (s.name, s.isActive)), [
+      ('Personal', true),
+      ('Company', false),
+    ]);
+    await expectLater(
+      repo.mergeSheets(pid, sheet, sheet),
+      throwsA(isA<ValidationException>()),
+    );
     final other = await addProfile(db, 'Other');
     await expectLater(
-      repo.track(other, salary),
+      repo.mergeSheets(other, sheet, company),
       throwsA(isA<NotFoundException>()),
     );
-    await expectLater(
-      repo.stopTracking(other, tracker),
-      throwsA(isA<NotFoundException>()),
-    );
-    await expectLater(
-      repo.addSetAside(
-        profileId: other,
-        trackerId: tracker,
-        purposeId: budget,
-        amountMinor: 1,
-        date: '2026-12-27',
-      ),
-      throwsA(isA<NotFoundException>()),
-    );
-    expect(await repo.watchTrackers(other).first, isEmpty);
   });
 
-  test('backup round trip keeps trackers; bad link is rejected', () async {
-    await setAside();
-    await give(categoryId: food);
-    final dir = Directory.systemTemp.createTempSync('mybudget_tracker_');
+  test('another profile cannot reach entries or types', () async {
+    final id = await add(salary, 100);
+    final other = await addProfile(db, 'Other');
+    expect(await repo.watchEntries(other).first, isEmpty);
+    expect(await repo.watchHeads(other).first, isEmpty);
+    final notFound = throwsA(isA<NotFoundException>());
+    await expectLater(repo.removeEntry(other, id), notFound);
+    await expectLater(repo.renameHead(other, salary, 'X'), notFound);
+    await expectLater(
+      repo.addEntry(
+        profileId: other,
+        sheetId: sheet,
+        headId: salary,
+        amountMinor: 1,
+        date: '2027-01-01',
+      ),
+      notFound,
+    );
+    await expectLater(
+      db
+          .into(db.payEntries)
+          .insert(
+            PayEntriesCompanion.insert(
+              profileId: other,
+              sheetId: sheet,
+              headId: salary,
+              amountMinor: 1,
+              entryDate: '2027-01-01',
+              createdAt: DateTime(2027),
+            ),
+          ),
+      throwsA(anything),
+    );
+  });
+
+  BackupService backups() {
+    final dir = Directory.systemTemp.createTempSync('mybudget_pay_');
     addTearDown(() => dir.deleteSync(recursive: true));
-    final service = BackupService(db, backupsDirectory: dir);
+    return BackupService(db, backupsDirectory: dir);
+  }
+
+  test('backup round trip; bad type link is rejected', () async {
+    await add(salary, 100, party: 'Acme');
+    final service = backups();
     final text = await service.exportJson();
 
-    await db.customStatement('DELETE FROM flow_entries');
+    await db.customStatement('DELETE FROM pay_entries');
     await service.restore(text);
-    expect(await remaining(), 7500000);
+    expect((await entries()).single.party, 'Acme');
 
     final j = jsonDecode(text) as Map<String, dynamic>;
-    ((j['tables'] as Map)['flow_trackers'] as List)
-            .first['income_transaction_id'] =
-        999;
+    ((j['tables'] as Map)['pay_entries'] as List).first['head_id'] = 999;
     expect(service.validate(jsonEncode(j)).isValid, isFalse);
   });
 
-  test('upgrades a v10 database', () async {
-    final dir = Directory.systemTemp.createTempSync('mybudget_v11_');
+  test('restoring an older backup copies the salary tracker', () async {
+    await db.customStatement('DELETE FROM pay_heads');
+    await db.customStatement('DELETE FROM pay_sheets');
+    await _addLegacyTracker(db, pid);
+    final service = backups();
+    final j = jsonDecode(await service.exportJson()) as Map<String, dynamic>;
+    j['version'] = 9;
+    j['schemaVersion'] = 11;
+    (j['tables'] as Map)
+      ..remove('pay_sheets')
+      ..remove('pay_heads')
+      ..remove('pay_entries');
+
+    await service.restore(jsonEncode(j));
+    _expectCopied(await entries());
+  });
+
+  test('upgrading a v11 database copies the salary tracker', () async {
+    final dir = Directory.systemTemp.createTempSync('mybudget_v12_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final file = File('${dir.path}/db.sqlite');
     final old = AppDatabase(NativeDatabase(file));
-    await addProfile(old, 'Kept');
-    for (final table in ['flow_entries', 'flow_trackers', 'flow_purposes']) {
-      await old.customStatement('DROP TABLE $table');
-    }
-    await old.customStatement('PRAGMA user_version = 10');
+    final profile = await addProfile(old, 'Kept');
+    await _addLegacyTracker(old, profile);
+    await old.customStatement('DROP TABLE pay_entries');
+    await old.customStatement('DROP TABLE pay_heads');
+    await old.customStatement('DROP TABLE pay_sheets');
+    await old.customStatement('PRAGMA user_version = 11');
     await old.close();
 
     final upgraded = AppDatabase(NativeDatabase(file));
     addTearDown(upgraded.close);
-    final profile = await upgraded
-        .select(upgraded.financialProfiles)
-        .getSingle();
-    await TrackerRepository(upgraded).addPurpose(profile.id, 'Rent');
-    expect(await upgraded.select(upgraded.flowPurposes).get(), hasLength(1));
+    _expectCopied(await PayRepository(upgraded).watchEntries(profile).first);
+    expect(
+      await upgraded.select(upgraded.financialTransactions).get(),
+      hasLength(2),
+    );
   });
+}
+
+void _expectCopied(List<PayEntry> copied) {
+  expect(copied.map((e) => e.sheetName).toSet(), {'Acme 2026-12-26'});
+  expect(
+    [
+      for (final e in copied)
+        (e.headName, e.isDeduction, e.amountMinor, e.date, e.party),
+    ],
+    [
+      ('Mother', true, 1000000, '2026-12-28', null),
+      ('Saving', true, 500000, '2026-12-27', null),
+      ('Salary', false, 9000000, '2026-12-26', 'Acme'),
+    ],
+  );
 }

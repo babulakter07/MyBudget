@@ -49,8 +49,8 @@ const _bill =
     "VALUES (1,1,1,'2026-03','2026-03-05','2026-03-25',100000,5000,1,$_ts,$_ts)";
 
 void main() {
-  test('schema version is 10', () {
-    expect(AppDatabase.currentSchemaVersion, 11);
+  test('schema version is 12', () {
+    expect(AppDatabase.currentSchemaVersion, 12);
   });
 
   test('v5 -> v6 creates loan and credit card tables, keeps data', () async {

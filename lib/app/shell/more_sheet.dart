@@ -9,7 +9,7 @@ import '../../l10n/l10n.dart';
 Future<void> showMoreSheet(BuildContext context) {
   final l = context.l10n;
   final items = <(IconData, String, String)>[
-    (Icons.route_outlined, l.trackerTitle, '/tracker'),
+    (Icons.payments_outlined, l.trackerTitle, '/tracker'),
     (
       Icons.schedule_outlined,
       l.notificationsViewSchedule,

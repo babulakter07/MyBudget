@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/l10n.dart';
 import '../app_constants.dart';
@@ -95,6 +96,43 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          _SectionTitle(l10n.appShellAboutFeatures, theme),
+          for (final (icon, text) in [
+            (Icons.wifi_off, l10n.appShellAboutFeature1),
+            (Icons.phone_android, l10n.appShellAboutFeature2),
+            (Icons.lock_outline, l10n.appShellAboutFeature3),
+            (Icons.tune, l10n.appShellAboutFeature4),
+            (Icons.people_outline, l10n.appShellAboutFeature5),
+            (Icons.notifications_active_outlined, l10n.appShellAboutFeature6),
+            (Icons.payments_outlined, l10n.appShellAboutFeature7),
+            (Icons.backup_outlined, l10n.appShellAboutFeature8),
+          ])
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icon, size: 22, color: scheme.primary),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(text)),
+                ],
+              ),
+            ),
+          const SizedBox(height: 16),
+          _SectionTitle(l10n.appShellAboutHelp, theme),
+          _LinkTile(
+            icon: Icons.menu_book_outlined,
+            label: l10n.appShellAboutManual,
+            url: AppConstants.manualUrl(
+              Localizations.localeOf(context).languageCode,
+            ),
+          ),
+          _LinkTile(
+            icon: Icons.privacy_tip_outlined,
+            label: l10n.appShellAboutPrivacy,
+            url: AppConstants.privacyUrl,
+          ),
+          const SizedBox(height: 16),
           _SectionTitle(l10n.appShellAboutContact, theme),
           Text(l10n.appShellAboutFeedback),
           const SizedBox(height: 8),
@@ -136,7 +174,43 @@ class _SectionTitle extends StatelessWidget {
   );
 }
 
-/// Tap to copy (keeps the app free of extra link-launching dependencies).
+/// Opens a web page in the browser; copies the address if nothing can open it.
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({required this.icon, required this.label, required this.url});
+  final IconData icon;
+  final String label;
+  final String url;
+
+  Future<void> _open(BuildContext context) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } on PlatformException {
+      opened = false;
+    }
+    if (opened) return;
+    await Clipboard.setData(ClipboardData(text: url));
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.appShellAboutCopied(label))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: Icon(icon),
+    title: Text(label),
+    trailing: const Icon(Icons.open_in_new, size: 18),
+    onTap: () => _open(context),
+  );
+}
+
+/// Tap to copy.
 class _CopyTile extends StatelessWidget {
   const _CopyTile({
     required this.icon,

@@ -41,7 +41,16 @@
   "appShellAboutEmail": "Email",
   "appShellAboutTapToCopy": "Tap the email address to copy it",
   "appShellAboutVersion": "Version {version} (build {build})",
-  "@appShellAboutVersion": {"placeholders": {"version": {"type": "String"}, "build": {"type": "int"}}},
+  "@appShellAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
   "appShellAboutCopied": "{label} copied",
   "@appShellAboutCopied": {
     "placeholders": {
@@ -51,5 +60,17 @@
     }
   },
   "appShellMore": "More",
-  "appShellSectionOperations": "Operations"
+  "appShellSectionOperations": "Operations",
+  "appShellAboutHelp": "Help",
+  "appShellAboutManual": "User manual",
+  "appShellAboutPrivacy": "Privacy policy",
+  "appShellAboutFeatures": "Key features",
+  "appShellAboutFeature1": "Works fully offline. No sign-in, no ads.",
+  "appShellAboutFeature2": "Your data stays on your phone. The app has no internet access, so it cannot upload it.",
+  "appShellAboutFeature3": "App lock with PIN or fingerprint. Screenshots are blocked.",
+  "appShellAboutFeature4": "Your own categories, cost items, accounts and ledgers.",
+  "appShellAboutFeature5": "Separate profiles for you and your family on one phone.",
+  "appShellAboutFeature6": "Reminders for loans, DPS, fixed deposits, card bills, debts and budgets.",
+  "appShellAboutFeature7": "Salary and other earnings in one sheet or many.",
+  "appShellAboutFeature8": "Password-protected backups, and PDF or CSV reports."
 }

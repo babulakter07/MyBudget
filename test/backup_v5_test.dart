@@ -107,13 +107,13 @@ void main() {
 
   group('multi-currency backup', () {
     test('versions', () {
-      expect(backupFormatVersion, 9);
+      expect(backupFormatVersion, 10);
     });
 
     test('export carries rates and original_* columns', () async {
       final j = await export();
-      expect(j['version'], 9);
-      expect(j['schemaVersion'], 11);
+      expect(j['version'], 10);
+      expect(j['schemaVersion'], 12);
       expect(rates(j), hasLength(2));
       expect(txns(j)[0]['original_currency'], 'USD');
       expect(txns(j)[2]['original_currency'], isNull);
@@ -200,15 +200,15 @@ void main() {
       );
     });
 
-    test('version 10 is rejected as newer', () async {
+    test('version 11 is rejected as newer', () async {
       final j = await export();
-      j['version'] = 10;
+      j['version'] = 11;
       expectInvalid(j, 'newer version');
     });
 
-    test('schema 12 is rejected', () async {
+    test('schema 13 is rejected', () async {
       final j = await export();
-      j['schemaVersion'] = 12;
+      j['schemaVersion'] = 13;
       expectInvalid(j, 'schema');
     });
 

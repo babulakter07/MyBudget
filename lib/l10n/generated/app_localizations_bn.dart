@@ -95,8 +95,51 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appShellAboutEmail => 'ইমেইল';
 
   @override
+  String get appShellAboutFeature1 =>
+      'পুরোপুরি অফলাইনে চলে। সাইন-ইন ও বিজ্ঞাপন নেই।';
+
+  @override
+  String get appShellAboutFeature2 =>
+      'আপনার তথ্য আপনার ফোনেই থাকে। অ্যাপের ইন্টারনেট অনুমতি নেই, তাই এটি তথ্য আপলোড করতে পারে না।';
+
+  @override
+  String get appShellAboutFeature3 =>
+      'PIN বা আঙুলের ছাপ দিয়ে অ্যাপ লক। স্ক্রিনশট বন্ধ।';
+
+  @override
+  String get appShellAboutFeature4 =>
+      'নিজের ইচ্ছামতো ক্যাটাগরি, খরচের আইটেম, অ্যাকাউন্ট ও লেজার।';
+
+  @override
+  String get appShellAboutFeature5 =>
+      'এক ফোনে আপনার ও পরিবারের জন্য আলাদা প্রোফাইল।';
+
+  @override
+  String get appShellAboutFeature6 =>
+      'ঋণ, DPS, ফিক্সড ডিপোজিট, কার্ড বিল, ধার ও বাজেটের রিমাইন্ডার।';
+
+  @override
+  String get appShellAboutFeature7 => 'বেতন ও অন্যান্য আয় এক বা একাধিক শিটে।';
+
+  @override
+  String get appShellAboutFeature8 =>
+      'পাসওয়ার্ড দিয়ে সুরক্ষিত ব্যাকআপ, আর PDF বা CSV রিপোর্ট।';
+
+  @override
+  String get appShellAboutFeatures => 'প্রধান বৈশিষ্ট্য';
+
+  @override
   String get appShellAboutFeedback =>
       'কোনো সমস্যায় পড়েছেন, বা অ্যাপটি আরও ভালো করার কোনো পরামর্শ আছে? নির্দ্বিধায় আমাকে ইমেইল করুন। আপনার মতামত সবসময় স্বাগত।';
+
+  @override
+  String get appShellAboutHelp => 'সাহায্য';
+
+  @override
+  String get appShellAboutManual => 'ব্যবহার নির্দেশিকা';
+
+  @override
+  String get appShellAboutPrivacy => 'গোপনীয়তা নীতি';
 
   @override
   String get appShellAboutRole => 'সফটওয়্যার ইঞ্জিনিয়ার';
@@ -4657,142 +4700,186 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get trackerAdd => 'একটি আয় ট্র্যাক করুন';
+  String get trackerActivate => 'সক্রিয় করুন';
 
   @override
-  String get trackerAddEntry => 'এন্ট্রি যোগ করুন';
+  String get trackerActive => 'সক্রিয়';
+
+  @override
+  String get trackerAdd => 'যোগ';
+
+  @override
+  String get trackerAllSheets => 'সব শিট একসাথে';
+
+  @override
+  String get trackerAllTime => 'সব';
 
   @override
   String get trackerAmount => 'পরিমাণ';
 
   @override
-  String get trackerByPurpose => 'উদ্দেশ্য অনুযায়ী';
+  String get trackerBalance => 'বাকি';
 
   @override
-  String get trackerCategory => 'ক্যাটাগরি';
+  String get trackerByHead => 'ধরন অনুযায়ী';
 
   @override
-  String get trackerChooseAll => 'সবগুলো ঘর পূরণ করুন।';
+  String get trackerByMonth => 'মাস অনুযায়ী';
 
   @override
-  String get trackerChooseIncome => 'একটি আয় বেছে নিন';
+  String get trackerByPaidTo => 'প্রাপক অনুযায়ী';
 
   @override
-  String get trackerCommonBudget => 'বাজেট';
+  String get trackerBySheet => 'শিট অনুযায়ী';
 
   @override
-  String get trackerCommonMother => 'মা';
+  String get trackerBySource => 'উৎস অনুযায়ী';
+
+  @override
+  String get trackerChooseHead => 'একটি ধরন বেছে নিন।';
+
+  @override
+  String get trackerChooseSheet => 'একটি শিট বেছে নিন।';
+
+  @override
+  String get trackerCommonBonus => 'বোনাস';
+
+  @override
+  String get trackerCommonBusiness => 'ব্যবসা';
+
+  @override
+  String get trackerCommonCompany => 'প্রতিষ্ঠানের আয়';
+
+  @override
+  String get trackerCommonInterest => 'সুদ';
+
+  @override
+  String get trackerCommonLoan => 'ঋণের কিস্তি';
+
+  @override
+  String get trackerCommonPersonal => 'ব্যক্তিগত আয়';
+
+  @override
+  String get trackerCommonProvidentFund => 'প্রভিডেন্ট ফান্ড';
 
   @override
   String get trackerCommonRent => 'ভাড়া';
 
   @override
-  String get trackerCommonWife => 'স্ত্রী';
+  String get trackerCommonRentIncome => 'ভাড়া আয়';
+
+  @override
+  String get trackerCommonSalary => 'বেতন';
+
+  @override
+  String get trackerCommonTax => 'কর';
 
   @override
   String get trackerDate => 'তারিখ';
 
   @override
+  String get trackerDeactivate => 'নিষ্ক্রিয় করুন';
+
+  @override
+  String get trackerDeduction => 'কর্তন';
+
+  @override
   String get trackerEditEntry => 'এন্ট্রি সম্পাদনা';
 
   @override
-  String get trackerEmpty =>
-      'এখনও কিছু ট্র্যাক করা হয়নি। বেতন আয় হিসেবে যোগ করুন, তারপর \"একটি আয় ট্র্যাক করুন\" চাপুন।';
+  String get trackerEntries => 'এন্ট্রিসমূহ';
 
   @override
-  String get trackerEntries => 'কোথায় গেল';
+  String get trackerHead => 'ধরন';
 
   @override
-  String get trackerFromAccount => 'যে অ্যাকাউন্ট থেকে';
+  String get trackerHeads => 'ধরনসমূহ';
 
   @override
-  String get trackerHidden => 'লুকানো';
+  String get trackerInactive => 'নিষ্ক্রিয়';
 
   @override
-  String get trackerHide => 'লুকান';
-
-  @override
-  String get trackerIncome => 'আয়';
+  String get trackerInactiveSheets => 'নিষ্ক্রিয় শিট';
 
   @override
   String get trackerInvalidAmount => 'সঠিক পরিমাণ লিখুন।';
 
   @override
-  String get trackerMoved => 'অ্যাকাউন্টে সরানো';
+  String get trackerMerge => 'অন্য শিটে একত্র করুন';
 
   @override
-  String get trackerNewPurpose => 'নতুন উদ্দেশ্য';
+  String get trackerMergeMessage =>
+      'এই শিটের সব এন্ট্রি আপনার বেছে নেওয়া শিটে চলে যাবে এবং এই শিটটি নিষ্ক্রিয় হবে। এটি নিজে থেকে ফেরানো যাবে না।';
 
   @override
-  String get trackerNoEntries =>
-      'এখনও কোনো এন্ট্রি নেই। \"এন্ট্রি যোগ করুন\" চাপুন।';
+  String get trackerMonth => 'মাস';
 
   @override
-  String get trackerNoIncome =>
-      'ট্র্যাক করার মতো কোনো আয় নেই। আগে \"যোগ\" ট্যাবে আয় যোগ করুন।';
+  String get trackerNewDeduction => 'নতুন কর্তনের ধরন';
 
   @override
-  String get trackerNoPurposes =>
-      'মা, স্ত্রী, ভাড়া বা বাজেটের মতো উদ্দেশ্য যোগ করুন।';
+  String get trackerNewEarning => 'নতুন যোগের ধরন';
 
   @override
-  String get trackerNotFound => 'এই ট্র্যাকারটি পাওয়া যায়নি।';
+  String get trackerNewHead => 'নতুন ধরন';
+
+  @override
+  String get trackerNewSheet => 'নতুন শিট';
+
+  @override
+  String get trackerNext => 'পরের';
+
+  @override
+  String get trackerNoEntries => 'এই সময়ে কিছু নেই।';
+
+  @override
+  String get trackerNoSheets =>
+      'আগে একটি শিট বানান: সবকিছুর জন্য একটি, বা প্রতিটি উৎসের জন্য একটি।';
 
   @override
   String get trackerNote => 'নোট';
 
   @override
-  String get trackerPurpose => 'উদ্দেশ্য';
+  String get trackerPaidTo => 'কাকে দিলেন (ঐচ্ছিক)';
 
   @override
-  String get trackerPurposes => 'উদ্দেশ্যসমূহ';
+  String get trackerPrevious => 'আগের';
 
   @override
-  String get trackerReceived => 'প্রাপ্ত';
+  String get trackerReceivedFrom => 'প্রতিষ্ঠান বা উৎস (ঐচ্ছিক)';
 
   @override
-  String get trackerRemaining => 'বাকি';
+  String get trackerRemove => 'এন্ট্রি সরান';
 
   @override
-  String get trackerRemoveLinked =>
-      'এর সাথে যুক্ত খরচ বা ট্রান্সফারও মুছে যাবে, ফলে ব্যালেন্স ও বাজেট আগের অবস্থায় ফিরবে।';
+  String get trackerRemoved => 'এন্ট্রি সরানো হয়েছে।';
 
   @override
-  String get trackerRemoveSetAside => 'এই এন্ট্রিটি সরাবেন?';
+  String get trackerRenameHead => 'ধরনের নাম বদলান';
 
   @override
-  String get trackerRemoveTitle => 'এন্ট্রি সরান';
+  String get trackerRenameSheet => 'শিটের নাম বদলান';
 
   @override
-  String get trackerRenamePurpose => 'উদ্দেশ্যের নাম বদলান';
+  String get trackerSheet => 'শিট';
 
   @override
-  String get trackerSetAside => 'আলাদা রাখা';
+  String get trackerSheetName => 'শিটের নাম';
 
   @override
-  String get trackerSetAsideSwitch => 'শুধু আলাদা করে রাখা (খরচ নয়)';
+  String get trackerSheetNotFound => 'এই শিটটি পাওয়া যায়নি।';
 
   @override
-  String get trackerShow => 'দেখান';
+  String get trackerThisMonth => 'এ মাসের আয়';
 
   @override
-  String get trackerSpent => 'খরচ';
+  String get trackerTitle => 'আয় ও কর্তন';
 
   @override
-  String get trackerStop => 'ট্র্যাকিং বন্ধ করুন';
+  String get trackerUndo => 'ফিরিয়ে আনুন';
 
   @override
-  String get trackerStopMessage =>
-      'আয় ও খরচগুলো থেকে যাবে। শুধু এই তালিকাটি লুকানো হবে।';
-
-  @override
-  String get trackerTitle => 'বেতন ট্র্যাকার';
-
-  @override
-  String get trackerToAccount => 'যে অ্যাকাউন্টে';
-
-  @override
-  String get trackerUsed => 'খরচ হয়েছে';
+  String get trackerYear => 'বছর';
 
   @override
   String get transactionsAccount => 'হিসাব';

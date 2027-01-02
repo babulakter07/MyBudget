@@ -70,7 +70,7 @@ shown. Read the current wording during signup and use an email you are happy to 
 ## 3. Prepare the app
 
 ### 3.1 Decide the package name now
-The app ID is `com.mybudget.my_budget`. **It can never be changed after the first upload.** If you want a
+The app ID is `com.babulakter.mybudget`. **It can never be changed after the first upload.** If you want a
 different one (for example one based on your own domain), change it before step 4.
 
 ### 3.2 Create your signing key (once)
@@ -120,7 +120,7 @@ Export a backup, uninstall the test app, install from Play, then restore.
 
 ### 3.4 Test on a real phone
 Not yet tested on hardware: fingerprint lock, notifications, camera and photo picker, home screen shortcuts,
-backup folder. Also check backup and restore, PDF/CSV export and the salary tracker.
+backup folder. Also check backup and restore, PDF/CSV export and Earnings & deductions.
 
 ---
 
@@ -139,7 +139,7 @@ A free app cannot later be made paid.
 Ready to upload: `docs/playstore_icon_512.png` and `docs/playstore_feature_graphic.png` (draft; change
 the wording in `tool/make_feature_graphic.py` and run it again).
 
-Suggested screenshots: Home, Add transaction, Budget, Salary tracker, Reports, Bangla view.
+Suggested screenshots: Home, Add transaction, Budget, Earnings & deductions, Reports, Bangla view.
 Use made-up data, never your real finances. The app blocks screenshots on the phone (`FLAG_SECURE`), so
 capture them from a test build with that flag turned off, and turn it back on before the release build.
 
@@ -156,7 +156,7 @@ capture them from a test build with that flag turned off, and turn it back on be
 >
 > - Record income, expenses and transfers
 > - Monthly and category budgets with alerts
-> - Salary tracker: see where each salary went and what is left
+> - Earnings & deductions: see what you earned, what was spent and what is left
 > - Cash, bank and mobile wallet balances
 > - Loans, credit cards, fixed deposits, DPS and debts
 > - Recurring entries and reminders

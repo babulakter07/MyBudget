@@ -31,5 +31,5 @@ Toolchain: `export PATH=/c/flutter/bin:$PATH` (Flutter 3.50, Android SDK `C:\And
 ## 6. Play Store checklist
 - Custom launcher icon (replace `android/app/src/main/res/mipmap-*`), 512x512 store icon, feature graphic, screenshots, short and full description.
 - Privacy policy URL, data-safety form (the app is fully offline and collects nothing), content rating, target audience.
-- Bump `versionCode` in `pubspec.yaml` (`version: x.y.z+N`) for every upload. Application ID `com.mybudget.my_budget` is permanent once published.
+- Bump `versionCode` in `pubspec.yaml` (`version: x.y.z+N`) for every upload. Application ID `com.babulakter.mybudget` is permanent once published.
 - Test on a real device first: add transactions, ledger, report PDF/CSV export, backup and restore, automatic backup (Android may delay WorkManager; never promise exact times).

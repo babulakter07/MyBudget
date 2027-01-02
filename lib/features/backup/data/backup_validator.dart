@@ -8,7 +8,7 @@ import 'backup_paths.dart';
 import 'backup_schema.dart';
 
 /// Highest database schema version this build can restore.
-const int maxSupportedSchemaVersion = 11;
+const int maxSupportedSchemaVersion = 12;
 
 /// Pure validation of a backup file (no database access). Mirrors every
 /// constraint the database enforces so a bad file is rejected *before* any
@@ -1000,6 +1000,41 @@ class BackupValidator {
         err('$label: a linked entry cannot carry its own amount or date.');
       } else if (linked != null && linked['type'] == 'income') {
         err('$label: an entry cannot link to an income.');
+      }
+    }
+
+    seen = {};
+    for (final r in rows['pay_sheets']!) {
+      profileRef('pay_sheets', r);
+      final n = r['name'] as String;
+      if (n.isEmpty || n.length > 60) {
+        err('pay_sheets id ${r['id']}: name must be 1-60 characters.');
+      }
+      unique('pay_sheets', seen, '${r['profile_id']}|${_nocase(n)}', r['id']!);
+    }
+
+    seen = {};
+    for (final r in rows['pay_heads']!) {
+      profileRef('pay_heads', r);
+      final n = r['name'] as String;
+      if (n.isEmpty || n.length > 40) {
+        err('pay_heads id ${r['id']}: name must be 1-40 characters.');
+      }
+      unique(
+        'pay_heads',
+        seen,
+        '${r['profile_id']}|${r['is_deduction']}|${_nocase(n)}',
+        r['id']!,
+      );
+    }
+
+    for (final r in rows['pay_entries']!) {
+      profileRef('pay_entries', r);
+      ref('pay_entries', r, 'sheet_id', 'pay_sheets');
+      ref('pay_entries', r, 'head_id', 'pay_heads');
+      if ((r['amount_minor'] as int) <= 0 ||
+          !dateRe(r['entry_date'] as String)) {
+        err('pay_entries id ${r['id']}: needs a positive amount and a date.');
       }
     }
 

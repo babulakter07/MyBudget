@@ -254,11 +254,83 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get appShellAboutEmail;
 
+  /// No description provided for @appShellAboutFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Works fully offline. No sign-in, no ads.'**
+  String get appShellAboutFeature1;
+
+  /// No description provided for @appShellAboutFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on your phone. The app has no internet access, so it cannot upload it.'**
+  String get appShellAboutFeature2;
+
+  /// No description provided for @appShellAboutFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock with PIN or fingerprint. Screenshots are blocked.'**
+  String get appShellAboutFeature3;
+
+  /// No description provided for @appShellAboutFeature4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own categories, cost items, accounts and ledgers.'**
+  String get appShellAboutFeature4;
+
+  /// No description provided for @appShellAboutFeature5.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate profiles for you and your family on one phone.'**
+  String get appShellAboutFeature5;
+
+  /// No description provided for @appShellAboutFeature6.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for loans, DPS, fixed deposits, card bills, debts and budgets.'**
+  String get appShellAboutFeature6;
+
+  /// No description provided for @appShellAboutFeature7.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary and other earnings in one sheet or many.'**
+  String get appShellAboutFeature7;
+
+  /// No description provided for @appShellAboutFeature8.
+  ///
+  /// In en, this message translates to:
+  /// **'Password-protected backups, and PDF or CSV reports.'**
+  String get appShellAboutFeature8;
+
+  /// No description provided for @appShellAboutFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Key features'**
+  String get appShellAboutFeatures;
+
   /// No description provided for @appShellAboutFeedback.
   ///
   /// In en, this message translates to:
   /// **'Are you facing a problem, or do you have an idea to improve the app? Please feel free to email me. Your feedback is always welcome.'**
   String get appShellAboutFeedback;
+
+  /// No description provided for @appShellAboutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get appShellAboutHelp;
+
+  /// No description provided for @appShellAboutManual.
+  ///
+  /// In en, this message translates to:
+  /// **'User manual'**
+  String get appShellAboutManual;
+
+  /// No description provided for @appShellAboutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get appShellAboutPrivacy;
 
   /// No description provided for @appShellAboutRole.
   ///
@@ -8112,17 +8184,35 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} transaction} other{{count} transactions}}'**
   String tagsTransactionCount(int count);
 
+  /// No description provided for @trackerActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make active'**
+  String get trackerActivate;
+
+  /// No description provided for @trackerActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get trackerActive;
+
   /// No description provided for @trackerAdd.
   ///
   /// In en, this message translates to:
-  /// **'Track an income'**
+  /// **'Add'**
   String get trackerAdd;
 
-  /// No description provided for @trackerAddEntry.
+  /// No description provided for @trackerAllSheets.
   ///
   /// In en, this message translates to:
-  /// **'Add entry'**
-  String get trackerAddEntry;
+  /// **'All sheets together'**
+  String get trackerAllSheets;
+
+  /// No description provided for @trackerAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trackerAllTime;
 
   /// No description provided for @trackerAmount.
   ///
@@ -8130,41 +8220,95 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get trackerAmount;
 
-  /// No description provided for @trackerByPurpose.
+  /// No description provided for @trackerBalance.
   ///
   /// In en, this message translates to:
-  /// **'By purpose'**
-  String get trackerByPurpose;
+  /// **'Balance'**
+  String get trackerBalance;
 
-  /// No description provided for @trackerCategory.
+  /// No description provided for @trackerByHead.
   ///
   /// In en, this message translates to:
-  /// **'Category'**
-  String get trackerCategory;
+  /// **'By type'**
+  String get trackerByHead;
 
-  /// No description provided for @trackerChooseAll.
+  /// No description provided for @trackerByMonth.
   ///
   /// In en, this message translates to:
-  /// **'Fill in every field.'**
-  String get trackerChooseAll;
+  /// **'By month'**
+  String get trackerByMonth;
 
-  /// No description provided for @trackerChooseIncome.
+  /// No description provided for @trackerByPaidTo.
   ///
   /// In en, this message translates to:
-  /// **'Choose an income'**
-  String get trackerChooseIncome;
+  /// **'By paid to'**
+  String get trackerByPaidTo;
 
-  /// No description provided for @trackerCommonBudget.
+  /// No description provided for @trackerBySheet.
   ///
   /// In en, this message translates to:
-  /// **'Budget'**
-  String get trackerCommonBudget;
+  /// **'By sheet'**
+  String get trackerBySheet;
 
-  /// No description provided for @trackerCommonMother.
+  /// No description provided for @trackerBySource.
   ///
   /// In en, this message translates to:
-  /// **'Mother'**
-  String get trackerCommonMother;
+  /// **'By source'**
+  String get trackerBySource;
+
+  /// No description provided for @trackerChooseHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a type.'**
+  String get trackerChooseHead;
+
+  /// No description provided for @trackerChooseSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sheet.'**
+  String get trackerChooseSheet;
+
+  /// No description provided for @trackerCommonBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get trackerCommonBonus;
+
+  /// No description provided for @trackerCommonBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get trackerCommonBusiness;
+
+  /// No description provided for @trackerCommonCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company earning'**
+  String get trackerCommonCompany;
+
+  /// No description provided for @trackerCommonInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get trackerCommonInterest;
+
+  /// No description provided for @trackerCommonLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan installment'**
+  String get trackerCommonLoan;
+
+  /// No description provided for @trackerCommonPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal earning'**
+  String get trackerCommonPersonal;
+
+  /// No description provided for @trackerCommonProvidentFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Provident fund'**
+  String get trackerCommonProvidentFund;
 
   /// No description provided for @trackerCommonRent.
   ///
@@ -8172,11 +8316,23 @@ abstract class AppLocalizations {
   /// **'Rent'**
   String get trackerCommonRent;
 
-  /// No description provided for @trackerCommonWife.
+  /// No description provided for @trackerCommonRentIncome.
   ///
   /// In en, this message translates to:
-  /// **'Wife'**
-  String get trackerCommonWife;
+  /// **'Rent received'**
+  String get trackerCommonRentIncome;
+
+  /// No description provided for @trackerCommonSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get trackerCommonSalary;
+
+  /// No description provided for @trackerCommonTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get trackerCommonTax;
 
   /// No description provided for @trackerDate.
   ///
@@ -8184,47 +8340,53 @@ abstract class AppLocalizations {
   /// **'Date'**
   String get trackerDate;
 
+  /// No description provided for @trackerDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make inactive'**
+  String get trackerDeactivate;
+
+  /// No description provided for @trackerDeduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduction'**
+  String get trackerDeduction;
+
   /// No description provided for @trackerEditEntry.
   ///
   /// In en, this message translates to:
   /// **'Edit entry'**
   String get trackerEditEntry;
 
-  /// No description provided for @trackerEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing tracked yet. Add your salary as income, then tap Track an income.'**
-  String get trackerEmpty;
-
   /// No description provided for @trackerEntries.
   ///
   /// In en, this message translates to:
-  /// **'Where it went'**
+  /// **'Entries'**
   String get trackerEntries;
 
-  /// No description provided for @trackerFromAccount.
+  /// No description provided for @trackerHead.
   ///
   /// In en, this message translates to:
-  /// **'From account'**
-  String get trackerFromAccount;
+  /// **'Type'**
+  String get trackerHead;
 
-  /// No description provided for @trackerHidden.
+  /// No description provided for @trackerHeads.
   ///
   /// In en, this message translates to:
-  /// **'Hidden'**
-  String get trackerHidden;
+  /// **'Types'**
+  String get trackerHeads;
 
-  /// No description provided for @trackerHide.
+  /// No description provided for @trackerInactive.
   ///
   /// In en, this message translates to:
-  /// **'Hide'**
-  String get trackerHide;
+  /// **'Inactive'**
+  String get trackerInactive;
 
-  /// No description provided for @trackerIncome.
+  /// No description provided for @trackerInactiveSheets.
   ///
   /// In en, this message translates to:
-  /// **'Income'**
-  String get trackerIncome;
+  /// **'Inactive sheets'**
+  String get trackerInactiveSheets;
 
   /// No description provided for @trackerInvalidAmount.
   ///
@@ -8232,41 +8394,65 @@ abstract class AppLocalizations {
   /// **'Enter a valid amount.'**
   String get trackerInvalidAmount;
 
-  /// No description provided for @trackerMoved.
+  /// No description provided for @trackerMerge.
   ///
   /// In en, this message translates to:
-  /// **'Moved to account'**
-  String get trackerMoved;
+  /// **'Merge into another sheet'**
+  String get trackerMerge;
 
-  /// No description provided for @trackerNewPurpose.
+  /// No description provided for @trackerMergeMessage.
   ///
   /// In en, this message translates to:
-  /// **'New purpose'**
-  String get trackerNewPurpose;
+  /// **'All entries of this sheet move to the one you choose, and this sheet becomes inactive. This cannot be undone automatically.'**
+  String get trackerMergeMessage;
+
+  /// No description provided for @trackerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get trackerMonth;
+
+  /// No description provided for @trackerNewDeduction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Deduction type'**
+  String get trackerNewDeduction;
+
+  /// No description provided for @trackerNewEarning.
+  ///
+  /// In en, this message translates to:
+  /// **'New Add type'**
+  String get trackerNewEarning;
+
+  /// No description provided for @trackerNewHead.
+  ///
+  /// In en, this message translates to:
+  /// **'New type'**
+  String get trackerNewHead;
+
+  /// No description provided for @trackerNewSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'New sheet'**
+  String get trackerNewSheet;
+
+  /// No description provided for @trackerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get trackerNext;
 
   /// No description provided for @trackerNoEntries.
   ///
   /// In en, this message translates to:
-  /// **'No entries yet. Tap Add entry.'**
+  /// **'Nothing here for this period.'**
   String get trackerNoEntries;
 
-  /// No description provided for @trackerNoIncome.
+  /// No description provided for @trackerNoSheets.
   ///
   /// In en, this message translates to:
-  /// **'No income to track. Add it first on the Add tab.'**
-  String get trackerNoIncome;
-
-  /// No description provided for @trackerNoPurposes.
-  ///
-  /// In en, this message translates to:
-  /// **'Add purposes such as Mother, Wife, Rent or Budget.'**
-  String get trackerNoPurposes;
-
-  /// No description provided for @trackerNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'This tracker was not found.'**
-  String get trackerNotFound;
+  /// **'Make a sheet first: one for everything, or one for each source.'**
+  String get trackerNoSheets;
 
   /// No description provided for @trackerNote.
   ///
@@ -8274,107 +8460,89 @@ abstract class AppLocalizations {
   /// **'Note'**
   String get trackerNote;
 
-  /// No description provided for @trackerPurpose.
+  /// No description provided for @trackerPaidTo.
   ///
   /// In en, this message translates to:
-  /// **'Purpose'**
-  String get trackerPurpose;
+  /// **'Paid to (optional)'**
+  String get trackerPaidTo;
 
-  /// No description provided for @trackerPurposes.
+  /// No description provided for @trackerPrevious.
   ///
   /// In en, this message translates to:
-  /// **'Purposes'**
-  String get trackerPurposes;
+  /// **'Previous'**
+  String get trackerPrevious;
 
-  /// No description provided for @trackerReceived.
+  /// No description provided for @trackerReceivedFrom.
   ///
   /// In en, this message translates to:
-  /// **'Received'**
-  String get trackerReceived;
+  /// **'Company or source (optional)'**
+  String get trackerReceivedFrom;
 
-  /// No description provided for @trackerRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get trackerRemaining;
-
-  /// No description provided for @trackerRemoveLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'This also deletes the expense or transfer behind it, so your balance and budget change back.'**
-  String get trackerRemoveLinked;
-
-  /// No description provided for @trackerRemoveSetAside.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove this entry?'**
-  String get trackerRemoveSetAside;
-
-  /// No description provided for @trackerRemoveTitle.
+  /// No description provided for @trackerRemove.
   ///
   /// In en, this message translates to:
   /// **'Remove entry'**
-  String get trackerRemoveTitle;
+  String get trackerRemove;
 
-  /// No description provided for @trackerRenamePurpose.
+  /// No description provided for @trackerRemoved.
   ///
   /// In en, this message translates to:
-  /// **'Rename purpose'**
-  String get trackerRenamePurpose;
+  /// **'Entry removed.'**
+  String get trackerRemoved;
 
-  /// No description provided for @trackerSetAside.
+  /// No description provided for @trackerRenameHead.
   ///
   /// In en, this message translates to:
-  /// **'Set aside'**
-  String get trackerSetAside;
+  /// **'Rename type'**
+  String get trackerRenameHead;
 
-  /// No description provided for @trackerSetAsideSwitch.
+  /// No description provided for @trackerRenameSheet.
   ///
   /// In en, this message translates to:
-  /// **'Only set aside (nothing is spent)'**
-  String get trackerSetAsideSwitch;
+  /// **'Rename sheet'**
+  String get trackerRenameSheet;
 
-  /// No description provided for @trackerShow.
+  /// No description provided for @trackerSheet.
   ///
   /// In en, this message translates to:
-  /// **'Show'**
-  String get trackerShow;
+  /// **'Sheet'**
+  String get trackerSheet;
 
-  /// No description provided for @trackerSpent.
+  /// No description provided for @trackerSheetName.
   ///
   /// In en, this message translates to:
-  /// **'Spent'**
-  String get trackerSpent;
+  /// **'Sheet name'**
+  String get trackerSheetName;
 
-  /// No description provided for @trackerStop.
+  /// No description provided for @trackerSheetNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Stop tracking'**
-  String get trackerStop;
+  /// **'This sheet was not found.'**
+  String get trackerSheetNotFound;
 
-  /// No description provided for @trackerStopMessage.
+  /// No description provided for @trackerThisMonth.
   ///
   /// In en, this message translates to:
-  /// **'The income and its expenses stay. Only this list is hidden.'**
-  String get trackerStopMessage;
+  /// **'Earnings this month'**
+  String get trackerThisMonth;
 
   /// No description provided for @trackerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Salary tracker'**
+  /// **'Earnings & deductions'**
   String get trackerTitle;
 
-  /// No description provided for @trackerToAccount.
+  /// No description provided for @trackerUndo.
   ///
   /// In en, this message translates to:
-  /// **'To account'**
-  String get trackerToAccount;
+  /// **'Undo'**
+  String get trackerUndo;
 
-  /// No description provided for @trackerUsed.
+  /// No description provided for @trackerYear.
   ///
   /// In en, this message translates to:
-  /// **'Used'**
-  String get trackerUsed;
+  /// **'Year'**
+  String get trackerYear;
 
   /// No description provided for @transactionsAccount.
   ///

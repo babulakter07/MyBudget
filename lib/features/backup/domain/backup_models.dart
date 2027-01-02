@@ -16,8 +16,10 @@ const String backupFormatName = 'mybudget-backup';
 /// with empty tables);
 /// 7, 8 = budget month columns;
 /// 9 = adds schema v11 (`flow_purposes`, `flow_trackers`, `flow_entries`;
-/// older files restore with empty tables).
-const int backupFormatVersion = 9;
+/// older files restore with empty tables);
+/// 10 = adds schema v12 (`pay_sheets`, `pay_heads`, `pay_entries`; older files restore with
+/// the old salary tracker copied into them).
+const int backupFormatVersion = 10;
 
 /// Origin of a backup file. Encoded in the file name prefix.
 enum BackupKind {

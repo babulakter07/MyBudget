@@ -239,7 +239,7 @@ void main() {
 
     test('newer schema is rejected', () async {
       final j = jsonDecode(await service.exportJson()) as Map<String, dynamic>;
-      j['schemaVersion'] = 12;
+      j['schemaVersion'] = 13;
       expect(service.validate(jsonEncode(j)).isValid, isFalse);
     });
   });

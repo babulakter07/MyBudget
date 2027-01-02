@@ -19742,6 +19742,1384 @@ class FlowEntriesCompanion extends UpdateCompanion<FlowEntryRow> {
   }
 }
 
+class $PaySheetsTable extends PaySheets
+    with TableInfo<$PaySheetsTable, PaySheetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaySheetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 60,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    name,
+    isActive,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pay_sheets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaySheetRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+  ];
+  @override
+  PaySheetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaySheetRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PaySheetsTable createAlias(String alias) {
+    return $PaySheetsTable(attachedDatabase, alias);
+  }
+}
+
+class PaySheetRow extends DataClass implements Insertable<PaySheetRow> {
+  final int id;
+  final int profileId;
+  final String name;
+  final bool isActive;
+  final DateTime createdAt;
+  const PaySheetRow({
+    required this.id,
+    required this.profileId,
+    required this.name,
+    required this.isActive,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['name'] = Variable<String>(name);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PaySheetsCompanion toCompanion(bool nullToAbsent) {
+    return PaySheetsCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      name: Value(name),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PaySheetRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaySheetRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      name: serializer.fromJson<String>(json['name']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'name': serializer.toJson<String>(name),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PaySheetRow copyWith({
+    int? id,
+    int? profileId,
+    String? name,
+    bool? isActive,
+    DateTime? createdAt,
+  }) => PaySheetRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    name: name ?? this.name,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PaySheetRow copyWithCompanion(PaySheetsCompanion data) {
+    return PaySheetRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      name: data.name.present ? data.name.value : this.name,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaySheetRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, profileId, name, isActive, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaySheetRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.name == this.name &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class PaySheetsCompanion extends UpdateCompanion<PaySheetRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<String> name;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  const PaySheetsCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  PaySheetsCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required String name,
+    this.isActive = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<PaySheetRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<String>? name,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (name != null) 'name': name,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  PaySheetsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<String>? name,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+  }) {
+    return PaySheetsCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      name: name ?? this.name,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaySheetsCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PayHeadsTable extends PayHeads
+    with TableInfo<$PayHeadsTable, PayHeadRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PayHeadsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDeductionMeta = const VerificationMeta(
+    'isDeduction',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeduction = GeneratedColumn<bool>(
+    'is_deduction',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deduction" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    name,
+    isDeduction,
+    isActive,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pay_heads';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PayHeadRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('is_deduction')) {
+      context.handle(
+        _isDeductionMeta,
+        isDeduction.isAcceptableOrUnknown(
+          data['is_deduction']!,
+          _isDeductionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+  ];
+  @override
+  PayHeadRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PayHeadRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      isDeduction: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deduction'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PayHeadsTable createAlias(String alias) {
+    return $PayHeadsTable(attachedDatabase, alias);
+  }
+}
+
+class PayHeadRow extends DataClass implements Insertable<PayHeadRow> {
+  final int id;
+  final int profileId;
+  final String name;
+  final bool isDeduction;
+  final bool isActive;
+  final DateTime createdAt;
+  const PayHeadRow({
+    required this.id,
+    required this.profileId,
+    required this.name,
+    required this.isDeduction,
+    required this.isActive,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['name'] = Variable<String>(name);
+    map['is_deduction'] = Variable<bool>(isDeduction);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PayHeadsCompanion toCompanion(bool nullToAbsent) {
+    return PayHeadsCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      name: Value(name),
+      isDeduction: Value(isDeduction),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PayHeadRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PayHeadRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      name: serializer.fromJson<String>(json['name']),
+      isDeduction: serializer.fromJson<bool>(json['isDeduction']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'name': serializer.toJson<String>(name),
+      'isDeduction': serializer.toJson<bool>(isDeduction),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PayHeadRow copyWith({
+    int? id,
+    int? profileId,
+    String? name,
+    bool? isDeduction,
+    bool? isActive,
+    DateTime? createdAt,
+  }) => PayHeadRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    name: name ?? this.name,
+    isDeduction: isDeduction ?? this.isDeduction,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PayHeadRow copyWithCompanion(PayHeadsCompanion data) {
+    return PayHeadRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      name: data.name.present ? data.name.value : this.name,
+      isDeduction: data.isDeduction.present
+          ? data.isDeduction.value
+          : this.isDeduction,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PayHeadRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isDeduction: $isDeduction, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, profileId, name, isDeduction, isActive, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PayHeadRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.name == this.name &&
+          other.isDeduction == this.isDeduction &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class PayHeadsCompanion extends UpdateCompanion<PayHeadRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<String> name;
+  final Value<bool> isDeduction;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  const PayHeadsCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.isDeduction = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  PayHeadsCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required String name,
+    this.isDeduction = const Value.absent(),
+    this.isActive = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<PayHeadRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<String>? name,
+    Expression<bool>? isDeduction,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (name != null) 'name': name,
+      if (isDeduction != null) 'is_deduction': isDeduction,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  PayHeadsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<String>? name,
+    Value<bool>? isDeduction,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+  }) {
+    return PayHeadsCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      name: name ?? this.name,
+      isDeduction: isDeduction ?? this.isDeduction,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (isDeduction.present) {
+      map['is_deduction'] = Variable<bool>(isDeduction.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PayHeadsCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('isDeduction: $isDeduction, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PayEntriesTable extends PayEntries
+    with TableInfo<$PayEntriesTable, PayEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PayEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sheetIdMeta = const VerificationMeta(
+    'sheetId',
+  );
+  @override
+  late final GeneratedColumn<int> sheetId = GeneratedColumn<int>(
+    'sheet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _headIdMeta = const VerificationMeta('headId');
+  @override
+  late final GeneratedColumn<int> headId = GeneratedColumn<int>(
+    'head_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entryDateMeta = const VerificationMeta(
+    'entryDate',
+  );
+  @override
+  late final GeneratedColumn<String> entryDate = GeneratedColumn<String>(
+    'entry_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _partyMeta = const VerificationMeta('party');
+  @override
+  late final GeneratedColumn<String> party = GeneratedColumn<String>(
+    'party',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    sheetId,
+    headId,
+    amountMinor,
+    entryDate,
+    party,
+    note,
+    isDeleted,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pay_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PayEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('sheet_id')) {
+      context.handle(
+        _sheetIdMeta,
+        sheetId.isAcceptableOrUnknown(data['sheet_id']!, _sheetIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sheetIdMeta);
+    }
+    if (data.containsKey('head_id')) {
+      context.handle(
+        _headIdMeta,
+        headId.isAcceptableOrUnknown(data['head_id']!, _headIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_headIdMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('entry_date')) {
+      context.handle(
+        _entryDateMeta,
+        entryDate.isAcceptableOrUnknown(data['entry_date']!, _entryDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryDateMeta);
+    }
+    if (data.containsKey('party')) {
+      context.handle(
+        _partyMeta,
+        party.isAcceptableOrUnknown(data['party']!, _partyMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {profileId, id},
+  ];
+  @override
+  PayEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PayEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      sheetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sheet_id'],
+      )!,
+      headId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}head_id'],
+      )!,
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      )!,
+      entryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_date'],
+      )!,
+      party: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}party'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      isDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deleted'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PayEntriesTable createAlias(String alias) {
+    return $PayEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class PayEntryRow extends DataClass implements Insertable<PayEntryRow> {
+  final int id;
+  final int profileId;
+  final int sheetId;
+  final int headId;
+  final int amountMinor;
+
+  /// 'yyyy-MM-dd'
+  final String entryDate;
+
+  /// Company, client, bank... or who a deduction went to.
+  final String? party;
+  final String? note;
+  final bool isDeleted;
+  final DateTime createdAt;
+  const PayEntryRow({
+    required this.id,
+    required this.profileId,
+    required this.sheetId,
+    required this.headId,
+    required this.amountMinor,
+    required this.entryDate,
+    this.party,
+    this.note,
+    required this.isDeleted,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['profile_id'] = Variable<int>(profileId);
+    map['sheet_id'] = Variable<int>(sheetId);
+    map['head_id'] = Variable<int>(headId);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['entry_date'] = Variable<String>(entryDate);
+    if (!nullToAbsent || party != null) {
+      map['party'] = Variable<String>(party);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['is_deleted'] = Variable<bool>(isDeleted);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PayEntriesCompanion toCompanion(bool nullToAbsent) {
+    return PayEntriesCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      sheetId: Value(sheetId),
+      headId: Value(headId),
+      amountMinor: Value(amountMinor),
+      entryDate: Value(entryDate),
+      party: party == null && nullToAbsent
+          ? const Value.absent()
+          : Value(party),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      isDeleted: Value(isDeleted),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PayEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PayEntryRow(
+      id: serializer.fromJson<int>(json['id']),
+      profileId: serializer.fromJson<int>(json['profileId']),
+      sheetId: serializer.fromJson<int>(json['sheetId']),
+      headId: serializer.fromJson<int>(json['headId']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      entryDate: serializer.fromJson<String>(json['entryDate']),
+      party: serializer.fromJson<String?>(json['party']),
+      note: serializer.fromJson<String?>(json['note']),
+      isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'profileId': serializer.toJson<int>(profileId),
+      'sheetId': serializer.toJson<int>(sheetId),
+      'headId': serializer.toJson<int>(headId),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'entryDate': serializer.toJson<String>(entryDate),
+      'party': serializer.toJson<String?>(party),
+      'note': serializer.toJson<String?>(note),
+      'isDeleted': serializer.toJson<bool>(isDeleted),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PayEntryRow copyWith({
+    int? id,
+    int? profileId,
+    int? sheetId,
+    int? headId,
+    int? amountMinor,
+    String? entryDate,
+    Value<String?> party = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    bool? isDeleted,
+    DateTime? createdAt,
+  }) => PayEntryRow(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    sheetId: sheetId ?? this.sheetId,
+    headId: headId ?? this.headId,
+    amountMinor: amountMinor ?? this.amountMinor,
+    entryDate: entryDate ?? this.entryDate,
+    party: party.present ? party.value : this.party,
+    note: note.present ? note.value : this.note,
+    isDeleted: isDeleted ?? this.isDeleted,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PayEntryRow copyWithCompanion(PayEntriesCompanion data) {
+    return PayEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      sheetId: data.sheetId.present ? data.sheetId.value : this.sheetId,
+      headId: data.headId.present ? data.headId.value : this.headId,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      entryDate: data.entryDate.present ? data.entryDate.value : this.entryDate,
+      party: data.party.present ? data.party.value : this.party,
+      note: data.note.present ? data.note.value : this.note,
+      isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PayEntryRow(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('sheetId: $sheetId, ')
+          ..write('headId: $headId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('party: $party, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    sheetId,
+    headId,
+    amountMinor,
+    entryDate,
+    party,
+    note,
+    isDeleted,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PayEntryRow &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.sheetId == this.sheetId &&
+          other.headId == this.headId &&
+          other.amountMinor == this.amountMinor &&
+          other.entryDate == this.entryDate &&
+          other.party == this.party &&
+          other.note == this.note &&
+          other.isDeleted == this.isDeleted &&
+          other.createdAt == this.createdAt);
+}
+
+class PayEntriesCompanion extends UpdateCompanion<PayEntryRow> {
+  final Value<int> id;
+  final Value<int> profileId;
+  final Value<int> sheetId;
+  final Value<int> headId;
+  final Value<int> amountMinor;
+  final Value<String> entryDate;
+  final Value<String?> party;
+  final Value<String?> note;
+  final Value<bool> isDeleted;
+  final Value<DateTime> createdAt;
+  const PayEntriesCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.sheetId = const Value.absent(),
+    this.headId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.party = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  PayEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int profileId,
+    required int sheetId,
+    required int headId,
+    required int amountMinor,
+    required String entryDate,
+    this.party = const Value.absent(),
+    this.note = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+    required DateTime createdAt,
+  }) : profileId = Value(profileId),
+       sheetId = Value(sheetId),
+       headId = Value(headId),
+       amountMinor = Value(amountMinor),
+       entryDate = Value(entryDate),
+       createdAt = Value(createdAt);
+  static Insertable<PayEntryRow> custom({
+    Expression<int>? id,
+    Expression<int>? profileId,
+    Expression<int>? sheetId,
+    Expression<int>? headId,
+    Expression<int>? amountMinor,
+    Expression<String>? entryDate,
+    Expression<String>? party,
+    Expression<String>? note,
+    Expression<bool>? isDeleted,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (sheetId != null) 'sheet_id': sheetId,
+      if (headId != null) 'head_id': headId,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (entryDate != null) 'entry_date': entryDate,
+      if (party != null) 'party': party,
+      if (note != null) 'note': note,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  PayEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? profileId,
+    Value<int>? sheetId,
+    Value<int>? headId,
+    Value<int>? amountMinor,
+    Value<String>? entryDate,
+    Value<String?>? party,
+    Value<String?>? note,
+    Value<bool>? isDeleted,
+    Value<DateTime>? createdAt,
+  }) {
+    return PayEntriesCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      sheetId: sheetId ?? this.sheetId,
+      headId: headId ?? this.headId,
+      amountMinor: amountMinor ?? this.amountMinor,
+      entryDate: entryDate ?? this.entryDate,
+      party: party ?? this.party,
+      note: note ?? this.note,
+      isDeleted: isDeleted ?? this.isDeleted,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (sheetId.present) {
+      map['sheet_id'] = Variable<int>(sheetId.value);
+    }
+    if (headId.present) {
+      map['head_id'] = Variable<int>(headId.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (entryDate.present) {
+      map['entry_date'] = Variable<String>(entryDate.value);
+    }
+    if (party.present) {
+      map['party'] = Variable<String>(party.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PayEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('sheetId: $sheetId, ')
+          ..write('headId: $headId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('party: $party, ')
+          ..write('note: $note, ')
+          ..write('isDeleted: $isDeleted, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -19788,6 +21166,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FlowPurposesTable flowPurposes = $FlowPurposesTable(this);
   late final $FlowTrackersTable flowTrackers = $FlowTrackersTable(this);
   late final $FlowEntriesTable flowEntries = $FlowEntriesTable(this);
+  late final $PaySheetsTable paySheets = $PaySheetsTable(this);
+  late final $PayHeadsTable payHeads = $PayHeadsTable(this);
+  late final $PayEntriesTable payEntries = $PayEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -19823,6 +21204,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     flowPurposes,
     flowTrackers,
     flowEntries,
+    paySheets,
+    payHeads,
+    payEntries,
   ];
 }
 
@@ -29652,6 +31036,724 @@ typedef $$FlowEntriesTableProcessedTableManager =
       FlowEntryRow,
       PrefetchHooks Function()
     >;
+typedef $$PaySheetsTableCreateCompanionBuilder = PaySheetsCompanion Function({
+  Value<int> id,
+  required int profileId,
+  required String name,
+  Value<bool> isActive,
+  required DateTime createdAt,
+});
+typedef $$PaySheetsTableUpdateCompanionBuilder = PaySheetsCompanion Function({
+  Value<int> id,
+  Value<int> profileId,
+  Value<String> name,
+  Value<bool> isActive,
+  Value<DateTime> createdAt,
+});
+
+class $$PaySheetsTableFilterComposer
+    extends Composer<_$AppDatabase, $PaySheetsTable> {
+  $$PaySheetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaySheetsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaySheetsTable> {
+  $$PaySheetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaySheetsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaySheetsTable> {
+  $$PaySheetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PaySheetsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaySheetsTable,
+          PaySheetRow,
+          $$PaySheetsTableFilterComposer,
+          $$PaySheetsTableOrderingComposer,
+          $$PaySheetsTableAnnotationComposer,
+          $$PaySheetsTableCreateCompanionBuilder,
+          $$PaySheetsTableUpdateCompanionBuilder,
+          (
+            PaySheetRow,
+            BaseReferences<_$AppDatabase, $PaySheetsTable, PaySheetRow>,
+          ),
+          PaySheetRow,
+          PrefetchHooks Function()
+        > {
+  $$PaySheetsTableTableManager(_$AppDatabase db, $PaySheetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaySheetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaySheetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaySheetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PaySheetsCompanion(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required String name,
+                Value<bool> isActive = const Value.absent(),
+                required DateTime createdAt,
+              }) => PaySheetsCompanion.insert(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PaySheetsTable, PaySheetRow>(table),
+                  BaseReferences<_$AppDatabase, $PaySheetsTable, PaySheetRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaySheetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaySheetsTable,
+      PaySheetRow,
+      $$PaySheetsTableFilterComposer,
+      $$PaySheetsTableOrderingComposer,
+      $$PaySheetsTableAnnotationComposer,
+      $$PaySheetsTableCreateCompanionBuilder,
+      $$PaySheetsTableUpdateCompanionBuilder,
+      (
+        PaySheetRow,
+        BaseReferences<_$AppDatabase, $PaySheetsTable, PaySheetRow>,
+      ),
+      PaySheetRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PayHeadsTableCreateCompanionBuilder = PayHeadsCompanion Function({
+  Value<int> id,
+  required int profileId,
+  required String name,
+  Value<bool> isDeduction,
+  Value<bool> isActive,
+  required DateTime createdAt,
+});
+typedef $$PayHeadsTableUpdateCompanionBuilder = PayHeadsCompanion Function({
+  Value<int> id,
+  Value<int> profileId,
+  Value<String> name,
+  Value<bool> isDeduction,
+  Value<bool> isActive,
+  Value<DateTime> createdAt,
+});
+
+class $$PayHeadsTableFilterComposer
+    extends Composer<_$AppDatabase, $PayHeadsTable> {
+  $$PayHeadsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeduction => $composableBuilder(
+    column: $table.isDeduction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PayHeadsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PayHeadsTable> {
+  $$PayHeadsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeduction => $composableBuilder(
+    column: $table.isDeduction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PayHeadsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PayHeadsTable> {
+  $$PayHeadsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeduction => $composableBuilder(
+    column: $table.isDeduction,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PayHeadsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PayHeadsTable,
+          PayHeadRow,
+          $$PayHeadsTableFilterComposer,
+          $$PayHeadsTableOrderingComposer,
+          $$PayHeadsTableAnnotationComposer,
+          $$PayHeadsTableCreateCompanionBuilder,
+          $$PayHeadsTableUpdateCompanionBuilder,
+          (
+            PayHeadRow,
+            BaseReferences<_$AppDatabase, $PayHeadsTable, PayHeadRow>,
+          ),
+          PayHeadRow,
+          PrefetchHooks Function()
+        > {
+  $$PayHeadsTableTableManager(_$AppDatabase db, $PayHeadsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PayHeadsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PayHeadsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PayHeadsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<bool> isDeduction = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PayHeadsCompanion(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isDeduction: isDeduction,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required String name,
+                Value<bool> isDeduction = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                required DateTime createdAt,
+              }) => PayHeadsCompanion.insert(
+                id: id,
+                profileId: profileId,
+                name: name,
+                isDeduction: isDeduction,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PayHeadsTable, PayHeadRow>(table),
+                  BaseReferences<_$AppDatabase, $PayHeadsTable, PayHeadRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PayHeadsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PayHeadsTable,
+      PayHeadRow,
+      $$PayHeadsTableFilterComposer,
+      $$PayHeadsTableOrderingComposer,
+      $$PayHeadsTableAnnotationComposer,
+      $$PayHeadsTableCreateCompanionBuilder,
+      $$PayHeadsTableUpdateCompanionBuilder,
+      (PayHeadRow, BaseReferences<_$AppDatabase, $PayHeadsTable, PayHeadRow>),
+      PayHeadRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PayEntriesTableCreateCompanionBuilder = PayEntriesCompanion Function({
+  Value<int> id,
+  required int profileId,
+  required int sheetId,
+  required int headId,
+  required int amountMinor,
+  required String entryDate,
+  Value<String?> party,
+  Value<String?> note,
+  Value<bool> isDeleted,
+  required DateTime createdAt,
+});
+typedef $$PayEntriesTableUpdateCompanionBuilder = PayEntriesCompanion Function({
+  Value<int> id,
+  Value<int> profileId,
+  Value<int> sheetId,
+  Value<int> headId,
+  Value<int> amountMinor,
+  Value<String> entryDate,
+  Value<String?> party,
+  Value<String?> note,
+  Value<bool> isDeleted,
+  Value<DateTime> createdAt,
+});
+
+class $$PayEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $PayEntriesTable> {
+  $$PayEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sheetId => $composableBuilder(
+    column: $table.sheetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get headId => $composableBuilder(
+    column: $table.headId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get party => $composableBuilder(
+    column: $table.party,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PayEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PayEntriesTable> {
+  $$PayEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sheetId => $composableBuilder(
+    column: $table.sheetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get headId => $composableBuilder(
+    column: $table.headId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get party => $composableBuilder(
+    column: $table.party,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PayEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PayEntriesTable> {
+  $$PayEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<int> get sheetId =>
+      $composableBuilder(column: $table.sheetId, builder: (column) => column);
+
+  GeneratedColumn<int> get headId =>
+      $composableBuilder(column: $table.headId, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entryDate =>
+      $composableBuilder(column: $table.entryDate, builder: (column) => column);
+
+  GeneratedColumn<String> get party =>
+      $composableBuilder(column: $table.party, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PayEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PayEntriesTable,
+          PayEntryRow,
+          $$PayEntriesTableFilterComposer,
+          $$PayEntriesTableOrderingComposer,
+          $$PayEntriesTableAnnotationComposer,
+          $$PayEntriesTableCreateCompanionBuilder,
+          $$PayEntriesTableUpdateCompanionBuilder,
+          (
+            PayEntryRow,
+            BaseReferences<_$AppDatabase, $PayEntriesTable, PayEntryRow>,
+          ),
+          PayEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$PayEntriesTableTableManager(_$AppDatabase db, $PayEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PayEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PayEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PayEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> profileId = const Value.absent(),
+                Value<int> sheetId = const Value.absent(),
+                Value<int> headId = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<String> entryDate = const Value.absent(),
+                Value<String?> party = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => PayEntriesCompanion(
+                id: id,
+                profileId: profileId,
+                sheetId: sheetId,
+                headId: headId,
+                amountMinor: amountMinor,
+                entryDate: entryDate,
+                party: party,
+                note: note,
+                isDeleted: isDeleted,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int profileId,
+                required int sheetId,
+                required int headId,
+                required int amountMinor,
+                required String entryDate,
+                Value<String?> party = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+                required DateTime createdAt,
+              }) => PayEntriesCompanion.insert(
+                id: id,
+                profileId: profileId,
+                sheetId: sheetId,
+                headId: headId,
+                amountMinor: amountMinor,
+                entryDate: entryDate,
+                party: party,
+                note: note,
+                isDeleted: isDeleted,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PayEntriesTable, PayEntryRow>(table),
+                  BaseReferences<_$AppDatabase, $PayEntriesTable, PayEntryRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PayEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PayEntriesTable,
+      PayEntryRow,
+      $$PayEntriesTableFilterComposer,
+      $$PayEntriesTableOrderingComposer,
+      $$PayEntriesTableAnnotationComposer,
+      $$PayEntriesTableCreateCompanionBuilder,
+      $$PayEntriesTableUpdateCompanionBuilder,
+      (
+        PayEntryRow,
+        BaseReferences<_$AppDatabase, $PayEntriesTable, PayEntryRow>,
+      ),
+      PayEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -29718,4 +31820,10 @@ class $AppDatabaseManager {
       $$FlowTrackersTableTableManager(_db, _db.flowTrackers);
   $$FlowEntriesTableTableManager get flowEntries =>
       $$FlowEntriesTableTableManager(_db, _db.flowEntries);
+  $$PaySheetsTableTableManager get paySheets =>
+      $$PaySheetsTableTableManager(_db, _db.paySheets);
+  $$PayHeadsTableTableManager get payHeads =>
+      $$PayHeadsTableTableManager(_db, _db.payHeads);
+  $$PayEntriesTableTableManager get payEntries =>
+      $$PayEntriesTableTableManager(_db, _db.payEntries);
 }

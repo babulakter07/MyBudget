@@ -9,7 +9,7 @@ import '../../goals/presentation/goals_summary_card.dart';
 import '../../insights/presentation/insights_highlights_card.dart';
 import '../../ledger/presentation/period_pickers.dart';
 import '../../profiles/data/profile_providers.dart';
-import '../../tracker/presentation/tracker_card.dart';
+import '../../tracker/presentation/pay_card.dart';
 import '../../upcoming/presentation/upcoming_payments_card.dart';
 import '../providers/dashboard_providers.dart';
 import 'analytics_section.dart';
@@ -55,7 +55,7 @@ class DashboardView extends ConsumerWidget {
           const SizedBox(height: 12),
           const OverviewSection(),
           const SizedBox(height: 12),
-          const TrackerCard(),
+          const PayCard(),
           const UpcomingPaymentsCard(),
           const InsightsHighlightsCard(),
           const GoalsSummaryCard(),

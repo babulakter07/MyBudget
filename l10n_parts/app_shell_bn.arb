@@ -43,5 +43,17 @@
   "appShellAboutVersion": "সংস্করণ {version} (বিল্ড {build})",
   "appShellAboutCopied": "{label} কপি হয়েছে",
   "appShellMore": "আরও",
-  "appShellSectionOperations": "অপারেশন"
+  "appShellSectionOperations": "অপারেশন",
+  "appShellAboutHelp": "সাহায্য",
+  "appShellAboutManual": "ব্যবহার নির্দেশিকা",
+  "appShellAboutPrivacy": "গোপনীয়তা নীতি",
+  "appShellAboutFeatures": "প্রধান বৈশিষ্ট্য",
+  "appShellAboutFeature1": "পুরোপুরি অফলাইনে চলে। সাইন-ইন ও বিজ্ঞাপন নেই।",
+  "appShellAboutFeature2": "আপনার তথ্য আপনার ফোনেই থাকে। অ্যাপের ইন্টারনেট অনুমতি নেই, তাই এটি তথ্য আপলোড করতে পারে না।",
+  "appShellAboutFeature3": "PIN বা আঙুলের ছাপ দিয়ে অ্যাপ লক। স্ক্রিনশট বন্ধ।",
+  "appShellAboutFeature4": "নিজের ইচ্ছামতো ক্যাটাগরি, খরচের আইটেম, অ্যাকাউন্ট ও লেজার।",
+  "appShellAboutFeature5": "এক ফোনে আপনার ও পরিবারের জন্য আলাদা প্রোফাইল।",
+  "appShellAboutFeature6": "ঋণ, DPS, ফিক্সড ডিপোজিট, কার্ড বিল, ধার ও বাজেটের রিমাইন্ডার।",
+  "appShellAboutFeature7": "বেতন ও অন্যান্য আয় এক বা একাধিক শিটে।",
+  "appShellAboutFeature8": "পাসওয়ার্ড দিয়ে সুরক্ষিত ব্যাকআপ, আর PDF বা CSV রিপোর্ট।"
 }
